@@ -226,6 +226,135 @@
       ],
       "type": "series",
       "category": "series"
+    },
+    {
+      "id": "operacao_guerra_verde",
+      "title": "Operação Guerra Verde",
+      "poster": "https://image.tmdb.org/t/p/w500/owls79jn4a0FLy3xt092La1zrn7.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "S01E01 - Operacao Guerra Verde (2026) S01E01",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675332.mp4",
+              "episode": 1
+            },
+            {
+              "title": "S01E02 - Operacao Guerra Verde (2026) S01E02",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675333.mp4",
+              "episode": 2
+            },
+            {
+              "title": "S01E03 - Operacao Guerra Verde (2026) S01E03",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675334.mp4",
+              "episode": 3
+            },
+            {
+              "title": "S01E04 - Operacao Guerra Verde (2026) S01E04",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675335.mp4",
+              "episode": 4
+            },
+            {
+              "title": "S01E05 - Operacao Guerra Verde (2026) S01E05",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675336.mp4",
+              "episode": 5
+            },
+            {
+              "title": "S01E06 - Operacao Guerra Verde (2026) S01E06",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675337.mp4",
+              "episode": 6
+            },
+            {
+              "title": "S01E07 - Operacao Guerra Verde (2026) S01E07",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675338.mp4",
+              "episode": 7
+            },
+            {
+              "title": "S01E08 - Operacao Guerra Verde (2026) S01E08",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675339.mp4",
+              "episode": 8
+            },
+            {
+              "title": "S01E09 - Operacao Guerra Verde (2026) S01E09",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675340.mp4",
+              "episode": 9
+            },
+            {
+              "title": "S01E10 - Operacao Guerra Verde (2026) S01E10",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675341.mp4",
+              "episode": 10
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "S01E01 - Operacao Guerra Verde (2026) S01E01",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675332.mp4",
+          "episode": 1
+        },
+        {
+          "title": "S01E02 - Operacao Guerra Verde (2026) S01E02",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675333.mp4",
+          "episode": 2
+        },
+        {
+          "title": "S01E03 - Operacao Guerra Verde (2026) S01E03",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675334.mp4",
+          "episode": 3
+        },
+        {
+          "title": "S01E04 - Operacao Guerra Verde (2026) S01E04",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675335.mp4",
+          "episode": 4
+        },
+        {
+          "title": "S01E05 - Operacao Guerra Verde (2026) S01E05",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675336.mp4",
+          "episode": 5
+        },
+        {
+          "title": "S01E06 - Operacao Guerra Verde (2026) S01E06",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675337.mp4",
+          "episode": 6
+        },
+        {
+          "title": "S01E07 - Operacao Guerra Verde (2026) S01E07",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675338.mp4",
+          "episode": 7
+        },
+        {
+          "title": "S01E08 - Operacao Guerra Verde (2026) S01E08",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675339.mp4",
+          "episode": 8
+        },
+        {
+          "title": "S01E09 - Operacao Guerra Verde (2026) S01E09",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675340.mp4",
+          "episode": 9
+        },
+        {
+          "title": "S01E10 - Operacao Guerra Verde (2026) S01E10",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4675341.mp4",
+          "episode": 10
+        }
+      ],
+      "type": "series",
+      "category": "series",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/owls79jn4a0FLy3xt092La1zrn7.jpg",
+        "https://image.tmdb.org/t/p/w500/gGHXrwlDOpsVQTnid28CBjCmeBE.jpg",
+        "https://image.tmdb.org/t/p/w500/k15xaAObpgiYiTqXR2ZM17nVFUw.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7YQNiZ6qwHyKpJrc7cQcJrhKBDA.jpg",
+      "overview": "Marcos Palmeira narra a luta dos agentes federais que se arriscam no combate a grupos criminosos que lucram bilhões de dólares com a destruição do meio ambiente e colocam vidas em perigo.",
+      "year": "2026",
+      "genres": [
+        "Documentário"
+      ],
+      "rating": 9.0
     }
   ],
   "novelas": [
