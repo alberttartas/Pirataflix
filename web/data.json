@@ -147,6 +147,78 @@
       ]
     },
     {
+      "id": "devoradores_de_estrelas",
+      "title": "Devoradores De Estrelas",
+      "poster": "https://image.tmdb.org/t/p/w500/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg",
+      "episodes": [
+        {
+          "title": "Devoradores de Estrelas",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822166.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+        "https://image.tmdb.org/t/p/w500/2i8uru7rlbHKaoIbC2V4FZLT7uW.jpg",
+        "https://image.tmdb.org/t/p/w500/h8nKQRQ3Xlpkskbkq9caRyHvecP.jpg",
+        "https://image.tmdb.org/t/p/w500/mhpQLulo3Bu6KBl5I7kWTXBBcYI.jpg",
+        "https://image.tmdb.org/t/p/w500/uUEig5PzBWU3CDUOzoJfZxYFnGM.jpg",
+        "https://image.tmdb.org/t/p/w500/oRU9WWxwDVVSfmBqX5phapwDRhU.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8Tfys3mDZVp4tNoH2ktm06a0Tau.jpg",
+      "overview": "O professor de ciências Ryland Grace acorda em uma espaçonave a anos-luz de casa, sem nenhuma lembrança de quem é ou como chegou ali. À medida que sua memória retorna, ele começa a descobrir sua missão: resolver o enigma de uma substância misteriosa que está fazendo o Sol morrer. Ele precisará recorrer ao seu conhecimento científico e a ideias nada convencionais para salvar tudo na Terra da extinção… mas uma amizade inesperada pode significar que ele não terá que fazer isso sozinho.",
+      "year": "2026",
+      "genres": [
+        "Ficção Científica",
+        "Aventura"
+      ],
+      "rating": 8.6,
+      "cast": [
+        {
+          "name": "Ryan Gosling",
+          "character": "Ryland Grace",
+          "profile": "https://image.tmdb.org/t/p/w185/lyUyVARQKhGxaxy0FbPJCQRpiaW.jpg"
+        },
+        {
+          "name": "Sandra Hüller",
+          "character": "Eva Stratt",
+          "profile": "https://image.tmdb.org/t/p/w185/gDiFGzVbpjFU44QJGKsEVk8WuVw.jpg"
+        },
+        {
+          "name": "James Ortiz",
+          "character": "Rocky (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/unzBwVsoq8rAH8BAYlPR1zsWQ4E.jpg"
+        },
+        {
+          "name": "Lionel Boyce",
+          "character": "Carl",
+          "profile": "https://image.tmdb.org/t/p/w185/hpIxX5nkfA3pWCW8rYkEUCSBVyS.jpg"
+        },
+        {
+          "name": "Milana Vayntrub",
+          "character": "Olesya Ilyukhina",
+          "profile": "https://image.tmdb.org/t/p/w185/i5Cou9ExwTZvRRtl79V75CsI7oC.jpg"
+        },
+        {
+          "name": "Ken Leung",
+          "character": "Yao",
+          "profile": "https://image.tmdb.org/t/p/w185/hpatUP6u74gkpDRmn9voNY9V43O.jpg"
+        },
+        {
+          "name": "Priya Kansara",
+          "character": "Mary (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/uW3HD0tbOSZD0UtudHGKeQilWy5.jpg"
+        },
+        {
+          "name": "Mia Soteriou",
+          "character": "Dr. Browne",
+          "profile": "https://image.tmdb.org/t/p/w185/bU4Twfk4as290gPFouByj7Wjd2.jpg"
+        }
+      ]
+    },
+    {
       "id": "mother_mary",
       "title": "Mother Mary",
       "poster": "https://image.tmdb.org/t/p/w500/zvHl1Qoar5AgwQnrMvaXFRc58Xs.jpg",
