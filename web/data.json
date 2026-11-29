@@ -6155,7 +6155,7 @@
         "Romance",
         "Comédia"
       ],
-      "rating": 6.4,
+      "rating": 6.5,
       "cast": [
         {
           "name": "Felice Jankell",
@@ -11326,6 +11326,102 @@
     }
   ],
   "series": [
+    {
+      "id": "veronica_com_k",
+      "title": "Verônica Com K",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "S01E01 - Verônica com K (2026) - S01E01 - Episódio 1",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843726.mp4",
+              "episode": 1
+            },
+            {
+              "title": "S01E02 - Verônica com K (2026) - S01E02 - Episódio 2",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843725.mp4",
+              "episode": 2
+            },
+            {
+              "title": "S01E03 - Verônica com K (2026) - S01E03 - Episódio 3",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843724.mp4",
+              "episode": 3
+            },
+            {
+              "title": "S01E04 - Verônica com K (2026) - S01E04 - Episódio 4",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843723.mp4",
+              "episode": 4
+            },
+            {
+              "title": "S01E05 - Verônica com K (2026) - S01E05 - Episódio 5",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843722.mp4",
+              "episode": 5
+            },
+            {
+              "title": "S01E06 - Verônica com K (2026) - S01E06 - Episódio 6",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843721.mp4",
+              "episode": 6
+            },
+            {
+              "title": "S01E07 - Verônica com K (2026) - S01E07 - Episódio 7",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843720.mp4",
+              "episode": 7
+            },
+            {
+              "title": "S01E08 - Verônica com K (2026) - S01E08 - Episódio 8",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843719.mp4",
+              "episode": 8
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "S01E01 - Verônica com K (2026) - S01E01 - Episódio 1",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843726.mp4",
+          "episode": 1
+        },
+        {
+          "title": "S01E02 - Verônica com K (2026) - S01E02 - Episódio 2",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843725.mp4",
+          "episode": 2
+        },
+        {
+          "title": "S01E03 - Verônica com K (2026) - S01E03 - Episódio 3",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843724.mp4",
+          "episode": 3
+        },
+        {
+          "title": "S01E04 - Verônica com K (2026) - S01E04 - Episódio 4",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843723.mp4",
+          "episode": 4
+        },
+        {
+          "title": "S01E05 - Verônica com K (2026) - S01E05 - Episódio 5",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843722.mp4",
+          "episode": 5
+        },
+        {
+          "title": "S01E06 - Verônica com K (2026) - S01E06 - Episódio 6",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843721.mp4",
+          "episode": 6
+        },
+        {
+          "title": "S01E07 - Verônica com K (2026) - S01E07 - Episódio 7",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843720.mp4",
+          "episode": 7
+        },
+        {
+          "title": "S01E08 - Verônica com K (2026) - S01E08 - Episódio 8",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/series/-/-/4843719.mp4",
+          "episode": 8
+        }
+      ],
+      "type": "series",
+      "category": "series"
+    },
     {
       "id": "percy_jackson_e_os_olimpianos",
       "title": "Percy Jackson E Os Olimpianos",
@@ -31872,6 +31968,1628 @@
     }
   ],
   "infantil": [
+    {
+      "id": "galinha_pintadinha_mini_volume",
+      "title": "Galinha Pintadinha Mini - Volume",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Galinha Pintadinha Mini - Volume 7",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822765.mp4",
+              "episode": 7
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Galinha Pintadinha Mini - Volume 7",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822765.mp4",
+          "episode": 7
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "pica_pau_o_filme",
+      "title": "Pica-pau O Filme",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Pica-Pau: O Filme",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822769.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Pica-Pau: O Filme",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822769.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "masha_e_o_urso_o_filme",
+      "title": "Masha E O Urso O Filme",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Masha e o Urso O Filme",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822773.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Masha e o Urso O Filme",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822773.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "ze_colmeia_o_filme",
+      "title": "Ze Colmeia - O Filme",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Ze Colmeia - O Filme",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822767.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Ze Colmeia - O Filme",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822767.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "aventuras_de_betty",
+      "title": "Aventuras De Betty",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Aventuras de Betty",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822744.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Aventuras de Betty",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822744.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "spirit_o_indomavel",
+      "title": "Spirit O Indomável",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Spirit: O Indomável",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822747.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Spirit: O Indomável",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822747.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "pinoquio",
+      "title": "Pinóquio",
+      "poster": "https://image.tmdb.org/t/p/w500/mVhHqI10ieXZs6QuLjXAEjj8TQ9.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Pinóquio",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822759.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Pinóquio",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822759.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/mVhHqI10ieXZs6QuLjXAEjj8TQ9.jpg",
+        "https://image.tmdb.org/t/p/w500/zVdHTEYEruxU8lis7OdY5tRg0UF.jpg",
+        "https://image.tmdb.org/t/p/w500/qtWq4VlLiBDHYBXWUxOHSfaYrVc.jpg",
+        "https://image.tmdb.org/t/p/w500/5tVQA0URGLpMoHBWNX8I0205SAC.jpg",
+        "https://image.tmdb.org/t/p/w500/b7pP1sl9FqUJ3e4wcWC9GIa2Jxq.jpg",
+        "https://image.tmdb.org/t/p/w500/osPVQndQXN99ndZMkSKdGDSJIBc.jpg",
+        "https://image.tmdb.org/t/p/w500/yxfYBLxOWqkqZPgF3J8RCwbt2it.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/o6B99QzQLiv8BWI05djH1e8TNHP.jpg",
+      "overview": "Repórteres estreantes de 20 e poucos anos conseguirão deixar sua marca ao cobrirem as notícias efervescentes de uma agitada metrópole? A idealista Choi In Ha (Park Shin Hye) enfrenta dificuldades quando se torna jornalista de TV, principalmente porque ela sofre de uma condição conhecida como “Síndrome de Pinóquio”, que faz com que ela tenha crises de soluço sempre que conta uma mentira. Seus colegas novatos são Choi Dal Po (Lee Jong Suk), cuja aparência desleixada esconde sua verdadeira eloquência e memória afiada; Seo Bum Jo (Kim Young Kwang), um rico herdeiro que sempre tudo nas mãos; e Yoon Yoo Rae (Lee Yoo Bi), cujos conhecimentos de fangirl se tornam úteis para cobrir as notícias. Os repórteres estreantes de 20 e poucos anos conseguirão buscar justiça enquanto tentam conhecer a si mesmos?",
+      "year": "2014",
+      "genres": [
+        "Drama",
+        "Comédia",
+        "Mistério"
+      ],
+      "rating": 8.2,
+      "cast": [
+        {
+          "name": "Park Shin-hye",
+          "character": "Choe In-ha",
+          "profile": "https://image.tmdb.org/t/p/w185/5wyerOQUW0Ej7Xs8eqfwdoJgV7E.jpg"
+        },
+        {
+          "name": "Lee Jong-suk",
+          "character": "Gi Ha-myeong / Choe Dal-po",
+          "profile": "https://image.tmdb.org/t/p/w185/eW73DbmKQrqb6xDC52oMbVehw6G.jpg"
+        },
+        {
+          "name": "Kim Young-kwang",
+          "character": "Seo Beom-jo",
+          "profile": "https://image.tmdb.org/t/p/w185/z7tQSbWHEfXeWMYHNNDGXW9Idfl.jpg"
+        },
+        {
+          "name": "이유비",
+          "character": "Yun Yu-rae",
+          "profile": "https://image.tmdb.org/t/p/w185/dWJhrhEf9IfT62Qo7bT4j3ab1IE.jpg"
+        },
+        {
+          "name": "Jin Kyung",
+          "character": "Song Cha-ok",
+          "profile": "https://image.tmdb.org/t/p/w185/eKw4YbLw0LWkTCn6wbTiKkRltc2.jpg"
+        },
+        {
+          "name": "이필모",
+          "character": "Hwang Gyo-dong",
+          "profile": "https://image.tmdb.org/t/p/w185/sVnDH47xdLtTs3dyHkZu6LzWkGn.jpg"
+        },
+        {
+          "name": "민성욱",
+          "character": "Jang Hyeon-gyu",
+          "profile": "https://image.tmdb.org/t/p/w185/pgJbsoJlsETvxxpWXTiitE1uUg4.jpg"
+        },
+        {
+          "name": "윤균상",
+          "character": "Gi Jae-myeong",
+          "profile": "https://image.tmdb.org/t/p/w185/ke9xvm1kfzo75DBFsgdokuko43v.jpg"
+        }
+      ]
+    },
+    {
+      "id": "manda_chuva_o_filme",
+      "title": "Manda Chuva O Filme",
+      "poster": "/Pirataflix/assets/Capas/manda_chuva.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Manda Chuva O Filme",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822766.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Manda Chuva O Filme",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822766.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "perdido_pra_cachorro",
+      "title": "Perdido Pra Cachorro",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Perdido pra Cachorro",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822730.mp4",
+              "episode": 1
+            }
+          ]
+        },
+        {
+          "season": 2,
+          "episodes": [
+            {
+              "title": "Perdido pra Cachorro 2",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822733.mp4",
+              "episode": 2
+            }
+          ]
+        },
+        {
+          "season": 3,
+          "episodes": [
+            {
+              "title": "Perdido pra Cachorro 3",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822732.mp4",
+              "episode": 3
+            }
+          ]
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "go_festa_inesquecivel",
+      "title": "Go! Festa Inesquecível",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Go! Festa Inesquecível",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822756.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Go! Festa Inesquecível",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822756.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "branca_de_neve_e_os_sete_anoes",
+      "title": "Branca De Neve E Os Sete Anões",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Branca de Neve e os Sete Anões",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822762.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Branca de Neve e os Sete Anões",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822762.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "galinha_pintadinha",
+      "title": "Galinha Pintadinha",
+      "poster": "https://image.tmdb.org/t/p/w500/qq4E9OZEMCST45IQnrkn0Atv6e.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Galinha Pintadinha 4",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822775.mp4",
+              "episode": 4
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Galinha Pintadinha 4",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822775.mp4",
+          "episode": 4
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/qq4E9OZEMCST45IQnrkn0Atv6e.jpg",
+        "https://image.tmdb.org/t/p/w500/afcRzDoE4ZHjJ9FC8WI1bXXSrob.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/5msgTWlls5g0ZX1n92x8N7JwUE8.jpg",
+      "overview": "Com o Pintinho Amarelinho, o Galo Carijó e toda sua turma, a Galinha Pintadinha vai participar de diversas atividades educativas com muita música e diversão.",
+      "year": "2017",
+      "genres": [
+        "Animação",
+        "Kids"
+      ],
+      "rating": 6.0
+    },
+    {
+      "id": "cinderela_ii_os_sonhos_se_realizam",
+      "title": "Cinderela Ii Os Sonhos Se Realizam",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Cinderela II: Os Sonhos se Realizam",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822752.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Cinderela II: Os Sonhos se Realizam",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822752.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "miraculous_world_xangai_a_lenda_de_lady_dragon",
+      "title": "Miraculous World - Xangai, A Lenda De Lady Dragon",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Miraculous World - Xangai, a Lenda de Lady Dragon",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822749.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Miraculous World - Xangai, a Lenda de Lady Dragon",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822749.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "benji",
+      "title": "Benji",
+      "poster": "https://image.tmdb.org/t/p/w500/nyql4eWv6qfaVL3cQtXDVTHUyy.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Benji",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822779.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Benji",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822779.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/nyql4eWv6qfaVL3cQtXDVTHUyy.jpg"
+      ],
+      "overview": "O príncipe Yubi é o único herdeiro do planeta vermelho de Antars. O seu planeta foi atacado pelo tirano Zanu que matou o rei e aprisionou a rainha. Por isso, Yubi fugiu para o planeta Terra na companhia do robô Zax. Entretanto, Zanu enviou dois dos seus soldados para capturarem o príncipe. Mas na Terra, Yubi e Zax são ajudados por Benji, um cão vadio muito inteligente, que faz tudo para ajudar os novos amigos.",
+      "year": "1983",
+      "genres": [
+        "Sci-Fi & Fantasia",
+        "Kids"
+      ],
+      "rating": 6.3,
+      "cast": [
+        {
+          "name": "Benjean",
+          "character": "Benji",
+          "profile": "https://image.tmdb.org/t/p/w185/2c0VX1Jl5hVr0jA9WTNQ6QSttR0.jpg"
+        },
+        {
+          "name": "Chris Burton",
+          "character": "Prince Yubi",
+          "profile": ""
+        },
+        {
+          "name": "Ric Spiegel",
+          "character": "Zax",
+          "profile": ""
+        },
+        {
+          "name": "Ken Miller",
+          "character": "Zanu",
+          "profile": ""
+        },
+        {
+          "name": "Angie Bolling",
+          "character": "Darah",
+          "profile": "https://image.tmdb.org/t/p/w185/wyMtwq9tX0uYvXUr89Q3X7Wihmb.jpg"
+        },
+        {
+          "name": "Joe Rainer",
+          "character": "Khyber",
+          "profile": ""
+        },
+        {
+          "name": "Anna Holbrook",
+          "character": "Darah",
+          "profile": "https://image.tmdb.org/t/p/w185/4ri4rHsZlAK2qEZGokVYkyzUavB.jpg"
+        },
+        {
+          "name": "Dallas Miles",
+          "character": "Khyber",
+          "profile": ""
+        }
+      ]
+    },
+    {
+      "id": "cinderela",
+      "title": "Cinderela",
+      "poster": "https://image.tmdb.org/t/p/w500/uRJyM17vpXSYifGdcraY3oefNon.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Cinderela",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822748.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Cinderela",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822748.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/uRJyM17vpXSYifGdcraY3oefNon.jpg"
+      ],
+      "overview": "Cinderela é uma moça romântica e infeliz, maltratada pela madrasta Catarina e por suas duas irmãs, Cassandra e Bárbara. Ela é apaixonada pelo Príncipe Cid Balu, filho de Lupércio, o Rei da Abóbora na cidade de Campo Dourado. Cinderela vê a oportunidade de mudar seu destino em um baile oferecido pelo rei, no qual o príncipe escolherá uma jovem para desposar.\n\nEnquanto o esperado baile não acontece, dois grupos rivais se enfrentam: os Gatos, formado pelos jovens abastados; e os Ratos, pelos jovens pobres. O chefe dos Gatos é Cid Balu, que tem como braço direito Pefinho, que ambiciona sua posição. Também fazem parte dos Gatos, as meias-irmãs de Cinderela, Cassandra e Bárbara. Mesmo sendo namorada de Pefinho, Cassandra deseja Cid Balu, sua fortuna e status.\n\nCinderela por sua vez está do lado dos Ratos e é a amada de Anjo, o chefe do grupo, que a protege das irmãs e dos Gatos.",
+      "year": "1977",
+      "genres": [
+        "Novela",
+        "Ação & Aventura",
+        "Drama"
+      ],
+      "rating": 7.5,
+      "cast": [
+        {
+          "name": "Vanusa",
+          "character": "Cinderela",
+          "profile": "https://image.tmdb.org/t/p/w185/loZUv0rqbRmZFbTEPpRcAMOUKuM.jpg"
+        },
+        {
+          "name": "Ronnie Von",
+          "character": "Cid Balu (Príncipe Cid Baluarte III)",
+          "profile": "https://image.tmdb.org/t/p/w185/supIFMx5DyqX173c3vLpJ5RJEL7.jpg"
+        },
+        {
+          "name": "Kate Hansen",
+          "character": "Cassandra",
+          "profile": "https://image.tmdb.org/t/p/w185/kgxcDcCimtYVzyCPirVPEAmmLpF.jpg"
+        },
+        {
+          "name": "Elizabeth Hartmann",
+          "character": "Catarina, a Madrasta Malvada",
+          "profile": "https://image.tmdb.org/t/p/w185/z4i3uOwj9QXshRAHfYqGH3QggJl.jpg"
+        },
+        {
+          "name": "Ricardo Petraglia",
+          "character": "Anjo",
+          "profile": "https://image.tmdb.org/t/p/w185/aFOoUedswtiQjflWsqqvk4DSqmf.jpg"
+        },
+        {
+          "name": "Silvana Lopes",
+          "character": "Sáfira Baluarte",
+          "profile": "https://image.tmdb.org/t/p/w185/AsdG5TJ252Adt7DNnB8kYTPXdxi.jpg"
+        },
+        {
+          "name": "Mário Benvenutti",
+          "character": "Lupércio Baluarte, o Rei da Abóbora",
+          "profile": "https://image.tmdb.org/t/p/w185/jmaY62VurhfAY8Wne1yKIRa3rBQ.jpg"
+        },
+        {
+          "name": "Paulo Hesse",
+          "character": "Camaleão (McCarthy)",
+          "profile": "https://image.tmdb.org/t/p/w185/gcZ0TAgk2LMsTCndGh9qJ6lyXod.jpg"
+        }
+      ]
+    },
+    {
+      "id": "voce_ja_foi_a_bahia",
+      "title": "Você Já Foi À Bahia",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Você Já Foi à Bahia?",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822758.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Você Já Foi à Bahia?",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822758.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "kart_nervoso",
+      "title": "Kart Nervoso",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Kart Nervoso",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822753.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Kart Nervoso",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822753.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "como_e_bom_se_divertir",
+      "title": "Como É Bom Se Divertir",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Como é Bom se Divertir",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822761.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Como é Bom se Divertir",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822761.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "o_cao_e_a_raposa",
+      "title": "O Cão E A Raposa",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "O Cão e a Raposa",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822754.mp4",
+              "episode": 1
+            }
+          ]
+        },
+        {
+          "season": 2,
+          "episodes": [
+            {
+              "title": "O Cão e a Raposa 2",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822731.mp4",
+              "episode": 2
+            }
+          ]
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "meu_malvado_favorito",
+      "title": "Meu Malvado Favorito",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Meu Malvado Favorito",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822770.mp4",
+              "episode": 1
+            }
+          ]
+        },
+        {
+          "season": 2,
+          "episodes": [
+            {
+              "title": "Meu Malvado Favorito 2",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822772.mp4",
+              "episode": 2
+            }
+          ]
+        },
+        {
+          "season": 3,
+          "episodes": [
+            {
+              "title": "Meu Malvado Favorito 3",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822771.mp4",
+              "episode": 3
+            }
+          ]
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "a_princesa_encantada_o_reino_da_musica",
+      "title": "A Princesa Encantada - O Reino Da Música",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "A Princesa Encantada - O Reino da Música",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822746.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "A Princesa Encantada - O Reino da Música",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822746.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "carrossel_o_filme",
+      "title": "Carrossel O Filme",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Carrossel: O Filme",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822734.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Carrossel: O Filme",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822734.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "o_poderoso_chefinho_2_negocios_da_familia",
+      "title": "O Poderoso Chefinho 2 Negócios Da Família",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "O Poderoso Chefinho 2: Negócios da Família",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822737.mp4",
+              "episode": 2
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "O Poderoso Chefinho 2: Negócios da Família",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822737.mp4",
+          "episode": 2
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "o_retorno_de_mary_poppins",
+      "title": "O Retorno De Mary Poppins",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "O Retorno de Mary Poppins",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822768.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "O Retorno de Mary Poppins",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822768.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "as_aventuras_de_ichabod_e_sr_sapo",
+      "title": "As Aventuras De Ichabod E Sr. Sapo",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "As Aventuras De Ichabod E Sr. Sapo",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822763.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "As Aventuras De Ichabod E Sr. Sapo",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822763.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "a_bela_adormecida",
+      "title": "A Bela Adormecida",
+      "poster": "https://image.tmdb.org/t/p/w500/qfBe4xSAv48WLHDqEEAz5Jc2Glz.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "A Bela Adormecida",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822785.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "A Bela Adormecida",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822785.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/qfBe4xSAv48WLHDqEEAz5Jc2Glz.jpg"
+      ],
+      "overview": "Stella, adotada e amada pelos Newsoms e seus irmãos, se afasta quando encontram sua filha biológica, Luna. Ele se junta ao experimento criogênico de seus irmãos, dormindo 30 anos em gratidão.",
+      "year": "2025",
+      "genres": [
+        "Drama"
+      ],
+      "cast": [
+        {
+          "name": "Fraser Murray",
+          "character": "Michael Newsome",
+          "profile": "https://image.tmdb.org/t/p/w185/ngxmFcTAafCqTNfEXjjgybQe5oP.jpg"
+        },
+        {
+          "name": "Noé Stephens",
+          "character": "Zeke Newsome",
+          "profile": ""
+        },
+        {
+          "name": "Logan Tomanek",
+          "character": "Xavier Newsome",
+          "profile": "https://image.tmdb.org/t/p/w185/bIdeiwraSs9HNA8RNQHFamU1ZNT.jpg"
+        },
+        {
+          "name": "Cara Halseth",
+          "character": "Repórter 1",
+          "profile": "https://image.tmdb.org/t/p/w185/7Wi1BWGRniqjKpVPCoLsJhFpv0O.jpg"
+        },
+        {
+          "name": "Kirby Ellwood",
+          "character": "Stella Newsom",
+          "profile": ""
+        },
+        {
+          "name": "O Mackenzie Frio",
+          "character": "Pesquisador",
+          "profile": ""
+        },
+        {
+          "name": "Vela Dois",
+          "character": "Luna Newsom",
+          "profile": ""
+        },
+        {
+          "name": "Alana Lewis",
+          "character": "Lisa Newsom",
+          "profile": ""
+        }
+      ]
+    },
+    {
+      "id": "cantando_de_galo_o_resgate_dos_ovinhos",
+      "title": "Cantando De Galo O Resgate Dos Ovinhos",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Cantando de Galo: O Resgate dos Ovinhos",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822738.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Cantando de Galo: O Resgate dos Ovinhos",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822738.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "patrulha_canina_o_filme",
+      "title": "Patrulha Canina O Filme",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Patrulha Canina: O Filme",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822740.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Patrulha Canina: O Filme",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822740.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_e_o_segredo_das_fadas",
+      "title": "Barbie E O Segredo Das Fadas",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie e o Segredo das Fadas",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822780.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie e o Segredo das Fadas",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822780.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_e_as_tres_mosqueteiras",
+      "title": "Barbie E As Tres Mosqueteiras",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie e as Tres Mosqueteiras",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822782.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie e as Tres Mosqueteiras",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822782.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_chelsea_o_aniversario_perdido",
+      "title": "Barbie & Chelsea O Aniversário Perdido",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie &amp; Chelsea: O Aniversário Perdido",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822735.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie &amp; Chelsea: O Aniversário Perdido",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822735.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_e_o_castelo_de_diamante",
+      "title": "Barbie E O Castelo De Diamante",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie e o Castelo de Diamante",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822781.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie e o Castelo de Diamante",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822781.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "my_little_pony_nova_geracao",
+      "title": "My Little Pony Nova Geração",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "My Little Pony: Nova Geração",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822743.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "My Little Pony: Nova Geração",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822743.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_e_as_sapatilhas_magicas",
+      "title": "Barbie E As Sapatilhas Magicas",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie e as Sapatilhas Magicas",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822783.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie e as Sapatilhas Magicas",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822783.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "a_abelhinha_maya_e_o_ovo_dourado",
+      "title": "A Abelhinha Maya E O Ovo Dourado",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "A Abelhinha Maya e O Ovo Dourado",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822741.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "A Abelhinha Maya e O Ovo Dourado",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822741.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "alo_amigos",
+      "title": "Alô, Amigos",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Alô, Amigos",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822764.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Alô, Amigos",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822764.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "o_caldeirao_magico",
+      "title": "O Caldeirão Mágico",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "O Caldeirão Mágico",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822755.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "O Caldeirão Mágico",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822755.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_super_princesa",
+      "title": "Barbie Super Princesa",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie: Super Princesa",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822742.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie: Super Princesa",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822742.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "dumbo",
+      "title": "Dumbo",
+      "poster": "https://image.tmdb.org/t/p/w500/4LDmbhF0aKqvWg5KjupctZJJXEm.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Dumbo",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822760.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Dumbo",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822760.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/4LDmbhF0aKqvWg5KjupctZJJXEm.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/8ScqrokK4tpYEZB90n5pyiF1VGX.jpg",
+      "year": "1985",
+      "genres": [
+        "Animação"
+      ],
+      "rating": 5.8,
+      "cast": [
+        {
+          "name": "Katie Leigh",
+          "character": "Dumbo (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/jApn1mOWTxQG6a8a3IJmgjRaxqH.jpg"
+        },
+        {
+          "name": "Jim Cummings",
+          "character": "Lionel (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/c0sQPRCM5Ri3F4gVyxPr4AcPmIq.jpg"
+        },
+        {
+          "name": "Patricia Parris",
+          "character": "Lilly (voice)",
+          "profile": ""
+        },
+        {
+          "name": "Hal Smith",
+          "character": "Fair Dinkum (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/xVXbKpSgCHvP5ymJNeB1fyf4GMP.jpg"
+        },
+        {
+          "name": "Will Ryan",
+          "character": "Barnaby (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/qRkyGcSju2VmEb7RTBM3Wpa0rvI.jpg"
+        },
+        {
+          "name": "Ron Gans",
+          "character": "Q.T. (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/2X41K7lZtqVC6CCINSU6V7704V5.jpg"
+        },
+        {
+          "name": "Walker Edmiston",
+          "character": "Sebastian (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/owFE05CO42VX3aSOe3tdd55mPhg.jpg"
+        },
+        {
+          "name": "Patty Maloney",
+          "character": "",
+          "profile": "https://image.tmdb.org/t/p/w185/8M4Tmj95RYnNlzkrLVrR4DybP6h.jpg"
+        }
+      ]
+    },
+    {
+      "id": "flummels_extintos",
+      "title": "Flummels Extintos!",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Flummels: Extintos!",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822736.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Flummels: Extintos!",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822736.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "barbie_em_vida_de_sereia",
+      "title": "Barbie Em Vida De Sereia",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Barbie Em Vida De Sereia",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822784.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Barbie Em Vida De Sereia",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822784.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "o_fantastico_halloween_do_tubacao",
+      "title": "O Fantástico Halloween Do Tubacão",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "O Fantástico Halloween do Tubacão",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822739.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "O Fantástico Halloween do Tubacão",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822739.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "o_cavaleiro_do_dragao",
+      "title": "O Cavaleiro Do Dragão",
+      "poster": "https://image.tmdb.org/t/p/w500/13J3kqXccDfDC2NDdLWNZVQXanU.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "O Cavaleiro do Dragão",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822745.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "O Cavaleiro do Dragão",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822745.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/13J3kqXccDfDC2NDdLWNZVQXanU.jpg",
+        "https://image.tmdb.org/t/p/w500/7C9TKvU5dNyhvoG9kQvRFsg6vlA.jpg",
+        "https://image.tmdb.org/t/p/w500/cr7ow6T0kKIuDPQYmyh8U2kpair.jpg",
+        "https://image.tmdb.org/t/p/w500/xtgmdOoYLAG4vkIasM99xDTlnMS.jpg",
+        "https://image.tmdb.org/t/p/w500/m1Jy2VK7rrUq7Mqc2GMXcqr1eQy.jpg",
+        "https://image.tmdb.org/t/p/w500/bxPvWi6Rxzi0GI4O0gPnri5ae82.jpg",
+        "https://image.tmdb.org/t/p/w500/m59piv8Er0ez3YkYg36J1F38Phu.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/j7FL6KfjEjrGSXt6peQw7U3VL0R.jpg",
+      "overview": "Durante uma merecida viagem gourmet pela China, nosso panda preferido é acusado injustamente de mau uso de uma arma mágica. Para limpar seu nome, Po se une a uma impaciente cavaleira inglesa em uma jornada épica.",
+      "year": "2022",
+      "genres": [
+        "Animação",
+        "Ação & Aventura",
+        "Comédia"
+      ],
+      "rating": 7.5,
+      "cast": [
+        {
+          "name": "Jack Black",
+          "character": "Po (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/rtCx0fiYxJVhzXXdwZE2XRTfIKE.jpg"
+        },
+        {
+          "name": "Rita Ora",
+          "character": "Wandering Blade (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/tti3t4tDPt0LgSfY2vBsR5rofn0.jpg"
+        },
+        {
+          "name": "Chris Geere",
+          "character": "Klaus Dumont (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/y5Ti23z47KY0XG7lzSLxffB0QKn.jpg"
+        },
+        {
+          "name": "Della Saba",
+          "character": "Veruca Dumont (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/q2ksier0nLdvKbGUzVmpblgl8NT.jpg"
+        },
+        {
+          "name": "James Hong",
+          "character": "Mr. Ping (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/v3lfw5aHOy0paOCx6WHiSnwzbH0.jpg"
+        },
+        {
+          "name": "Rahnuma Panthaky",
+          "character": "Rukhmini (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/hIMaOfQQmFnAlKy5aREXK0sGcBN.jpg"
+        },
+        {
+          "name": "Melissa Villaseñor",
+          "character": "Akna (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/144VoO4M5sU0Mn4lpTOYQFAgNVO.jpg"
+        },
+        {
+          "name": "Dustin Hoffman",
+          "character": "Shifu (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/yFjTzJHE6AFbwQifOlnNDzmiwlq.jpg"
+        }
+      ]
+    },
+    {
+      "id": "as_peripecias_de_um_ratinho_detetive",
+      "title": "As Peripécias De Um Ratinho Detetive",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "As Peripécias de um Ratinho Detetive",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822757.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "As Peripécias de um Ratinho Detetive",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822757.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "os_ursinhos_de_yellowstone",
+      "title": "Os Ursinhos De Yellowstone",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Os Ursinhos de Yellowstone",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822750.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Os Ursinhos de Yellowstone",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822750.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "cinderela_iii_uma_volta_no_tempo",
+      "title": "Cinderela Iii Uma Volta No Tempo",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Cinderela III: Uma Volta no Tempo",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822751.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Cinderela III: Uma Volta no Tempo",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822751.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
+    {
+      "id": "branca_de_neve_e_os_sete_anoes",
+      "title": "Branca De Neve E Os Sete Anoes",
+      "poster": "/Pirataflix/assets/Capas/default.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "episodes": [
+            {
+              "title": "Branca de Neve e os Sete Anoes",
+              "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822778.mp4",
+              "episode": 1
+            }
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "title": "Branca de Neve e os Sete Anoes",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/4822778.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "series",
+      "category": "infantil"
+    },
     {
       "id": "spidey_e_seus_amigos_espetaculares",
       "title": "Spidey E Seus Amigos Espetaculares",
