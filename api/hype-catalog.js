@@ -20,6 +20,44 @@ async function fetchAction(cfg,action,extra) {
   cache.set(key,{time:now,data:response.data});return response.data;
 }
 function norm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function titleKey(v){return norm(v).replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
+function catalogIndex(items){
+  const index=Object.create(null);
+  (items||[]).forEach(item=>{
+    const names=[item.name,item.title,item.o_name,item.original_name,item.original_title];
+    names.forEach(name=>{
+      const key=titleKey(name);if(!key)return;
+      (index[key]||(index[key]=[])).push(item);
+    });
+  });
+  return index;
+}
+function matchDiscoverTitle(entry,index){
+  const keys=[titleKey(entry.title),titleKey(entry.original)].filter(Boolean);
+  for(const key of keys){
+    const matches=index[key];if(!matches||!matches.length)continue;
+    const year=String(entry.year||'').slice(0,4);
+    if(year){
+      for(const item of matches){
+        const itemYear=String(item.year||item.releaseDate||item.release_date||'').slice(0,4);
+        if(itemYear===year)return item;
+      }
+    }
+    return matches[0];
+  }
+  return null;
+}
+function topAvailable(row,items,type){
+  const index=catalogIndex(items),titles=row&&Array.isArray(row.titles)?row.titles:[];
+  const out=[],seen=Object.create(null);
+  for(let i=0;i<titles.length&&out.length<10;i++){
+    const item=matchDiscoverTitle(titles[i]||{},index);if(!item)continue;
+    const id=String(type==='movie'?item.stream_id:item.series_id);
+    if(!id||id==='undefined'||seen[id])continue;
+    seen[id]=true;out.push(item);
+  }
+  return out;
+}
 function rate(x){const n=parseFloat(String(x.rating||'').replace(',','.'));return isFinite(n)?n:0;}
 function added(x){const n=parseInt(x.added||x.last_modified||0,10);return isFinite(n)?n:0;}
 module.exports=async function(req,res){
@@ -31,6 +69,26 @@ module.exports=async function(req,res){
   if(action==='status')return res.status(200).json({configured:cfg.ready});
   if(!cfg.ready)return res.status(200).json({error:'HYPETV_NOT_CONFIGURED'});
   try{
+    if(action==='discover'){
+      const cached=cache.get('discover:top10'),now=Date.now();
+      if(cached&&now-cached.time<10*60*1000)return res.status(200).json(cached.data);
+      const results=await Promise.all([
+        axios.get('https://hypetvbr.com/api/discover',{timeout:15000,maxRedirects:3,headers:{Accept:'application/json'}}),
+        fetchAction(cfg,'get_vod_streams'),
+        fetchAction(cfg,'get_series')
+      ]);
+      const payload=results[0].data||{},rows=Array.isArray(payload)?payload:(payload.rows||payload.data&&payload.data.rows||[]);
+      const movieRow=rows.find(row=>row&&(row.id==='top-movie'||row.kind==='movie'));
+      const seriesRow=rows.find(row=>row&&(row.id==='top-series'||row.kind==='series'));
+      const data={
+        top10:{
+          filmes:topAvailable(movieRow,results[1],'movie'),
+          series:topAvailable(seriesRow,results[2],'series')
+        }
+      };
+      cache.set('discover:top10',{time:now,data});
+      return res.status(200).json(data);
+    }
     if(action==='home'){
       const lists=await Promise.all([fetchAction(cfg,'get_vod_streams'),fetchAction(cfg,'get_series')]),ranked=[];
       lists[0].forEach(item=>ranked.push({type:'filmes',item}));
