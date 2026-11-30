@@ -208,6 +208,7 @@
     if (!menu) return;
     subcategoryOpen = true;
     menu.style.display = 'block';
+    $('subcategory-button').setAttribute('aria-expanded', 'true');
     var options = menu.querySelectorAll('.subcategory-option');
     for (var i = 0; i < options.length; i++) {
       options[i].className = 'subcategory-option' + (i === subcategorySelectedIndex ? ' selected' : '');
@@ -219,7 +220,9 @@
     var menu = $('subcategory-list');
     if (menu) menu.style.display = 'none';
     subcategoryOpen = false;
-    if (restoreFocus) focusEl($('subcategory-button'));
+    var button = $('subcategory-button');
+    if (button) button.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) focusEl(button);
   }
 
   function chooseSubcategory(index) {
