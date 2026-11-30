@@ -112,17 +112,32 @@ def parse_m3u(m3u_file):
                 if i + 1 < len(lines) and not lines[i + 1].startswith('#'):
                     parts = lines[i].split(',', 1)
                     raw_title = parts[1] if len(parts) > 1 else f"Episódio {episode_num}"
+                    group_match = re.search(r'group-title="([^"]*)"', lines[i], re.IGNORECASE)
+                    group_title = group_match.group(1).strip() if group_match else ''
                     ep_number = extract_episode_number(raw_title)
                     episodes.append({
                         'title': raw_title.strip(),
                         'url': lines[i + 1].strip(),
-                        'episode': ep_number or episode_num
+                        'episode': ep_number or episode_num,
+                        'group_title': group_title
                     })
                     episode_num += 1
         return episodes
     except Exception as e:
         print(f"      ⚠️  Parse error: {m3u_file.name} - {e}")
         return []
+
+def get_item_groups(episodes):
+    """Preserva os group-title originais das entradas M3U."""
+    result, seen = [], set()
+    for episode in episodes or []:
+        group = (episode.get('group_title') or '').strip()
+        key = group.lower()
+        if group and key not in seen:
+            seen.add(key)
+            result.append(group)
+    return result
+
 
 def get_poster_path_direct(item_name, category=""):
     """Retorna path da capa compatível com GitHub Pages e Vercel"""
@@ -171,6 +186,7 @@ def process_movie(m3u_file, output_list, category):
                 'title': movie_name,
                 'poster': poster_path,
                 'episodes': episodes,
+                'groups': get_item_groups(episodes),
                 'type': 'movie'
             }
             output_list.append(movie_data)
@@ -194,6 +210,7 @@ def process_single_m3u(m3u_file, output_list, folder_name, category, series_name
             'poster': poster_path,
             'seasons': [{'season': 1, 'episodes': episodes}],
             'episodes': episodes,
+            'groups': get_item_groups(episodes),
             'type': 'series',
             'category': category
         }
@@ -211,6 +228,7 @@ def process_multi_m3u(series_name, m3u_files, output_list, folder_name, category
             'title': series_name,
             'poster': poster_path,
             'seasons': [],
+            'groups': [],
             'type': 'series',
             'category': category
         }
@@ -220,6 +238,7 @@ def process_multi_m3u(series_name, m3u_files, output_list, folder_name, category
             episodes = parse_m3u(m3u_file)
             if episodes:
                 series_data['seasons'].append({'season': season_num, 'episodes': episodes})
+                series_data['groups'] = list(dict.fromkeys(series_data['groups'] + get_item_groups(episodes)))
         series_data['seasons'].sort(key=lambda x: x['season'])
         if len(series_data['seasons']) == 1:
             series_data['episodes'] = series_data['seasons'][0]['episodes']
