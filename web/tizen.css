@@ -862,7 +862,7 @@ button:focus {
 
 /* Página inicial, Top 10 e metadados do modal */
 #home-link{text-decoration:none;cursor:pointer}#home-link:focus{outline:3px solid #fff;outline-offset:5px}
-.top10-row{padding-top:12px;padding-bottom:30px}.top10-card{position:relative}.top10-rank{display:inline-block;vertical-align:middle;margin:0 10px 5px 0;color:#fff;font-size:34px;line-height:1;font-weight:900;-webkit-text-stroke:1px #111;text-shadow:2px 2px 5px #000;pointer-events:none}.top10-count{margin:0 0 8px 14px;color:#aaa;font-size:14px}
+.top10-row{padding-top:12px;padding-bottom:30px}.top10-card{position:relative}.top10-rank{position:absolute;top:10px;left:10px;bottom:auto;z-index:5;display:block;margin:0;color:#fff;font-size:34px;line-height:1;font-weight:900;-webkit-text-stroke:1px #111;text-shadow:2px 2px 5px #000;pointer-events:none}.top10-count{margin:0 0 8px 14px;color:#aaa;font-size:14px}
 .modal-genres{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
 .genre-tag{display:inline-block;background:rgba(229,9,20,.2);border:1px solid rgba(229,9,20,.45);color:#f3b5b5;padding:6px 12px;border-radius:18px;font-size:.82rem}
 .modal-tagline{color:#eee;font-style:italic;margin:12px 0}
