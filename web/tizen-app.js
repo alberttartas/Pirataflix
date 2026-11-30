@@ -1162,7 +1162,7 @@
       for(var i=0;i<items.length;i++){
         var card=makeCard(items[i],cat);card.className+=' top10-card';
         var rank=document.createElement('span');rank.className='top10-rank';rank.textContent=String(i+1);
-        var info=card.querySelector('.card-info');if(info)info.insertBefore(rank,info.firstChild);
+        var image=card.querySelector('.card-image-wrap');if(image)image.insertBefore(rank,image.firstChild);
         row.appendChild(card);
       }
       var count=document.createElement('div');count.className='top10-count';
