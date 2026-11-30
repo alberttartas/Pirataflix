@@ -348,19 +348,25 @@
   function loadHypeHome() {
     var token=++hypeRequestToken;currentCat='home';searchActive=false;setNavActive('home');
     $('subcategory-wrap').style.display='none';$('catalog').innerHTML='';$('no-results').style.display='none';
-    $('loading').style.display='none';$('catalog').style.display='block';renderHome([]);
-    ajax(hypeUrl('home'),function(err,data){
+    $('loading').style.display='none';$('catalog').style.display='block';renderHome([],[],false);
+    ajax(hypeUrl('discover'),function(err,data){
       if(token!==hypeRequestToken)return;
-      if(err||!data||data.error){showToast('Não foi possível carregar o Top 10 agora.',4000);return;}
-      var top=[],raw=data.top10||[];
-      for(var i=0;i<raw.length;i++){
-        var cat=raw[i].type==='series'?'series':'filmes',item=mapHypeItems(cat,[raw[i].item],'Top 10')[0];
-        if(!item)continue;
-        var list=vodData[cat]||(vodData[cat]=[]),exists=false;
-        for(var j=0;j<list.length;j++)if(list[j].id===item.id){item=list[j];exists=true;break;}
-        if(!exists)list.push(item);top.push({item:item,cat:cat});
+      if(err||!data||data.error){
+        renderHome([],[],true);
+        showToast('Não foi possível carregar os rankings HypeTV agora.',4000);return;
       }
-      renderHome(top);
+      function prepare(cat,raw,label){
+        var mapped=mapHypeItems(cat,raw||[],label),list=vodData[cat]||(vodData[cat]=[]);
+        for(var i=0;i<mapped.length;i++){
+          var exists=false;
+          for(var j=0;j<list.length;j++)if(String(list[j].id)===String(mapped[i].id)){mapped[i]=list[j];exists=true;break;}
+          if(!exists)list.push(mapped[i]);
+        }
+        return mapped;
+      }
+      var topMovies=prepare('filmes',data.top10&&data.top10.filmes,'Top 10 filmes');
+      var topSeries=prepare('series',data.top10&&data.top10.series,'Top 10 séries');
+      renderHome(topMovies,topSeries,true);
     });
   }
   function localTop10(){
@@ -1108,18 +1114,29 @@
     return out;
   }
 
-  function renderHome(top10){
+  function renderHome(topMovies,topSeries,loaded){
     currentCat='home';searchActive=false;activeGenreFilter='';activeYearFilter='';setNavActive('home');$('subcategory-wrap').style.display='none';
     var catalog=$('catalog');catalog.innerHTML='';
     var cwBox=document.createElement('div'),topBox=document.createElement('div');cwBox.id='cw-section';topBox.id='top10-section';
     catalog.appendChild(cwBox);catalog.appendChild(topBox);renderContinueWatching(cwBox);
     var noRes=$('no-results');noRes.style.display='none';
-    if(top10&&top10.length){
-      addSectionTitle(topBox,'Top 10');var row=document.createElement('div');row.className='cards-row top10-row';
-      for(var i=0;i<top10.length;i++){var card=makeCard(top10[i].item,top10[i].cat);card.className+=' top10-card';
-        var rank=document.createElement('span');rank.className='top10-rank';rank.textContent=String(i+1);card.insertBefore(rank,card.firstChild);row.appendChild(card);}
+    function appendRanking(title,items,cat){
+      if(!items||!items.length)return;
+      addSectionTitle(topBox,title);
+      var row=document.createElement('div');row.className='cards-row top10-row';
+      for(var i=0;i<items.length;i++){
+        var card=makeCard(items[i],cat);card.className+=' top10-card';
+        var rank=document.createElement('span');rank.className='top10-rank';rank.textContent=String(i+1);
+        card.insertBefore(rank,card.firstChild);row.appendChild(card);
+      }
       topBox.appendChild(row);
-    }else{noRes.style.display='block';noRes.textContent='Carregando destaques do catálogo...';}
+    }
+    appendRanking('Top 10 filmes',topMovies,'filmes');
+    appendRanking('Top 10 séries',topSeries,'series');
+    if((!topMovies||!topMovies.length)&&(!topSeries||!topSeries.length)){
+      noRes.style.display='block';
+      noRes.textContent=loaded?'Não encontramos títulos desses rankings disponíveis no catálogo.':'Carregando Top 10...';
+    }
   }
 
   function renderTvGrid(container, chs) {
