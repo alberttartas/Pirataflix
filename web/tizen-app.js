@@ -2537,6 +2537,10 @@ function safePlay(video) {
         moveSubcategorySelection(key === KEY.DOWN ? 1 : -1);
         return;
       }
+      if (key === KEY.LEFT || key === KEY.RIGHT) {
+        e.preventDefault();
+        return;
+      }
       if (key === KEY.ENTER) {
         e.preventDefault();
         chooseSubcategory(subcategorySelectedIndex);
