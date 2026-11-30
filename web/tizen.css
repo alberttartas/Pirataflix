@@ -1070,3 +1070,58 @@ button:focus {
   outline-offset: 3px;
   border-color: #e50914;
 }
+
+
+/* ── ETAPA 3–5: controles, filtros e ações compactas ── */
+.catalog-filters {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+.catalog-filters select {
+  min-width: 210px;
+  max-width: 320px;
+  padding: 12px 16px;
+  color: #fff;
+  background: #252525;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.favorite-toggle,
+.cw-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 8;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0,0,0,.78);
+  font-size: 26px;
+  line-height: 38px;
+  text-align: center;
+  padding: 0;
+}
+.favorite-toggle:focus,
+.cw-remove:focus {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  background: #e50914;
+}
+.cw-thumb-wrap { position: relative; }
+.cw-remove {
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 19px;
+  line-height: 32px;
+}
+.history-row { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
