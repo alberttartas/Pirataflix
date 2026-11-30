@@ -515,13 +515,25 @@
   // ─── DADOS ───────────────────────────────────────────────────────────────
 
   function getPoster(item, cat) {
-    if (cat === 'tv') {
-      if (item.tvg_logo && item.tvg_logo.indexOf('http') === 0) return item.tvg_logo;
-      return TV_POSTER;
-    }
-    if (item.poster && item.poster.indexOf('http') === 0) return item.poster;
-    var file = item.poster ? item.poster.split('/').pop() : 'default.jpg';
-    return RAW_BASE + '/assets/Capas/' + file;
+    if (!item) return cat === 'tv' ? TV_POSTER : DEFAULT_POSTER;
+    var value = cat === 'tv' ? item.tvg_logo : item.poster;
+    value = String(value || '').replace(/^\s+|\s+$/g, '');
+    if (/^https?:\/\//i.test(value)) return value;
+    if (/^\/\//.test(value)) return 'https:' + value;
+    if (cat === 'tv') return TV_POSTER;
+    if (/^data:image\//i.test(value)) return value;
+    var file = value ? value.split('/').pop() : 'default.jpg';
+    return RAW_BASE + '/assets/Capas/' + (file || 'default.jpg');
+  }
+
+  function getSavedPoster(poster, cat) {
+    poster = String(poster || '').replace(/^\s+|\s+$/g, '');
+    if (!poster) return '';
+    if (/^https?:\/\//i.test(poster) || /^data:image\//i.test(poster)) return poster;
+    if (/^\/\//.test(poster)) return 'https:' + poster;
+    if (cat === 'tv') return TV_POSTER;
+    var file = poster.split('/').pop();
+    return RAW_BASE + '/assets/Capas/' + (file || 'default.jpg');
   }
 
   function getEpList(item) {
@@ -540,10 +552,21 @@
 
   function findItem(cat, itemId) {
     var items = vodData[cat] || [];
+    var wanted = String(itemId === null || itemId === undefined ? '' : itemId);
+    if (!wanted) return null;
     for (var i = 0; i < items.length; i++) {
-      if (items[i].id === itemId || items[i].title === itemId) return items[i];
+      if (String(items[i].id === null || items[i].id === undefined ? '' : items[i].id) === wanted ||
+          String(items[i].title || '') === wanted) return items[i];
     }
     return null;
+  }
+
+  function findProgressItem(entry) {
+    if (!entry) return null;
+    var item = findItem(entry.category, entry.itemId);
+    if (item) return item;
+    var title = String(entry.seriesTitle || entry.title || '').replace(/\s+-\s+(?:epis[oó]dio|ep)\s*\d+.*$/i, '');
+    return title ? findItem(entry.category, title) : null;
   }
 
   function isPlayable(ep) { return !!ep && !!ep.url && !ep.locked; }
@@ -568,12 +591,24 @@
   function cwGet(videoId) { return cwAll()[videoId] || null; }
 
   function cwSave(obj) {
-    if (!obj.videoId || !obj.itemId) return;
+    if (!obj || !obj.videoId || !obj.itemId) return;
     try {
       var data = cwAll();
-      obj.timestamp = Date.now();
-      obj.progress  = obj.duration ? Math.round((obj.currentTime / obj.duration) * 100) : 0;
-      data[obj.videoId] = obj;
+      var previous = data[obj.videoId] || {};
+      var saved = {}, key;
+      for (key in previous) if (previous.hasOwnProperty(key)) saved[key] = previous[key];
+      for (key in obj) if (obj.hasOwnProperty(key) && obj[key] !== null && obj[key] !== undefined && obj[key] !== '') saved[key] = obj[key];
+      saved.itemId = String(obj.itemId);
+      saved.category = obj.category || previous.category || '';
+      saved.timestamp = Date.now();
+      saved.currentTime = isFinite(Number(saved.currentTime)) ? Number(saved.currentTime) : 0;
+      saved.duration = isFinite(Number(saved.duration)) ? Number(saved.duration) : 0;
+      saved.progress = saved.duration > 0 ? Math.round((saved.currentTime / saved.duration) * 100) : 0;
+      if (!saved.marker && saved.duration > 0 && saved.progress >= 95) {
+        cwRemoveSeries(saved.itemId, saved.category, data);
+      } else {
+        data[obj.videoId] = saved;
+      }
       localStorage.setItem(CW_KEY, JSON.stringify(data));
     } catch (e) {}
   }
@@ -586,36 +621,49 @@
     } catch (e) {}
   }
 
+  function cwRemoveSeries(itemId, cat, data) {
+    try {
+      data = data || cwAll();
+      var wanted = String(itemId);
+      for (var key in data) {
+        if (!data.hasOwnProperty(key)) continue;
+        var entry = data[key];
+        if (entry && String(entry.itemId) === wanted && (!cat || entry.category === cat)) delete data[key];
+      }
+      localStorage.setItem(CW_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
   function cwLatestFor(itemId, cat) {
     var all = cwAll();
     var best = null;
     for (var k in all) {
       if (!all.hasOwnProperty(k)) continue;
       var e = all[k];
-      if (e && e.itemId === itemId && e.category === cat &&
-          (!best || (e.timestamp || 0) > (best.timestamp || 0))) {
-        best = e;
-      }
+      if (e && String(e.itemId) === String(itemId) && e.category === cat &&
+          (!best || (e.timestamp || 0) > (best.timestamp || 0))) best = e;
     }
     return best;
   }
 
   function cwGetList() {
-    var raw  = cwAll();
-    var seen = {};
+    var raw = cwAll();
+    var latest = {};
     var keys = Object.keys(raw);
     for (var i = 0; i < keys.length; i++) {
       var entry = raw[keys[i]];
       if (!entry || !entry.itemId || !entry.category || entry.category === 'tv') continue;
-      var pct = entry.duration ? (entry.currentTime / entry.duration) * 100 : 0;
-      // Marcador (vídeo em iframe): só guarda o episódio, sem minuto
-      if (!entry.marker && (pct < 2 || pct > 95)) continue;
-      var dk = entry.itemId + '_' + entry.category;
-      if (!seen[dk] || (entry.timestamp || 0) > (seen[dk].timestamp || 0)) seen[dk] = entry;
+      var groupKey = String(entry.itemId) + '_' + entry.category;
+      if (!latest[groupKey] || (entry.timestamp || 0) > (latest[groupKey].timestamp || 0)) latest[groupKey] = entry;
     }
     var list = [];
-    var dks  = Object.keys(seen);
-    for (var di = 0; di < dks.length; di++) list.push(seen[dks[di]]);
+    var groups = Object.keys(latest);
+    for (var j = 0; j < groups.length; j++) {
+      var current = latest[groups[j]];
+      var pct = current.duration ? (Number(current.currentTime) / Number(current.duration)) * 100 : 0;
+      // Primeiro escolhe o registro mais recente; só depois filtra, evitando ressuscitar episódios antigos.
+      if (current.marker || (pct >= 2 && pct < 95)) list.push(current);
+    }
     list.sort(function (a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });
     return list.slice(0, 10);
   }
@@ -880,8 +928,10 @@
     card.setAttribute('tabindex', '0');
     card.setAttribute('data-key', 'w:' + entry.category + ':' + entry.itemId);
 
-    var item    = findItem(entry.category, entry.itemId);
-    var poster  = item ? getPoster(item, entry.category) : DEFAULT_POSTER;
+    var item    = findProgressItem(entry);
+    var catalogPoster = item ? getPoster(item, entry.category) : DEFAULT_POSTER;
+    var savedPoster = getSavedPoster(entry.poster, entry.category);
+    var poster  = savedPoster || catalogPoster;
     var isMarker = !!entry.marker;
     var pct     = (!isMarker && entry.duration) ? Math.round((entry.currentTime / entry.duration) * 100) : 0;
     var label   = entry.seriesTitle || entry.title || (item ? item.title : 'Sem título');
@@ -890,7 +940,7 @@
 
     var wrap = document.createElement('div');
     wrap.className = 'cw-thumb-wrap';
-    wrap.appendChild(makeImg(poster, DEFAULT_POSTER));
+    wrap.appendChild(makeImg(poster, catalogPoster !== poster ? catalogPoster : DEFAULT_POSTER));
     wrap.insertAdjacentHTML('beforeend',
       '<div class="cw-progress-bar"><div class="cw-progress-fill" style="width:' + pct + '%"></div></div>' +
       '<div class="cw-time-badge">' + (isMarker ? epLabel : fmt(entry.currentTime || 0)) + '</div>' +
@@ -911,15 +961,20 @@
   function resumeCw(entry) {
     rememberFocus();
 
-    var item = findItem(entry.category, entry.itemId);
-    if (!item) { playVideo(entry.url, entry.title, entry.itemId, entry.category, 0); return; }
+    var item = findProgressItem(entry);
+    var idx = parseInt(entry.episodeIndex, 10);
+    if (isNaN(idx) || idx < 0) idx = 0;
+    if (!item) {
+      if (entry.url) playVideo(entry.url, entry.title || entry.seriesTitle || 'Continuar assistindo', entry.itemId, entry.category, idx);
+      else showToast('Este conteúdo não está disponível no catálogo.');
+      return;
+    }
 
     var epList = getEpList(item);
-    var idx    = entry.episodeIndex || 0;
-    var ep     = epList[idx];
-    var url    = ep ? ep.url : (item.url || entry.url);
-    var title  = ep ? (item.title + ' - ' + (ep.title || 'Ep ' + (idx + 1))) : item.title;
-
+    var ep = epList[idx];
+    var url = (ep && ep.url) || entry.url || item.url || '';
+    var title = item.title + (ep ? (' - ' + (ep.title || 'Ep ' + (idx + 1))) : '');
+    if (!url) { openModal(entry.category, item.id || item.title); return; }
     playVideo(url, title, entry.itemId, entry.category, idx);
   }
 
@@ -2038,7 +2093,7 @@ function safePlay(video) {
 
     video.addEventListener('ended', function () {
       if (playerCat === 'tv') { closePlayer(true); return; }
-      cwRemove(playerItemId + '_' + playerEpIdx);
+      cwRemoveSeries(playerItemId, playerCat);
       playerEnded = true;
       var nxt = nextEpisode();
       if (nxt) {
