@@ -1949,7 +1949,7 @@ function safePlay(video) {
   // ─── FOCO: NAVEGAÇÃO ESPACIAL ────────────────────────────────────────────
 
   var SELECTORS = {
-    main:   '.nav-link, #search-input, .card',
+    main:   '.nav-link, #category-select, #search-input, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
     player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player'
   };
