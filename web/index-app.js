@@ -5,8 +5,14 @@
 (function() {
     'use strict';
 
-    var CATS = window.PirataCatalog.CATEGORIES;
-    var CAT_LABELS = window.PirataCatalog.LABELS;
+    var CATS = ['filmes', 'series', 'novelas', 'animes', 'infantil'];
+    var CAT_LABELS = {
+        filmes:   '🎬 Filmes',
+        series:   '📺 Séries',
+        novelas:  '💖 Novelas',
+        animes:   '👻 Animes',
+        infantil: '🧸 Infantil'
+    };
 
     // ─── AJAX HELPER ─────────────────────────────────────────────────────────
 
@@ -39,7 +45,7 @@
                 return;
             }
 
-            window.vodData = window.PirataCatalog.prepare(data);
+            window.vodData = data;
 
             ajax('channels.json', function(err2, chs) {
                 var channels = (err2 || !chs) ? [] : chs;
@@ -81,18 +87,12 @@
             title.textContent = CAT_LABELS[cat] || cat;
             section.appendChild(title);
 
-            var groups = window.PirataCatalog.groupItems(items);
-            if (!groups.length) groups = [{ label: 'Todos', items: items }];
-            groups.forEach(function(group) {
-                var subtitle = document.createElement('h3');
-                subtitle.className = 'catalog-subtitle';
-                subtitle.textContent = group.label;
-                section.appendChild(subtitle);
-                var row = document.createElement('div');
-                row.className = 'cards-row';
-                group.items.forEach(function(item) { row.appendChild(makeCard(item, cat)); });
-                section.appendChild(row);
+            var row = document.createElement('div');
+            row.className = 'cards-row';
+            items.forEach(function(item) {
+                row.appendChild(makeCard(item, cat));
             });
+            section.appendChild(row);
 
             content.appendChild(section);
             categoriasRenderizadas.push(cat + ' (' + items.length + ')');

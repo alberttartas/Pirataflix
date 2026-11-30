@@ -111,6 +111,204 @@
       .replace(/[ùúûü]/g, 'u').replace(/ç/g, 'c').replace(/ñ/g, 'n');
   }
 
+
+  // ─── ORIGEM HYPETV (Xtream JSON, carregamento por categoria) ─────────────
+  var hypeMode = false;
+  var hypeCategoryCache = {};
+  var hypeCategoryNames = {};
+  var hypeRequestToken = 0;
+
+  function hypeUrl(action, extra) {
+    var query = 'action=' + encodeURIComponent(action);
+    extra = extra || {};
+    for (var key in extra) if (extra.hasOwnProperty(key)) {
+      query += '&' + encodeURIComponent(key) + '=' + encodeURIComponent(extra[key]);
+    }
+    return '/api/hype-catalog?' + query;
+  }
+
+  function categoryAction(cat) {
+    if (cat === 'filmes') return 'get_vod_categories';
+    if (cat === 'tv') return 'get_live_categories';
+    return 'get_series_categories';
+  }
+
+  function streamAction(cat) {
+    if (cat === 'filmes') return 'get_vod_streams';
+    if (cat === 'tv') return 'get_live_streams';
+    return 'get_series';
+  }
+
+  function classifySeriesCategory(name) {
+    var n = normalizeStr(String(name || ''));
+    if (n.indexOf('novela') >= 0) return 'novelas';
+    if (n.indexOf('anime') >= 0) return 'animes';
+    if (n.indexOf('infantil') >= 0 || n.indexOf('kids') >= 0 || n.indexOf('desenho') >= 0) return 'infantil';
+    return 'series';
+  }
+
+  function categoriesFor(cat, list) {
+    if (cat === 'series' || cat === 'novelas' || cat === 'animes' || cat === 'infantil') {
+      var filtered = [];
+      for (var i = 0; i < list.length; i++) {
+        if (classifySeriesCategory(list[i].category_name) === cat) filtered.push(list[i]);
+      }
+      return filtered.length ? filtered : (cat === 'series' ? list : []);
+    }
+    return list;
+  }
+
+  function setCategoryOptions(list, selectedId) {
+    var select = $('category-select');
+    if (!select) return;
+    select.innerHTML = '';
+    for (var i = 0; i < list.length; i++) {
+      var option = document.createElement('option');
+      option.value = String(list[i].category_id);
+      option.textContent = list[i].category_name || ('Categoria ' + (i + 1));
+      select.appendChild(option);
+    }
+    select.style.display = list.length ? 'block' : 'none';
+    if (selectedId !== undefined && selectedId !== null) select.value = String(selectedId);
+  }
+
+  function hypeStreamUrl(type, id, extension) {
+    return '/api/hype-stream?type=' + encodeURIComponent(type) +
+      '&id=' + encodeURIComponent(id) + '&ext=' + encodeURIComponent(extension || (type === 'live' ? 'm3u8' : 'mp4'));
+  }
+
+  function mapHypeItems(cat, raw, categoryName) {
+    var out = [], i, item, id, ext;
+    raw = raw || [];
+    for (i = 0; i < raw.length; i++) {
+      item = raw[i] || {};
+      if (cat === 'filmes') {
+        id = item.stream_id;
+        ext = item.container_extension || 'mp4';
+        out.push({
+          id: String(id), title: item.name || 'Filme', poster: item.stream_icon || '',
+          year: item.year || '', rating: item.rating || '',
+          groups: [categoryName || 'Filmes'],
+          episodes: [{ episode: 1, title: item.name || 'Filme', url: hypeStreamUrl('movie', id, ext) }]
+        });
+      } else if (cat === 'tv') {
+        id = item.stream_id;
+        out.push({
+          _idx: i, title: item.name || 'Canal', name: item.name || 'Canal',
+          tvg_logo: item.stream_icon || '', tvg_id: item.epg_channel_id || '',
+          group: categoryName || 'TV', url: hypeStreamUrl('live', id, 'm3u8')
+        });
+      } else {
+        id = item.series_id;
+        out.push({
+          id: String(id), title: item.name || 'Série', poster: item.cover || '',
+          year: item.year || item.releaseDate || '', rating: item.rating || '',
+          groups: [categoryName || 'Séries'], _hypeSeriesId: String(id),
+          _detailsLoaded: false
+        });
+      }
+    }
+    return out;
+  }
+
+  function loadHypeCategory(cat) {
+    var token = ++hypeRequestToken;
+    currentCat = cat;
+    searchActive = false;
+    setNavActive(cat);
+    $('category-select').style.display = 'none';
+    $('catalog').innerHTML = '';
+    $('no-results').style.display = 'none';
+    $('loading').style.display = 'block';
+    $('loading').textContent = 'Carregando categorias...';
+
+    var cached = hypeCategoryCache[cat];
+    if (cached) {
+      showHypeCategories(cat, cached, token);
+      return;
+    }
+    ajax(hypeUrl(categoryAction(cat)), function (err, list) {
+      if (token !== hypeRequestToken) return;
+      if (err || !list || list.error) {
+        $('loading').textContent = 'Falha ao consultar categorias HypeTV.';
+        showToast('Erro HypeTV: ' + (err ? err.message : (list && list.error) || 'resposta inválida'), 4500);
+        return;
+      }
+      list = categoriesFor(cat, list);
+      hypeCategoryCache[cat] = list;
+      showHypeCategories(cat, list, token);
+    });
+  }
+
+  function showHypeCategories(cat, list, token) {
+    if (token !== hypeRequestToken) return;
+    if (!list.length) {
+      $('loading').style.display = 'none';
+      $('no-results').style.display = 'block';
+      $('no-results').textContent = 'Nenhuma categoria disponível nesta seção.';
+      setCategoryOptions([], null);
+      return;
+    }
+    setCategoryOptions(list, list[0].category_id);
+    loadHypeStreams(cat, list[0].category_id, list[0].category_name, token);
+  }
+
+  function loadHypeStreams(cat, categoryId, categoryName, parentToken) {
+    var token = parentToken || ++hypeRequestToken;
+    $('catalog').innerHTML = '';
+    $('no-results').style.display = 'none';
+    $('loading').style.display = 'block';
+    $('loading').textContent = 'Carregando ' + (categoryName || 'catálogo') + '...';
+    var action = streamAction(cat);
+    ajax(hypeUrl(action, { category_id: categoryId }), function (err, raw) {
+      if (token !== hypeRequestToken) return;
+      if (err || !raw || raw.error) {
+        $('loading').textContent = 'Não foi possível carregar esta categoria.';
+        showToast('Falha ao carregar catálogo HypeTV.', 4000);
+        return;
+      }
+      var items = mapHypeItems(cat, raw, categoryName);
+      if (cat === 'tv') {
+        channels = items;
+        for (var i = 0; i < channels.length; i++) channels[i]._idx = i;
+        vodData.tv = channels;
+      } else {
+        vodData[cat] = items;
+        window.PirataCatalog.prepare(vodData);
+      }
+      $('loading').style.display = 'none';
+      $('catalog').style.display = 'block';
+      renderCatalog(cat);
+      focusEl(activeNavLink());
+    });
+  }
+
+  function bindCategorySelect() {
+    var select = $('category-select');
+    if (!select) return;
+    select.onchange = function () {
+      var cat = currentCat, list = hypeCategoryCache[cat] || [], id = select.value, name = '';
+      for (var i = 0; i < list.length; i++) if (String(list[i].category_id) === String(id)) name = list[i].category_name;
+      loadHypeStreams(cat, id, name);
+    };
+  }
+
+  function loadLocalCatalog() {
+    hypeMode = false;
+    ajax('data.json', function (err, data) {
+      if (err || !data) { $('loading').textContent = 'Erro ao carregar catálogo.'; return; }
+      vodData = window.PirataCatalog.prepare(data);
+      ajax('channels.json', function (err2, chs) {
+        channels = (err2 || !chs) ? [] : chs;
+        for (var i = 0; i < channels.length; i++) channels[i]._idx = i;
+        vodData.tv = channels;
+        $('loading').style.display = 'none';
+        $('catalog').style.display = 'block';
+        renderCatalog(currentCat);
+      });
+    });
+  }
+
   function ajax(url, callback) {
     var xhr = new XMLHttpRequest();
     xhr.open('GET', url, true);
@@ -274,30 +472,22 @@
     bindScrollLoader();
     window.addEventListener('popstate', onPopState);
 
-    ajax('data.json', function (err, data) {
-      if (err || !data) {
-        $('loading').textContent = 'Erro ao carregar catálogo.';
-        return;
+    bindNav();
+    bindSearch();
+    bindModal();
+    bindCategorySelect();
+    ensurePrevButton();
+    bindPlayer();
+
+    ajax(hypeUrl('status'), function (err, status) {
+      if (!err && status && status.configured) {
+        hypeMode = true;
+        loadHypeCategory(currentCat);
+      } else if (!err && status && status.configured === false) {
+        loadLocalCatalog();
+      } else {
+        $('loading').textContent = 'Não foi possível conectar à origem HypeTV.';
       }
-      vodData = window.PirataCatalog.prepare(data);
-
-      ajax('channels.json', function (err2, chs) {
-        channels = (err2 || !chs) ? [] : chs;
-        for (var i = 0; i < channels.length; i++) channels[i]._idx = i;
-        vodData['tv'] = channels;
-
-        $('loading').style.display = 'none';
-        $('catalog').style.display = 'block';
-
-        renderCatalog(currentCat);
-        bindNav();
-        bindSearch();
-        bindModal();
-        ensurePrevButton();
-        bindPlayer();
-
-        focusEl(activeNavLink());
-      });
     });
   }
 
@@ -557,6 +747,43 @@
   function openModal(cat, itemId) {
     var item = findItem(cat, itemId);
     if (!item) return;
+
+    if (hypeMode && cat !== 'filmes' && cat !== 'tv' && !item._detailsLoaded && !item._detailsLoading) {
+      item._detailsLoading = true;
+      $('loading').style.display = 'block';
+      $('loading').textContent = 'Carregando episódios...';
+      ajax(hypeUrl('get_series_info', { series_id: item._hypeSeriesId || item.id }), function (err, detail) {
+        $('loading').style.display = 'none';
+        item._detailsLoading = false;
+        if (err || !detail || !detail.episodes) {
+          showToast('Não foi possível carregar os episódios desta série.', 4000);
+          return;
+        }
+        item.overview = (detail.info && detail.info.plot) || '';
+        item.backdrop = (detail.info && detail.info.backdrop) || '';
+        item.seasons = [];
+        var seasonKeys = Object.keys(detail.episodes).sort(function (a, b) { return Number(a) - Number(b); });
+        for (var si = 0; si < seasonKeys.length; si++) {
+          var seasonNum = Number(seasonKeys[si]) || (si + 1);
+          var sourceEpisodes = detail.episodes[seasonKeys[si]] || [];
+          var mappedEpisodes = [];
+          for (var ei = 0; ei < sourceEpisodes.length; ei++) {
+            var ep = sourceEpisodes[ei] || {};
+            var extension = ep.container_extension || 'mp4';
+            mappedEpisodes.push({
+              episode: ep.episode_num || (ei + 1),
+              title: ep.title || ('Episódio ' + (ei + 1)),
+              url: hypeStreamUrl('series', ep.id, extension),
+              locked: !ep.id
+            });
+          }
+          item.seasons.push({ season: seasonNum, episodes: mappedEpisodes });
+        }
+        item._detailsLoaded = true;
+        openModal(cat, itemId);
+      });
+      return;
+    }
 
     if (!isShown($('modal'))) rememberFocus();
 
@@ -1671,7 +1898,8 @@ function safePlay(video) {
       (function (link) {
         link.onclick = function () {
           $('search-input').value = '';
-          renderCatalog(link.getAttribute('data-cat'));
+          if (hypeMode) loadHypeCategory(link.getAttribute('data-cat'));
+          else renderCatalog(link.getAttribute('data-cat'));
           window.scrollTo(0, 0);
           link.focus(); // o foco fica no link; ↓ leva ao primeiro card
         };

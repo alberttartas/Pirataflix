@@ -823,3 +823,39 @@ button:focus {
   transition: opacity 0.25s;
 }
 #toast.show { opacity: 1; }
+/* Catálogo HypeTV: fileiras horizontais e pôsteres maiores para TV */
+#category-select {
+  max-width: 360px;
+  min-width: 190px;
+  padding: 9px 14px;
+  border: 1px solid #555;
+  border-radius: 5px;
+  background: #202020;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+#category-select:focus { outline: 3px solid #fff; }
+.cards-row {
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px 28px 30px;
+  margin: 0 -18px;
+  -webkit-overflow-scrolling: touch;
+}
+.cards-row::-webkit-scrollbar { display: none; }
+.card {
+  -webkit-flex: 0 0 220px;
+  flex: 0 0 220px;
+  width: 220px;
+  margin: 12px;
+}
+.card img { height: 330px; }
+.card-tv {
+  -webkit-flex-basis: 250px;
+  flex-basis: 250px;
+  width: 250px;
+}
+.card-tv img { height: 155px; }
