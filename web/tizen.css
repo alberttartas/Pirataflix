@@ -859,3 +859,12 @@ button:focus {
   width: 250px;
 }
 .card-tv img { height: 155px; }
+
+/* Página inicial, Top 10 e metadados do modal */
+#home-link{text-decoration:none;cursor:pointer}#home-link:focus{outline:3px solid #fff;outline-offset:5px}
+.top10-row{padding-top:18px;padding-bottom:30px}.top10-card{position:relative}
+.top10-rank{position:absolute;left:-7px;bottom:34px;z-index:3;color:#fff;font-size:76px;line-height:1;font-weight:900;-webkit-text-stroke:2px #111;text-shadow:3px 3px 8px #000;pointer-events:none}
+.modal-genres{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.genre-tag{display:inline-block;background:rgba(229,9,20,.2);border:1px solid rgba(229,9,20,.45);color:#f3b5b5;padding:6px 12px;border-radius:18px;font-size:.82rem}
+.modal-tagline{color:#eee;font-style:italic;margin:12px 0}
+.modal-facts{color:#aaa;font-size:.84rem;line-height:1.55;margin:14px 0 22px}.modal-facts strong{color:#ddd}

@@ -2,7 +2,7 @@
 (function (window) {
   'use strict';
   var CATEGORIES = ['filmes', 'series', 'novelas', 'animes', 'infantil'];
-  var LABELS = { filmes:'🎬 Filmes', series:'📺 Séries', novelas:'💖 Novelas', animes:'👻 Animes', infantil:'🧸 Infantil', tv:'📡 TV Ao Vivo' };
+  var LABELS = { filmes:'Filmes', series:'Séries', novelas:'Novelas', animes:'Animes', infantil:'Infantil', tv:'TV Ao Vivo' };
   function clean(v) { return String(v || '').replace(/^\s+|\s+$/g, ''); }
   function values(v) {
     if (!v) return [];
