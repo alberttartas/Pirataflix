@@ -21,19 +21,20 @@ async function fetchAction(cfg,action,extra) {
 }
 function norm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function titleKey(v){return norm(v).replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
+function cleanTitleKey(v){return titleKey(String(v||'').replace(/\\[[^\\]]*\\]|\\([^)]*\\)/g,' ').replace(/\\b(2160p|1080p|720p|480p|4k|uhd|fhd|hd|hdr|dublado|legendado|dual audio|dual-audio|multi audio|multi-audio|web dl|webrip|bluray|brrip)\\b/gi,' '));}
 function catalogIndex(items){
   const index=Object.create(null);
   (items||[]).forEach(item=>{
     const names=[item.name,item.title,item.o_name,item.original_name,item.original_title];
     names.forEach(name=>{
-      const key=titleKey(name);if(!key)return;
-      (index[key]||(index[key]=[])).push(item);
+      const keys=[titleKey(name),cleanTitleKey(name)];
+      keys.forEach(key=>{if(key)(index[key]||(index[key]=[])).push(item);});
     });
   });
   return index;
 }
 function matchDiscoverTitle(entry,index){
-  const keys=[titleKey(entry.title),titleKey(entry.original)].filter(Boolean);
+  const keys=[titleKey(entry.title),titleKey(entry.original),cleanTitleKey(entry.title),cleanTitleKey(entry.original)].filter((key,i,all)=>key&&all.indexOf(key)===i);
   for(const key of keys){
     const matches=index[key];if(!matches||!matches.length)continue;
     const year=String(entry.year||'').slice(0,4);
