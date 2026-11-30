@@ -124,6 +124,7 @@
   // ─── ORIGEM HYPETV (Xtream JSON, carregamento por categoria) ─────────────
   var hypeMode = false;
   var hypeCategoryCache = {};
+  var hypeAllCategoryCache = {};
   var hypeCategoryNames = {};
   var hypeRequestToken = 0;
 
@@ -368,6 +369,11 @@
 
     var cached = hypeCategoryCache[cat];
     if (cached) {
+      hypeCategoryNames = {};
+      var allCached = hypeAllCategoryCache[cat] || cached;
+      for (var ci = 0; ci < allCached.length; ci++) {
+        hypeCategoryNames[String(allCached[ci].category_id)] = allCached[ci].category_name || '';
+      }
       showHypeCategories(cat, cached, token);
       return;
     }
@@ -378,6 +384,7 @@
         showToast('Erro HypeTV: ' + (err ? err.message : (list && list.error) || 'resposta inválida'), 4500);
         return;
       }
+      hypeAllCategoryCache[cat] = list.slice(0);
       hypeCategoryNames = {};
       for (var i = 0; i < list.length; i++) {
         hypeCategoryNames[String(list[i].category_id)] = list[i].category_name || '';
