@@ -21,7 +21,13 @@ async function fetchAction(cfg,action,extra) {
 }
 function norm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function titleKey(v){return norm(v).replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();}
-function cleanTitleKey(v){return titleKey(String(v||'').replace(/\\[[^\\]]*\\]|\\([^)]*\\)/g,' ').replace(/\\b(2160p|1080p|720p|480p|4k|uhd|fhd|hd|hdr|dublado|legendado|dual audio|dual-audio|multi audio|multi-audio|web dl|webrip|bluray|brrip)\\b/gi,' '));}
+function cleanTitleKey(v){
+  return titleKey(String(v||'')
+    .replace(/\[[^\]]*\]|\([^)]*\)/g,' ')
+    .replace(/\b(19|20)\d{2}\b/g,' ')
+    .replace(/\b(2160p|1080p|720p|480p|4k|uhd|fhd|hd|hdr|dublado|legendado|dual audio|dual-audio|multi audio|multi-audio|web dl|webrip|bluray|brrip)\b/gi,' ')
+    .replace(/\s+/g,' '));
+}
 function catalogIndex(items){
   const index=Object.create(null);
   (items||[]).forEach(item=>{
