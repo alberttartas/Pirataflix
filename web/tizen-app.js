@@ -11,15 +11,8 @@
   var DEFAULT_POSTER = RAW_BASE + '/assets/Capas/default.jpg';
   var TV_POSTER      = RAW_BASE + '/assets/Capas/tv_default.jpg';
 
-  var CATS = ['filmes', 'series', 'novelas', 'animes', 'infantil'];
-  var CAT_LABELS = {
-    filmes:   '🎬 Filmes',
-    series:   '📺 Séries',
-    novelas:  '💖 Novelas',
-    animes:   '👻 Animes',
-    infantil: '🧸 Infantil',
-    tv:       '📡 TV Ao Vivo'
-  };
+  var CATS = window.PirataCatalog.CATEGORIES;
+  var CAT_LABELS = window.PirataCatalog.LABELS;
 
   var KEY = {
     ENTER: 13, ESC: 27, SPACE: 32, PGUP: 33, PGDN: 34,
@@ -286,7 +279,7 @@
         $('loading').textContent = 'Erro ao carregar catálogo.';
         return;
       }
-      vodData = data;
+      vodData = window.PirataCatalog.prepare(data);
 
       ajax('channels.json', function (err2, chs) {
         channels = (err2 || !chs) ? [] : chs;
@@ -410,8 +403,14 @@
       return;
     }
 
-    addSectionTitle(catBox, CAT_LABELS[cat] || cat);
-    catBox.appendChild(makeRow(items, function (it) { return makeCard(it, cat); }));
+    var groups = window.PirataCatalog.groupItems(items);
+    if (!groups.length) groups = [{ label: 'Todos', items: items }];
+    for (var gi = 0; gi < groups.length; gi++) {
+      addSectionTitle(catBox, groups[gi].label);
+      catBox.appendChild(makeRow(groups[gi].items, function (it) {
+        return makeCard(it, cat);
+      }));
+    }
   }
 
   function renderTvGrid(container, chs) {
