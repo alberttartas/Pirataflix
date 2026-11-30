@@ -142,14 +142,16 @@
     return '/api/hype-catalog?' + query;
   }
 
+  function isMovieCategory(cat) { return cat === 'filmes' || cat === 'infantil'; }
+
   function categoryAction(cat) {
-    if (cat === 'filmes') return 'get_vod_categories';
+    if (isMovieCategory(cat)) return 'get_vod_categories';
     if (cat === 'tv') return 'get_live_categories';
     return 'get_series_categories';
   }
 
   function streamAction(cat) {
-    if (cat === 'filmes') return 'get_vod_streams';
+    if (isMovieCategory(cat)) return 'get_vod_streams';
     if (cat === 'tv') return 'get_live_streams';
     return 'get_series';
   }
@@ -157,8 +159,8 @@
   function classifySeriesCategory(name) {
     var n = normalizeStr(String(name || '')).replace(/[_-]+/g, ' ');
     if (/novel|telenovela/.test(n)) return 'novelas';
-    if (/anime|animes|manga|mangas|japanese animation|animacao japonesa/.test(n)) return 'animes';
-    if (/infantil|kids|kid|children|child|cartoon|cartoons|desenho|desenhos|animacao|animacoes|animation|family|familia|crianca|criancas/.test(n)) return 'infantil';
+    if (/funimation|crunchyroll|anime|animes|manga|mangas|japanese animation|animacao japonesa/.test(n)) return 'animes';
+    if (/especial infantil|infantil|kids|kid|children|child|cartoon|cartoons|desenho|desenhos|animacao|animacoes|animation|family|familia|crianca|criancas/.test(n)) return 'infantil';
     return 'series';
   }
 
@@ -200,12 +202,17 @@
   }
 
   function categoriesFor(cat, list) {
-    if (cat === 'series' || cat === 'novelas' || cat === 'animes' || cat === 'infantil') {
-      var filtered = [];
-      for (var i = 0; i < list.length; i++) {
-        if (classifySeriesCategory(list[i].category_name) === cat) filtered.push(list[i]);
+    var filtered = [], i, classified;
+    if (cat === 'filmes' || cat === 'series' || cat === 'novelas' || cat === 'animes' || cat === 'infantil') {
+      for (i = 0; i < list.length; i++) {
+        classified = classifySeriesCategory(list[i].category_name);
+        if (cat === 'filmes') {
+          if (classified !== 'infantil') filtered.push(list[i]);
+        } else if (classified === cat) {
+          filtered.push(list[i]);
+        }
       }
-      return filtered.length ? filtered : (cat === 'series' ? list : []);
+      return cat === 'filmes' ? filtered : (filtered.length ? filtered : (cat === 'series' ? list : []));
     }
     return list;
   }
@@ -229,7 +236,7 @@
       subcategoryOpen = false;
       return;
     }
-    wrap.style.display = 'block';
+    wrap.style.display = 'none';
     for (var i = 0; i < subcategoryOptions.length; i++) {
       (function (index) {
         var item = document.createElement('button');
@@ -281,7 +288,8 @@
     } else {
       localSelectedIndex = index;
       renderCatalog(currentCat);
-      focusEl($('subcategory-button'));
+      var genreSelect = $('filter-genre');
+      if (genreSelect) focusEl(genreSelect);
     }
   }
 
@@ -308,7 +316,7 @@
     raw = raw || [];
     for (i = 0; i < raw.length; i++) {
       item = raw[i] || {};
-      if (cat === 'filmes') {
+      if (isMovieCategory(cat)) {
         id = item.stream_id;
         ext = item.container_extension || 'mp4';
         out.push({
@@ -1049,16 +1057,35 @@
       var match = String(items[i].year || '').match(/\d{4}/);
       if (match && !years[match[0]]) { years[match[0]] = true; yearList.push(match[0]); }
     }
-    if (!genreList.length && !yearList.length) return;
+    if (!genreList.length && !yearList.length && !subcategoryOptions.length) return;
     genreList.sort(); yearList.sort(function (a, b) { return Number(b) - Number(a); });
     var panel = document.createElement('div'); panel.id = 'catalog-filters'; panel.className = 'catalog-filters';
     var genre = document.createElement('select'); genre.id = 'filter-genre';
-    var allGenre = document.createElement('option'); allGenre.value = ''; allGenre.textContent = 'Todos os gêneros'; genre.appendChild(allGenre);
+    var allGenre = document.createElement('option'); allGenre.value = ''; allGenre.textContent = 'Todos os gêneros / categorias'; genre.appendChild(allGenre);
     for (var gi = 0; gi < genreList.length; gi++) {
       var go = document.createElement('option'); go.value = genreList[gi]; go.textContent = genreList[gi]; genre.appendChild(go);
     }
+    if (subcategoryOptions.length) {
+      var subGroup = document.createElement('optgroup'); subGroup.label = 'Subcategorias';
+      for (var si = 0; si < subcategoryOptions.length; si++) {
+        var so = document.createElement('option');
+        so.value = '__subcategory__' + si;
+        so.textContent = plainLabel(subcategoryOptions[si].category_name || ('Categoria ' + (si + 1)));
+        if (si === subcategorySelectedIndex) so.textContent = '✓ ' + so.textContent;
+        subGroup.appendChild(so);
+      }
+      genre.appendChild(subGroup);
+    }
     genre.value = activeGenreFilter;
-    genre.onchange = function () { activeGenreFilter = genre.value; renderCatalog(cat); };
+    genre.onchange = function () {
+      var selectedValue = genre.value;
+      if (selectedValue.indexOf('__subcategory__') === 0) {
+        chooseSubcategory(Number(selectedValue.slice(15)));
+        return;
+      }
+      activeGenreFilter = selectedValue;
+      renderCatalog(cat);
+    };
     var year = document.createElement('select'); year.id = 'filter-year';
     var allYear = document.createElement('option'); allYear.value = ''; allYear.textContent = 'Todos os anos'; year.appendChild(allYear);
     for (var yi = 0; yi < yearList.length; yi++) {
@@ -1299,14 +1326,14 @@
 
     if(hypeMode&&cat!=='tv'&&!item._detailsLoaded&&!item._detailsLoading){
       item._detailsLoading=true;$('loading').style.display='block';
-      $('loading').textContent=cat==='filmes'?'Carregando informações...':'Carregando informações e episódios...';
-      var action=cat==='filmes'?'get_vod_info':'get_series_info';
-      var params=cat==='filmes'?{vod_id:item._hypeStreamId||item.id}:{series_id:item._hypeSeriesId||item.id};
+      $('loading').textContent=isMovieCategory(cat)?'Carregando informações...':'Carregando informações e episódios...';
+      var action=isMovieCategory(cat)?'get_vod_info':'get_series_info';
+      var params=isMovieCategory(cat)?{vod_id:item._hypeStreamId||item.id}:{series_id:item._hypeSeriesId||item.id};
       ajax(hypeUrl(action,params),function(err,detail){
         $('loading').style.display='none';item._detailsLoading=false;
         if(!err&&detail&&!detail.error){
           applyHypeMetadata(item,detail.info||{});
-          if(cat!=='filmes'&&detail.episodes){
+          if(!isMovieCategory(cat)&&detail.episodes){
             item.seasons=[];var keys=Object.keys(detail.episodes).sort(function(x,y){return Number(x)-Number(y);});
             for(var si=0;si<keys.length;si++){
               var sn=Number(keys[si])||(si+1),src=detail.episodes[keys[si]]||[],eps=[];
