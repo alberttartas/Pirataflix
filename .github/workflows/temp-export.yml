@@ -1,0 +1,23 @@
+name: Export Pirataflix HypeTV patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api/hype-catalog.js'
+      - 'api/hype-stream.js'
+      - 'web/tizen-app.js'
+      - 'web/tizen.html'
+      - 'web/tizen.css'
+      - '.github/workflows/temp-export.yml'
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package changed files only
+        run: zip -r Pirataflix-HypeTV-Xtream.zip api/hype-catalog.js api/hype-stream.js web/tizen-app.js web/tizen.html web/tizen.css
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pirataflix-HypeTV-Xtream
+          path: Pirataflix-HypeTV-Xtream.zip
+          if-no-files-found: error
