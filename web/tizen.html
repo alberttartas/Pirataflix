@@ -33,6 +33,8 @@
       <button id="profile-button" type="button" aria-label="Menu do usuário" aria-expanded="false">👤</button>
       <div id="profile-menu" style="display:none" role="menu">
         <div class="profile-menu-title">Perfil único</div>
+        <button id="profile-favorites" class="profile-menu-item" type="button" role="menuitem">★ Meus Favoritos</button>
+        <button id="profile-history" class="profile-menu-item" type="button" role="menuitem">Histórico de reprodução</button>
         <button id="profile-clear-history" class="profile-menu-item" type="button" role="menuitem">Limpar histórico de reprodução</button>
         <button id="profile-close" class="profile-menu-item" type="button" role="menuitem">Fechar</button>
       </div>
@@ -58,7 +60,7 @@
   <!-- PLAYER DE VÍDEO -->
   <div id="player-wrap" style="display:none">
     <div id="player-video-container">
-      <video id="player" tabindex="-1" autoplay playsinline style="display:block; width:100%; height:100%;"></video>
+      <video id="player" tabindex="-1" autoplay playsinline preload="none" style="display:block; width:100%; height:100%;"></video>
     </div>
     <div id="player-controls">
       <div id="player-title"></div>
