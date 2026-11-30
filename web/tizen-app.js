@@ -42,6 +42,8 @@
   var currentCat   = 'home';
   var searchActive = false;
   var searchTimer  = null;
+  var localSubgroups = [];
+  var localSelectedIndex = 0;
 
   // Player
   var playerUrl      = '';
@@ -316,9 +318,15 @@
     var select = $('category-select');
     if (!select) return;
     select.onchange = function () {
-      var cat = currentCat, list = hypeCategoryCache[cat] || [], id = select.value, name = '';
-      for (var i = 0; i < list.length; i++) if (String(list[i].category_id) === String(id)) name = list[i].category_name;
-      loadHypeStreams(cat, id, name);
+      var cat = currentCat, id = select.value;
+      if (hypeMode) {
+        var list = hypeCategoryCache[cat] || [], name = '';
+        for (var i = 0; i < list.length; i++) if (String(list[i].category_id) === String(id)) name = list[i].category_name;
+        loadHypeStreams(cat, id, name);
+      } else {
+        localSelectedIndex = Math.max(0, parseInt(id, 10) || 0);
+        renderCatalog(cat);
+      }
     };
   }
 
@@ -490,6 +498,49 @@
     return list.slice(0, 10);
   }
 
+  // ─── PERFIL ÚNICO / MENU DO USUÁRIO ───────────────────────────────────────
+
+  function isProfileMenuOpen() {
+    var menu = $('profile-menu');
+    return !!menu && menu.style.display !== 'none';
+  }
+
+  function openProfileMenu() {
+    var menu = $('profile-menu');
+    if (!menu) return;
+    menu.style.display = 'block';
+    $('profile-button').setAttribute('aria-expanded', 'true');
+    focusEl($('profile-clear-history'));
+  }
+
+  function closeProfileMenu(restore) {
+    var menu = $('profile-menu');
+    if (!menu) return;
+    menu.style.display = 'none';
+    $('profile-button').setAttribute('aria-expanded', 'false');
+    if (restore) focusEl($('profile-button'));
+  }
+
+  function clearWatchHistory() {
+    try { localStorage.removeItem(CW_KEY); } catch (e) {}
+    closeProfileMenu(true);
+    refreshContinueWatching();
+    showToast('Histórico de reprodução limpo.');
+  }
+
+  function bindProfileMenu() {
+    var button = $('profile-button');
+    var clear = $('profile-clear-history');
+    if (!button || !clear) return;
+    button.onclick = function () {
+      if (isProfileMenuOpen()) closeProfileMenu(false);
+      else openProfileMenu();
+    };
+    clear.onclick = clearWatchHistory;
+    var close = $('profile-close');
+    if (close) close.onclick = function () { closeProfileMenu(true); };
+  }
+
   // ─── INIT ────────────────────────────────────────────────────────────────
 
   function init() {
@@ -506,6 +557,7 @@
     bindSearch();
     bindModal();
     bindCategorySelect();
+    bindProfileMenu();
     ensurePrevButton();
     bindPlayer();
 
@@ -593,44 +645,53 @@
   }
 
   function renderCatalog(cat) {
-    currentCat   = cat;
+    if (currentCat !== cat) localSelectedIndex = 0;
+    currentCat = cat;
     searchActive = false;
     setNavActive(cat);
 
     var catalog = $('catalog');
     catalog.innerHTML = '';
-
-    var cwBox  = document.createElement('div');
-    cwBox.id = 'cw-section';
     var catBox = document.createElement('div');
     catBox.id = 'cat-section';
-    catalog.appendChild(cwBox);
     catalog.appendChild(catBox);
-
-    renderContinueWatching(cwBox);
 
     var noRes = $('no-results');
     noRes.style.display = 'none';
+    var selector = $('category-select');
 
     if (cat === 'tv') {
+      if (selector) selector.style.display = 'none';
       renderTvGrid(catBox, channels);
       return;
     }
 
     var items = vodData[cat] || [];
     if (!items.length) {
+      if (selector) selector.style.display = 'none';
       noRes.style.display = 'block';
       return;
     }
 
     var groups = window.PirataCatalog.groupItems(items);
     if (!groups.length) groups = [{ label: 'Todos', items: items }];
-    for (var gi = 0; gi < groups.length; gi++) {
-      addSectionTitle(catBox, groups[gi].label);
-      catBox.appendChild(makeRow(groups[gi].items, function (it) {
-        return makeCard(it, cat);
-      }));
+    if (!hypeMode) {
+      localSubgroups = groups;
+      if (groups.length > 1) {
+        if (selector) {
+          var options = [];
+          for (var oi = 0; oi < groups.length; oi++) options.push({ category_id: oi, category_name: groups[oi].label });
+          setCategoryOptions(options, localSelectedIndex);
+        }
+      } else if (selector) selector.style.display = 'none';
     }
+
+    var selected = hypeMode ? groups[0] : groups[Math.min(localSelectedIndex, groups.length - 1)];
+    if (!selected) selected = groups[0];
+    addSectionTitle(catBox, selected.label);
+    catBox.appendChild(makeRow(selected.items, function (it) {
+      return makeCard(it, cat);
+    }));
   }
 
   function renderHome(top10){
@@ -2015,7 +2076,7 @@ function safePlay(video) {
   // ─── FOCO: NAVEGAÇÃO ESPACIAL ────────────────────────────────────────────
 
   var SELECTORS = {
-    main:   '#home-link, .nav-link, #category-select, #search-input, .card',
+    main:   '#home-link, .nav-link, #category-select, #search-input, #profile-button, .profile-menu-item, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
     player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player'
   };
@@ -2265,6 +2326,7 @@ function safePlay(video) {
   // Retorna true se o Voltar foi tratado aqui; false = deixa o navegador agir
   function onBack(scope) {
     if (scope === 'modal') { closeModal(true); return true; }
+    if (scope === 'main' && isProfileMenuOpen()) { closeProfileMenu(true); return true; }
 
     var input = $('search-input');
     if (searchActive || (input && input.value)) {
@@ -2397,6 +2459,21 @@ function safePlay(video) {
     var key    = e.keyCode || e.which;
     var scope  = getScope();
     var active = document.activeElement;
+
+    // O seletor de subcategorias usa as setas esquerda/direita do controle remoto.
+    if (scope === 'main' && active && active.id === 'category-select' &&
+        (key === KEY.LEFT || key === KEY.RIGHT)) {
+      var categorySelect = active;
+      var nextIndex = categorySelect.selectedIndex + (key === KEY.RIGHT ? 1 : -1);
+      if (nextIndex < 0) nextIndex = categorySelect.options.length - 1;
+      if (nextIndex >= categorySelect.options.length) nextIndex = 0;
+      if (categorySelect.options.length) {
+        e.preventDefault();
+        categorySelect.selectedIndex = nextIndex;
+        if (categorySelect.onchange) categorySelect.onchange();
+      }
+      return;
+    }
 
     // No navegador, o Voltar da TV vira history.back() → tratado em onPopState
     if (key === KEY.BACK && !isTizenApp()) return;
