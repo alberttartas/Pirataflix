@@ -28,8 +28,9 @@
     'MediaRewind', 'MediaFastForward', 'ChannelUp', 'ChannelDown'
   ];
 
-  var BATCH        = 40;    // cards renderizados por lote
+  var BATCH        = 24;    // lote menor para TVs com pouca memória
   var CW_KEY       = 'pirataflix_progressos';
+  var FAV_KEY      = 'pirataflix_favoritos';
   var EXIT_WINDOW  = 2500;  // ms para confirmar saída com Voltar
 
   // IDs dos controles que não funcionam no modo iframe
@@ -47,6 +48,8 @@
   var subcategoryOptions = [];
   var subcategorySelectedIndex = 0;
   var subcategoryOpen = false;
+  var activeGenreFilter = '';
+  var activeYearFilter = '';
 
   // Player
   var playerUrl      = '';
@@ -59,6 +62,7 @@
   var playerOrig     = '';   // URL original do Blogger (para voltar ao iframe se o direto falhar)
   var resolveTok     = 0;    // invalida resoluções do Blogger em andamento
   var hlsInstance    = null;
+  var hlsRecoveryCount = 0;
   var controlsTimer  = null;
   var progressInterval = null;
   var seekStreak     = 0;
@@ -470,25 +474,33 @@
 
   function ajax(url, callback) {
     var xhr = new XMLHttpRequest();
+    var completed = false;
+    function finish(err, data) {
+      if (completed) return;
+      completed = true;
+      callback(err, data);
+    }
     xhr.open('GET', url, true);
+    xhr.timeout = 15000;
     xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
+      if (xhr.readyState !== 4 || completed) return;
       if (xhr.status === 200) {
-        try {
-          callback(null, JSON.parse(xhr.responseText));
-        } catch (e) {
-          callback(e, null);
-        }
+        try { finish(null, JSON.parse(xhr.responseText)); }
+        catch (e) { finish(e, null); }
       } else {
-        callback(new Error('HTTP ' + xhr.status), null);
+        finish(new Error('HTTP ' + xhr.status), null);
       }
     };
-    xhr.send();
+    xhr.onerror = function () { finish(new Error('Falha de rede'), null); };
+    xhr.ontimeout = function () { finish(new Error('Tempo limite da requisição'), null); };
+    try { xhr.send(); } catch (sendError) { finish(sendError, null); }
   }
 
   function makeImg(src, fallback) {
     var img = document.createElement('img');
     img.alt = '';
+    // Navegadores recentes adiam imagens fora da tela; versões antigas ignoram o atributo.
+    try { img.setAttribute('loading', 'lazy'); } catch (e) {}
     img.onerror = function () { this.onerror = null; this.src = fallback; };
     img.src = src;
     return img;
@@ -647,7 +659,7 @@
     return best;
   }
 
-  function cwGetList() {
+  function cwGetList(limit) {
     var raw = cwAll();
     var latest = {};
     var keys = Object.keys(raw);
@@ -666,7 +678,93 @@
       if (current.marker || (pct >= 2 && pct < 95)) list.push(current);
     }
     list.sort(function (a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });
-    return list.slice(0, 10);
+    return list.slice(0, limit || 10);
+  }
+
+  // ─── FAVORITOS ──────────────────────────────────────────────────────────
+
+  function favAll() {
+    try {
+      var data = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
+      return Object.prototype.toString.call(data) === '[object Array]' ? data : [];
+    } catch (e) { return []; }
+  }
+
+  function isFavorite(cat, itemId) {
+    var list = favAll(), key = String(cat) + '_' + String(itemId);
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].key === key) return true;
+    return false;
+  }
+
+  function toggleFavorite(item, cat) {
+    if (!item) return;
+    var id = item.id || item.title;
+    var key = String(cat) + '_' + String(id);
+    var list = favAll(), found = -1;
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].key === key) { found = i; break; }
+    if (found >= 0) {
+      list.splice(found, 1);
+      showToast('Removido dos favoritos.');
+    } else {
+      list.push({
+        key: key, category: cat, itemId: String(id), title: item.title || '',
+        poster: getPoster(item, cat), year: item.year || '', rating: item.rating || '',
+        genres: item.genres || item.groups || [], overview: item.overview || '',
+        backdrop: item.backdrop || '', _hypeSeriesId: item._hypeSeriesId || '',
+        _hypeStreamId: item._hypeStreamId || '', timestamp: Date.now()
+      });
+      showToast('Adicionado aos favoritos.');
+    }
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); }
+    catch (e) { showToast('Não foi possível salvar o favorito.'); }
+    if (currentCat === 'favorites') renderFavorites();
+  }
+
+  function favoriteItem(saved) {
+    var item = findItem(saved.category, saved.itemId);
+    if (item) return item;
+    item = {
+      id: saved.itemId, title: saved.title || 'Sem título', poster: saved.poster || '',
+      year: saved.year || '', rating: saved.rating || '', genres: saved.genres || [],
+      overview: saved.overview || '', backdrop: saved.backdrop || '',
+      _hypeSeriesId: saved._hypeSeriesId || '', _hypeStreamId: saved._hypeStreamId || ''
+    };
+    if (!vodData[saved.category]) vodData[saved.category] = [];
+    vodData[saved.category].push(item);
+    return item;
+  }
+
+  function renderFavorites() {
+    currentCat = 'favorites'; searchActive = false;
+    setNavActive(''); $('subcategory-wrap').style.display = 'none';
+    var catalog = $('catalog'), noRes = $('no-results'), list = favAll();
+    catalog.innerHTML = ''; noRes.style.display = 'none';
+    addSectionTitle(catalog, '★ Meus Favoritos');
+    if (!list.length) {
+      noRes.style.display = 'block'; noRes.textContent = 'Você ainda não adicionou favoritos.';
+      return;
+    }
+    var items = [];
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i] || !list[i].category || !list[i].itemId) continue;
+      items.push({ item: favoriteItem(list[i]), cat: list[i].category });
+    }
+    catalog.appendChild(makeRow(items, function (entry) { return makeCard(entry.item, entry.cat); }));
+  }
+
+  function renderHistory() {
+    currentCat = 'history'; searchActive = false;
+    setNavActive(''); $('subcategory-wrap').style.display = 'none';
+    var catalog = $('catalog'), noRes = $('no-results'), list = cwGetList(1000);
+    catalog.innerHTML = ''; noRes.style.display = 'none';
+    addSectionTitle(catalog, 'Histórico de Reprodução');
+    if (!list.length) {
+      noRes.style.display = 'block'; noRes.textContent = 'Nenhum conteúdo no histórico.';
+      return;
+    }
+    var row = document.createElement('div'); row.className = 'cards-row history-row';
+    for (var i = 0; i < list.length; i++) row.appendChild(makeCwCard(list[i]));
+    catalog.appendChild(row);
   }
 
   // ─── PERFIL ÚNICO / MENU DO USUÁRIO ───────────────────────────────────────
@@ -681,7 +779,7 @@
     if (!menu) return;
     menu.style.display = 'block';
     $('profile-button').setAttribute('aria-expanded', 'true');
-    focusEl($('profile-clear-history'));
+    focusEl($('profile-favorites') || $('profile-clear-history'));
   }
 
   function closeProfileMenu(restore) {
@@ -702,12 +800,16 @@
   function bindProfileMenu() {
     var button = $('profile-button');
     var clear = $('profile-clear-history');
+    var favorites = $('profile-favorites');
+    var historyButton = $('profile-history');
     if (!button || !clear) return;
     button.onclick = function () {
       if (isProfileMenuOpen()) closeProfileMenu(false);
       else openProfileMenu();
     };
     clear.onclick = clearWatchHistory;
+    if (favorites) favorites.onclick = function () { closeProfileMenu(false); renderFavorites(); window.scrollTo(0, 0); focusEl(activeNavLink()); };
+    if (historyButton) historyButton.onclick = function () { closeProfileMenu(false); renderHistory(); window.scrollTo(0, 0); focusEl(activeNavLink()); };
     var close = $('profile-close');
     if (close) close.onclick = function () { closeProfileMenu(true); };
   }
@@ -817,7 +919,11 @@
   }
 
   function renderCatalog(cat) {
-    if (currentCat !== cat) localSelectedIndex = 0;
+    if (currentCat !== cat) {
+      localSelectedIndex = 0;
+      activeGenreFilter = '';
+      activeYearFilter = '';
+    }
     currentCat = cat;
     searchActive = false;
     setNavActive(cat);
@@ -860,14 +966,61 @@
 
     var selected = hypeMode ? groups[0] : groups[Math.min(localSelectedIndex, groups.length - 1)];
     if (!selected) selected = groups[0];
-    addSectionTitle(catBox, selected.label);
-    catBox.appendChild(makeRow(selected.items, function (it) {
+    renderCatalogFilters(catBox, selected.items, cat);
+    var visibleItems = filterCatalogItems(selected.items);
+    if (!visibleItems.length) {
+      noRes.style.display = 'block';
+      noRes.textContent = 'Nenhum conteúdo corresponde aos filtros selecionados.';
+      return;
+    }
+    addSectionTitle(catBox, selected.label + (visibleItems.length !== selected.items.length ? ' (' + visibleItems.length + ')' : ''));
+    catBox.appendChild(makeRow(visibleItems, function (it) {
       return makeCard(it, cat);
     }));
   }
 
+  function renderCatalogFilters(container, items, cat) {
+    var genres = {}, years = {}, genreList = [], yearList = [];
+    for (var i = 0; i < items.length; i++) {
+      var values = metadataList(items[i].genres && items[i].genres.length ? items[i].genres : (items[i].genre || items[i].groups || []));
+      for (var g = 0; g < values.length; g++) if (!genres[values[g]]) { genres[values[g]] = true; genreList.push(values[g]); }
+      var match = String(items[i].year || '').match(/\d{4}/);
+      if (match && !years[match[0]]) { years[match[0]] = true; yearList.push(match[0]); }
+    }
+    if (!genreList.length && !yearList.length) return;
+    genreList.sort(); yearList.sort(function (a, b) { return Number(b) - Number(a); });
+    var panel = document.createElement('div'); panel.id = 'catalog-filters'; panel.className = 'catalog-filters';
+    var genre = document.createElement('select'); genre.id = 'filter-genre';
+    var allGenre = document.createElement('option'); allGenre.value = ''; allGenre.textContent = 'Todos os gêneros'; genre.appendChild(allGenre);
+    for (var gi = 0; gi < genreList.length; gi++) {
+      var go = document.createElement('option'); go.value = genreList[gi]; go.textContent = genreList[gi]; genre.appendChild(go);
+    }
+    genre.value = activeGenreFilter;
+    genre.onchange = function () { activeGenreFilter = genre.value; renderCatalog(cat); };
+    var year = document.createElement('select'); year.id = 'filter-year';
+    var allYear = document.createElement('option'); allYear.value = ''; allYear.textContent = 'Todos os anos'; year.appendChild(allYear);
+    for (var yi = 0; yi < yearList.length; yi++) {
+      var yo = document.createElement('option'); yo.value = yearList[yi]; yo.textContent = yearList[yi]; year.appendChild(yo);
+    }
+    year.value = activeYearFilter;
+    year.onchange = function () { activeYearFilter = year.value; renderCatalog(cat); };
+    panel.appendChild(genre); panel.appendChild(year); container.appendChild(panel);
+  }
+
+  function filterCatalogItems(items) {
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i], year = String(item.year || '').match(/\d{4}/);
+      var genres = metadataList(item.genres && item.genres.length ? item.genres : (item.genre || item.groups || []));
+      if (activeYearFilter && (!year || year[0] !== activeYearFilter)) continue;
+      if (activeGenreFilter && genres.indexOf(activeGenreFilter) < 0) continue;
+      out.push(item);
+    }
+    return out;
+  }
+
   function renderHome(top10){
-    currentCat='home';searchActive=false;setNavActive('home');$('subcategory-wrap').style.display='none';
+    currentCat='home';searchActive=false;activeGenreFilter='';activeYearFilter='';setNavActive('home');$('subcategory-wrap').style.display='none';
     var catalog=$('catalog');catalog.innerHTML='';
     var cwBox=document.createElement('div'),topBox=document.createElement('div');cwBox.id='cw-section';topBox.id='top10-section';
     catalog.appendChild(cwBox);catalog.appendChild(topBox);renderContinueWatching(cwBox);
@@ -948,6 +1101,21 @@
       '<div class="cw-play-icon">▶</div>');
     card.appendChild(wrap);
 
+    var remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'cw-remove';
+    remove.setAttribute('tabindex', '0');
+    remove.setAttribute('aria-label', 'Remover do histórico');
+    remove.innerHTML = '&#10005;';
+    remove.onclick = function (event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      cwRemoveSeries(entry.itemId, entry.category);
+      refreshContinueWatching();
+      if (currentCat === 'history') renderHistory();
+      showToast('Removido do histórico.');
+    };
+    wrap.appendChild(remove);
+
     var info = document.createElement('div');
     info.className = 'card-info';
     info.innerHTML =
@@ -987,7 +1155,23 @@
     card.setAttribute('tabindex', '0');
     card.setAttribute('data-key', 'c:' + cat + ':' + (item.id || item.title));
 
-    card.appendChild(makeImg(getPoster(item, cat), DEFAULT_POSTER));
+    var imageWrap = document.createElement('div');
+    imageWrap.className = 'card-image-wrap';
+    imageWrap.appendChild(makeImg(getPoster(item, cat), DEFAULT_POSTER));
+    var favorite = document.createElement('button');
+    favorite.type = 'button';
+    favorite.className = 'favorite-toggle';
+    favorite.setAttribute('tabindex', '0');
+    favorite.setAttribute('aria-label', isFavorite(cat, item.id || item.title) ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+    favorite.innerHTML = isFavorite(cat, item.id || item.title) ? '&#9733;' : '&#9734;';
+    favorite.onclick = function (event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      toggleFavorite(item, cat);
+      favorite.innerHTML = isFavorite(cat, item.id || item.title) ? '&#9733;' : '&#9734;';
+      favorite.setAttribute('aria-label', isFavorite(cat, item.id || item.title) ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+    };
+    imageWrap.appendChild(favorite);
+    card.appendChild(imageWrap);
 
     var info = document.createElement('div');
     info.className = 'card-info';
@@ -1793,7 +1977,14 @@ function safePlay(video) {
       resolveTok++; // cancela qualquer resolução anterior ainda em andamento
 
       if (isBloggerUrl(url)) {
-        // 1º tenta extrair o link direto do mp4; se não der, cai no iframe
+        // Interrompe o player anterior enquanto o novo link é resolvido.
+        saveProgress();
+        destroyHls();
+        destroyBloggerIframe();
+        if (progressInterval) { clearInterval(progressInterval); progressInterval = null; }
+        playerUrl = '';
+        $('player-wrap').style.display = 'block';
+        $('player-title').textContent = title || 'Carregando vídeo...';
         showToast('⏳ Carregando vídeo...');
         var tok = resolveTok;
         resolveBlogger(url, function (direct, info) {
@@ -1841,21 +2032,41 @@ function safePlay(video) {
       playBloggerVideo(url);
       saveBloggerMarker(url, title, itemId, cat, playerEpIdx);
     } else {
-      var isHls = url.indexOf('m3u8') !== -1;
+      var isHls = url.indexOf('.m3u8') !== -1;
+      var nativeHls = isHls && video.canPlayType &&
+        (video.canPlayType('application/vnd.apple.mpegurl') || video.canPlayType('application/x-mpegURL'));
 
-      if (isHls && typeof Hls !== 'undefined' && Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: false });
-        hlsInstance.loadSource(url);
-        hlsInstance.attachMedia(video);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, function () { safePlay(video); });
-        hlsInstance.on(Hls.Events.ERROR, function (ev, data) {
-          if (!data || !data.fatal) return;
-          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-            hlsInstance.startLoad();
-          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-            hlsInstance.recoverMediaError();
+      // Em Samsung/Tizen, preferir o decodificador nativo quando disponível.
+      if (isHls && !nativeHls && typeof Hls !== 'undefined' && Hls.isSupported()) {
+        hlsRecoveryCount = 0;
+        var activeHls = new Hls({
+          enableWorker: false,
+          lowLatencyMode: false,
+          backBufferLength: 15,
+          maxBufferLength: 20,
+          maxMaxBufferLength: 30,
+          maxBufferSize: 30 * 1000 * 1000
+        });
+        hlsInstance = activeHls;
+        activeHls.loadSource(url);
+        activeHls.attachMedia(video);
+        activeHls.on(Hls.Events.MANIFEST_PARSED, function () {
+          if (hlsInstance === activeHls) safePlay(video);
+        });
+        activeHls.on(Hls.Events.ERROR, function (ev, data) {
+          if (hlsInstance !== activeHls || !data || !data.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && hlsRecoveryCount < 3) {
+            hlsRecoveryCount++;
+            setTimeout(function () {
+              if (hlsInstance === activeHls) activeHls.startLoad();
+            }, hlsRecoveryCount * 800);
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && hlsRecoveryCount < 5) {
+            hlsRecoveryCount++;
+            activeHls.recoverMediaError();
           } else {
-            showOsd('⚠ Erro ao reproduzir');
+            activeHls.destroy();
+            if (hlsInstance === activeHls) hlsInstance = null;
+            showOsd('⚠ Falha no HLS. Verifique a conexão.');
           }
         });
       } else {
@@ -1949,8 +2160,9 @@ function safePlay(video) {
 
   function destroyHls() {
     clearNativeStartTimer();
+    hlsRecoveryCount = 0;
     if (hlsInstance) {
-      hlsInstance.destroy();
+      try { hlsInstance.destroy(); } catch (hlsDestroyError) {}
       hlsInstance = null;
     }
     var video = $('player');
@@ -1973,6 +2185,7 @@ function safePlay(video) {
     playerOrig = '';
     setReferrerPolicy('');
     if (controlsTimer) { clearTimeout(controlsTimer); controlsTimer = null; }
+    if (progressInterval) { clearInterval(progressInterval); progressInterval = null; }
     $('player-controls').className = '';
     $('player-wrap').style.display = 'none';
 
@@ -2201,6 +2414,8 @@ function safePlay(video) {
     catalog.appendChild(makeRow(results,function(r){return r.cat==='tv'?makeTvCard(r.item):makeCard(r.item,r.cat);}));
   }
   function restoreCurrentPage(){
+    if (currentCat === 'favorites') { renderFavorites(); return; }
+    if (currentCat === 'history') { renderHistory(); return; }
     if(hypeMode){if(currentCat==='home')loadHypeHome();else loadHypeCategory(currentCat);}
     else if(currentCat==='home')renderHome(localTop10());else renderCatalog(currentCat);
   }
@@ -2213,6 +2428,7 @@ function safePlay(video) {
       (function (link) {
         link.onclick = function () {
           $('search-input').value='';
+          activeGenreFilter = ''; activeYearFilter = '';
           var cat=link.getAttribute('data-cat');
           if(cat==='home'){if(hypeMode)loadHypeHome();else renderHome(localTop10());}
           else if(hypeMode)loadHypeCategory(cat);else renderCatalog(cat);
@@ -2268,7 +2484,7 @@ function safePlay(video) {
   // ─── FOCO: NAVEGAÇÃO ESPACIAL ────────────────────────────────────────────
 
   var SELECTORS = {
-    main:   '#home-link, .nav-link, #subcategory-button, .subcategory-option, #search-input, #profile-button, .profile-menu-item, .card',
+    main:   '#home-link, .nav-link, #subcategory-button, .subcategory-option, #search-input, #profile-button, .profile-menu-item, #catalog-filters select, .favorite-toggle, .cw-remove, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
     player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player'
   };
@@ -2518,6 +2734,11 @@ function safePlay(video) {
   // Retorna true se o Voltar foi tratado aqui; false = deixa o navegador agir
   function onBack(scope) {
     if (scope === 'modal') { closeModal(true); return true; }
+    if (scope === 'main' && (currentCat === 'favorites' || currentCat === 'history')) {
+      if (hypeMode) loadHypeHome(); else renderHome(localTop10());
+      focusEl(activeNavLink());
+      return true;
+    }
     if (scope === 'main' && subcategoryOpen) { closeSubcategoryList(true); return true; }
     if (scope === 'main' && isProfileMenuOpen()) { closeProfileMenu(true); return true; }
 
