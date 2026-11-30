@@ -604,6 +604,7 @@
       saved.currentTime = isFinite(Number(saved.currentTime)) ? Number(saved.currentTime) : 0;
       saved.duration = isFinite(Number(saved.duration)) ? Number(saved.duration) : 0;
       saved.progress = saved.duration > 0 ? Math.round((saved.currentTime / saved.duration) * 100) : 0;
+      if (obj.marker === undefined && saved.duration > 0) delete saved.marker;
       if (!saved.marker && saved.duration > 0 && saved.progress >= 95) {
         cwRemoveSeries(saved.itemId, saved.category, data);
       } else {
