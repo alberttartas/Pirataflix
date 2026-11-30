@@ -151,9 +151,46 @@
   function classifySeriesCategory(name) {
     var n = normalizeStr(String(name || '')).replace(/[_-]+/g, ' ');
     if (/novel|telenovela/.test(n)) return 'novelas';
-    if (/anime|animes|manga|mang[aá]|japanese animation/.test(n)) return 'animes';
+    if (/anime|animes|manga|mangas|japanese animation|animacao japonesa/.test(n)) return 'animes';
     if (/infantil|kids|kid|children|child|cartoon|cartoons|desenho|desenhos|animacao|animacoes|animation|family|familia|crianca|criancas/.test(n)) return 'infantil';
     return 'series';
+  }
+
+  function classifyHypeSeriesItem(item) {
+    item = item || {};
+    var categoryName = hypeCategoryNames[String(item.category_id || '')] || item.category_name || '';
+    var details = [
+      categoryName, item.category, item.genre, item.genres,
+      item.name, item.plot, item.description
+    ].join(' ');
+    return classifySeriesCategory(details);
+  }
+
+  function loadHypeFilteredSeries(cat, token) {
+    ajax(hypeUrl('get_series'), function (err, raw) {
+      if (token !== hypeRequestToken) return;
+      if (err || !raw || raw.error || Object.prototype.toString.call(raw) !== '[object Array]') {
+        $('loading').textContent = 'Não foi possível carregar os conteúdos de ' + (CAT_LABELS[cat] || cat) + '.';
+        showToast('Falha ao filtrar séries da HypeTV. Verifique a origem e tente novamente.', 4500);
+        return;
+      }
+      var filtered = [];
+      for (var i = 0; i < raw.length; i++) {
+        if (classifyHypeSeriesItem(raw[i]) === cat) filtered.push(raw[i]);
+      }
+      var items = mapHypeItems(cat, filtered, CAT_LABELS[cat] || cat);
+      vodData[cat] = items;
+      window.PirataCatalog.prepare(vodData);
+      $('loading').style.display = 'none';
+      $('catalog').style.display = 'block';
+      $('no-results').style.display = items.length ? 'none' : 'block';
+      $('no-results').textContent = items.length ? '' :
+        (cat === 'animes' ? 'Nenhum anime foi identificado nos dados recebidos da HypeTV.' :
+          'Nenhum conteúdo infantil foi identificado nos dados recebidos da HypeTV.');
+      setCategoryOptions([], null);
+      renderCatalog(cat);
+      focusEl(activeNavLink());
+    });
   }
 
   function categoriesFor(cat, list) {
@@ -341,6 +378,10 @@
         showToast('Erro HypeTV: ' + (err ? err.message : (list && list.error) || 'resposta inválida'), 4500);
         return;
       }
+      hypeCategoryNames = {};
+      for (var i = 0; i < list.length; i++) {
+        hypeCategoryNames[String(list[i].category_id)] = list[i].category_name || '';
+      }
       list = categoriesFor(cat, list);
       hypeCategoryCache[cat] = list;
       showHypeCategories(cat, list, token);
@@ -350,6 +391,11 @@
   function showHypeCategories(cat, list, token) {
     if (token !== hypeRequestToken) return;
     if (!list.length) {
+      if (cat === 'animes' || cat === 'infantil') {
+        setCategoryOptions([], null);
+        loadHypeFilteredSeries(cat, token);
+        return;
+      }
       $('loading').style.display = 'none';
       $('no-results').style.display = 'block';
       $('no-results').textContent = 'Nenhuma categoria disponível nesta seção.';
@@ -2002,10 +2048,23 @@ function safePlay(video) {
     $('btn-close-player').onclick = function () { closePlayer(true); };
 
     $('btn-fs').onclick = function () {
-      if (document.fullscreenElement || document.webkitFullscreenElement) {
-        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      } else {
-        (wrap.requestFullscreen || wrap.webkitRequestFullscreen).call(wrap);
+      var activeFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+      var exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+      var requestFn = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+      try {
+        var result;
+        if (activeFullscreen) {
+          if (exitFn) result = exitFn.call(document);
+        } else if (requestFn) {
+          result = requestFn.call(wrap);
+        }
+        if (result && typeof result.then === 'function') {
+          result.then(function () {}, function () {
+            showToast('Tela cheia não disponível neste navegador. A reprodução continuará normalmente.', 3000);
+          });
+        }
+      } catch (fullscreenError) {
+        showToast('Tela cheia não disponível neste navegador. A reprodução continuará normalmente.', 3000);
       }
     };
 
