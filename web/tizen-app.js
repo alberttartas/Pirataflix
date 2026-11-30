@@ -1114,12 +1114,47 @@
     return out;
   }
 
+  function renderFeatured(container,item,cat){
+    if(!container||!item)return;
+    var banner=document.createElement('button');banner.type='button';banner.className='featured-banner';
+    var content=document.createElement('span');content.className='featured-content';
+    var eyebrow=document.createElement('span');eyebrow.className='featured-eyebrow';eyebrow.textContent='DESTAQUE PRINCIPAL';
+    var title=document.createElement('span');title.className='featured-title';
+    var facts=document.createElement('span');facts.className='featured-facts';
+    var overview=document.createElement('span');overview.className='featured-overview';
+    var action=document.createElement('span');action.className='featured-action';action.textContent='▶  Ver detalhes';
+    content.appendChild(eyebrow);content.appendChild(title);content.appendChild(facts);content.appendChild(overview);content.appendChild(action);
+    banner.appendChild(content);container.appendChild(banner);
+    function update(){
+      var image=item.backdrop||item.poster||'';
+      if(image)banner.style.backgroundImage='linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.68) 48%,rgba(0,0,0,.12) 100%),url("'+String(image).replace(/"/g,'%22')+'")';
+      title.textContent=item.title||'Destaque';
+      var meta=[];if(item.year)meta.push(String(item.year).slice(0,4));if(item.rating)meta.push('★ '+item.rating);
+      if(item.genres&&item.genres.length)meta.push(metadataList(item.genres).slice(0,3).join(' • '));
+      facts.textContent=meta.join('  |  ');
+      overview.textContent=item.overview||item.tagline||'Confira os detalhes deste conteúdo.';
+    }
+    update();
+    banner.onclick=function(){openModal(cat,item.id||item.title);};
+    if(hypeMode&&!item._detailsLoaded&&!item._featuredDetailsRequested){
+      item._featuredDetailsRequested=true;
+      var actionName=isMovieCategory(cat)?'get_vod_info':'get_series_info';
+      var params=isMovieCategory(cat)?{vod_id:item._hypeStreamId||item.id}:{series_id:item._hypeSeriesId||item.id};
+      ajax(hypeUrl(actionName,params),function(err,detail){
+        if(!err&&detail&&!detail.error){applyHypeMetadata(item,detail.info||{});update();}
+      });
+    }
+  }
+
   function renderHome(topMovies,topSeries,loaded){
     currentCat='home';searchActive=false;activeGenreFilter='';activeYearFilter='';setNavActive('home');$('subcategory-wrap').style.display='none';
     var catalog=$('catalog');catalog.innerHTML='';
+    var featuredBox=document.createElement('div');featuredBox.id='featured-section';catalog.appendChild(featuredBox);
     var cwBox=document.createElement('div'),topBox=document.createElement('div');cwBox.id='cw-section';topBox.id='top10-section';
     catalog.appendChild(cwBox);catalog.appendChild(topBox);renderContinueWatching(cwBox);
     var noRes=$('no-results');noRes.style.display='none';
+    var featured=(topMovies&&topMovies.length)?topMovies[0]:((topSeries&&topSeries.length)?topSeries[0]:null);
+    renderFeatured(featuredBox,featured,(topMovies&&topMovies.length)?'filmes':'series');
     function appendRanking(title,items,cat){
       if(!items||!items.length)return;
       addSectionTitle(topBox,title);
@@ -1127,9 +1162,12 @@
       for(var i=0;i<items.length;i++){
         var card=makeCard(items[i],cat);card.className+=' top10-card';
         var rank=document.createElement('span');rank.className='top10-rank';rank.textContent=String(i+1);
-        card.insertBefore(rank,card.firstChild);row.appendChild(card);
+        var info=card.querySelector('.card-info');if(info)info.insertBefore(rank,info.firstChild);
+        row.appendChild(card);
       }
-      topBox.appendChild(row);
+      var count=document.createElement('div');count.className='top10-count';
+      count.textContent=items.length<10?(items.length+' de 10 títulos disponíveis no catálogo'):'10 títulos';
+      topBox.appendChild(count);topBox.appendChild(row);
     }
     appendRanking('Top 10 filmes',topMovies,'filmes');
     appendRanking('Top 10 séries',topSeries,'series');
