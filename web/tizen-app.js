@@ -2721,7 +2721,7 @@ function safePlay(video) {
       var idx = 0;
       var kids = row.children;
       for (var i = 0; i < kids.length; i++) if (kids[i] === t) { idx = i; break; }
-      if (kids.length - idx <= 24) appendBatch(row);
+      if (kids.length - idx <= 8) appendBatch(row);
     }, true);
   }
 
