@@ -44,6 +44,9 @@
   var searchTimer  = null;
   var localSubgroups = [];
   var localSelectedIndex = 0;
+  var subcategoryOptions = [];
+  var subcategorySelectedIndex = 0;
+  var subcategoryOpen = false;
 
   // Player
   var playerUrl      = '';
@@ -165,17 +168,87 @@
   }
 
   function setCategoryOptions(list, selectedId) {
-    var select = $('category-select');
-    if (!select) return;
-    select.innerHTML = '';
-    for (var i = 0; i < list.length; i++) {
-      var option = document.createElement('option');
-      option.value = String(list[i].category_id);
-      option.textContent = plainLabel(list[i].category_name || ('Categoria ' + (i + 1)));
-      select.appendChild(option);
+    var wrap = $('subcategory-wrap'), button = $('subcategory-button'), menu = $('subcategory-list');
+    if (!wrap || !button || !menu) return;
+    subcategoryOptions = list || [];
+    subcategorySelectedIndex = 0;
+    if (selectedId !== undefined && selectedId !== null) {
+      for (var s = 0; s < subcategoryOptions.length; s++) {
+        if (String(subcategoryOptions[s].category_id) === String(selectedId)) {
+          subcategorySelectedIndex = s;
+          break;
+        }
+      }
     }
-    select.style.display = list.length ? 'block' : 'none';
-    if (selectedId !== undefined && selectedId !== null) select.value = String(selectedId);
+    menu.innerHTML = '';
+    if (!subcategoryOptions.length) {
+      wrap.style.display = 'none';
+      subcategoryOpen = false;
+      return;
+    }
+    wrap.style.display = 'block';
+    for (var i = 0; i < subcategoryOptions.length; i++) {
+      (function (index) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'subcategory-option';
+        item.setAttribute('data-subcategory-index', String(index));
+        item.textContent = plainLabel(subcategoryOptions[index].category_name || ('Categoria ' + (index + 1)));
+        item.onclick = function () { chooseSubcategory(index); };
+        menu.appendChild(item);
+      })(i);
+    }
+    button.textContent = plainLabel(subcategoryOptions[subcategorySelectedIndex].category_name || 'Subcategorias') + '  ▾';
+    closeSubcategoryList(false);
+  }
+
+  function openSubcategoryList() {
+    if (!subcategoryOptions.length) return;
+    var menu = $('subcategory-list');
+    if (!menu) return;
+    subcategoryOpen = true;
+    menu.style.display = 'block';
+    var options = menu.querySelectorAll('.subcategory-option');
+    for (var i = 0; i < options.length; i++) {
+      options[i].className = 'subcategory-option' + (i === subcategorySelectedIndex ? ' selected' : '');
+    }
+    focusEl(options[subcategorySelectedIndex] || options[0]);
+  }
+
+  function closeSubcategoryList(restoreFocus) {
+    var menu = $('subcategory-list');
+    if (menu) menu.style.display = 'none';
+    subcategoryOpen = false;
+    if (restoreFocus) focusEl($('subcategory-button'));
+  }
+
+  function chooseSubcategory(index) {
+    if (index < 0 || index >= subcategoryOptions.length) return;
+    subcategorySelectedIndex = index;
+    var option = subcategoryOptions[index];
+    var button = $('subcategory-button');
+    if (button) button.textContent = plainLabel(option.category_name || 'Subcategoria') + '  ▾';
+    closeSubcategoryList(true);
+    if (hypeMode) {
+      loadHypeStreams(currentCat, option.category_id, option.category_name || '');
+    } else {
+      localSelectedIndex = index;
+      renderCatalog(currentCat);
+      focusEl($('subcategory-button'));
+    }
+  }
+
+  function moveSubcategorySelection(delta) {
+    var options = $('subcategory-list').querySelectorAll('.subcategory-option');
+    if (!options.length) return;
+    var next = subcategorySelectedIndex + delta;
+    if (next < 0) next = options.length - 1;
+    if (next >= options.length) next = 0;
+    for (var i = 0; i < options.length; i++) {
+      options[i].className = 'subcategory-option' + (i === next ? ' selected' : '');
+    }
+    subcategorySelectedIndex = next;
+    focusEl(options[next]);
   }
 
   function hypeStreamUrl(type, id, extension) {
@@ -315,18 +388,11 @@
   }
 
   function bindCategorySelect() {
-    var select = $('category-select');
-    if (!select) return;
-    select.onchange = function () {
-      var cat = currentCat, id = select.value;
-      if (hypeMode) {
-        var list = hypeCategoryCache[cat] || [], name = '';
-        for (var i = 0; i < list.length; i++) if (String(list[i].category_id) === String(id)) name = list[i].category_name;
-        loadHypeStreams(cat, id, name);
-      } else {
-        localSelectedIndex = Math.max(0, parseInt(id, 10) || 0);
-        renderCatalog(cat);
-      }
+    var button = $('subcategory-button');
+    if (!button) return;
+    button.onclick = function () {
+      if (subcategoryOpen) closeSubcategoryList(true);
+      else openSubcategoryList();
     };
   }
 
@@ -658,7 +724,7 @@
 
     var noRes = $('no-results');
     noRes.style.display = 'none';
-    var selector = $('category-select');
+    var selector = $('subcategory-wrap');
 
     if (cat === 'tv') {
       if (selector) selector.style.display = 'none';
@@ -2076,7 +2142,7 @@ function safePlay(video) {
   // ─── FOCO: NAVEGAÇÃO ESPACIAL ────────────────────────────────────────────
 
   var SELECTORS = {
-    main:   '#home-link, .nav-link, #category-select, #search-input, #profile-button, .profile-menu-item, .card',
+    main:   '#home-link, .nav-link, #subcategory-button, .subcategory-option, #search-input, #profile-button, .profile-menu-item, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
     player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player'
   };
@@ -2326,6 +2392,7 @@ function safePlay(video) {
   // Retorna true se o Voltar foi tratado aqui; false = deixa o navegador agir
   function onBack(scope) {
     if (scope === 'modal') { closeModal(true); return true; }
+    if (scope === 'main' && subcategoryOpen) { closeSubcategoryList(true); return true; }
     if (scope === 'main' && isProfileMenuOpen()) { closeProfileMenu(true); return true; }
 
     var input = $('search-input');
@@ -2460,18 +2527,27 @@ function safePlay(video) {
     var scope  = getScope();
     var active = document.activeElement;
 
-    // O seletor de subcategorias usa as setas esquerda/direita do controle remoto.
-    if (scope === 'main' && active && active.id === 'category-select' &&
-        (key === KEY.LEFT || key === KEY.RIGHT)) {
-      var categorySelect = active;
-      var nextIndex = categorySelect.selectedIndex + (key === KEY.RIGHT ? 1 : -1);
-      if (nextIndex < 0) nextIndex = categorySelect.options.length - 1;
-      if (nextIndex >= categorySelect.options.length) nextIndex = 0;
-      if (categorySelect.options.length) {
+    // Lista de subcategorias: navegação vertical, confirmação com OK e retorno para fechar.
+    if (scope === 'main' && subcategoryOpen) {
+      if (key === KEY.UP || key === KEY.DOWN) {
         e.preventDefault();
-        categorySelect.selectedIndex = nextIndex;
-        if (categorySelect.onchange) categorySelect.onchange();
+        moveSubcategorySelection(key === KEY.DOWN ? 1 : -1);
+        return;
       }
+      if (key === KEY.ENTER) {
+        e.preventDefault();
+        chooseSubcategory(subcategorySelectedIndex);
+        return;
+      }
+      if (key === KEY.BACK || key === KEY.ESC) {
+        e.preventDefault();
+        closeSubcategoryList(true);
+        return;
+      }
+    }
+    if (scope === 'main' && active && active.id === 'subcategory-button' && key === KEY.DOWN) {
+      e.preventDefault();
+      openSubcategoryList();
       return;
     }
 
@@ -2491,7 +2567,8 @@ function safePlay(video) {
       case KEY.ENTER:
         if (active && active !== document.body && active !== document.documentElement) {
           e.preventDefault(); // evita o clique nativo → Enter dispara uma vez só
-          activate(active);
+          if (active.id === 'subcategory-button') openSubcategoryList();
+          else activate(active);
         }
         break;
 
