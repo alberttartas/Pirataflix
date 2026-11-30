@@ -274,6 +274,7 @@
     var button = $('subcategory-button');
     if (button) button.textContent = plainLabel(option.category_name || 'Subcategoria') + '  ▾';
     closeSubcategoryList(true);
+    activeGenreFilter = ''; activeYearFilter = '';
     if (hypeMode) {
       loadHypeStreams(currentCat, option.category_id, option.category_name || '');
     } else {
@@ -762,8 +763,8 @@
       noRes.style.display = 'block'; noRes.textContent = 'Nenhum conteúdo no histórico.';
       return;
     }
-    var row = document.createElement('div'); row.className = 'cards-row history-row';
-    for (var i = 0; i < list.length; i++) row.appendChild(makeCwCard(list[i]));
+    var row = makeRow(list, function (entry) { return makeCwCard(entry); });
+    row.className += ' history-row';
     catalog.appendChild(row);
   }
 
@@ -794,6 +795,7 @@
     try { localStorage.removeItem(CW_KEY); } catch (e) {}
     closeProfileMenu(true);
     refreshContinueWatching();
+    if (currentCat === 'history') renderHistory();
     showToast('Histórico de reprodução limpo.');
   }
 
