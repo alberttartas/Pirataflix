@@ -149,10 +149,10 @@
   }
 
   function classifySeriesCategory(name) {
-    var n = normalizeStr(String(name || ''));
-    if (n.indexOf('novela') >= 0) return 'novelas';
-    if (n.indexOf('anime') >= 0) return 'animes';
-    if (n.indexOf('infantil') >= 0 || n.indexOf('kids') >= 0 || n.indexOf('desenho') >= 0) return 'infantil';
+    var n = normalizeStr(String(name || '')).replace(/[_-]+/g, ' ');
+    if (/novel|telenovela/.test(n)) return 'novelas';
+    if (/anime|animes|manga|mang[aá]|japanese animation/.test(n)) return 'animes';
+    if (/infantil|kids|kid|children|child|cartoon|cartoons|desenho|desenhos|animacao|animacoes|animation|family|familia|crianca|criancas/.test(n)) return 'infantil';
     return 'series';
   }
 
@@ -295,7 +295,7 @@
 
   function loadHypeHome() {
     var token=++hypeRequestToken;currentCat='home';searchActive=false;setNavActive('home');
-    $('category-select').style.display='none';$('catalog').innerHTML='';$('no-results').style.display='none';
+    $('subcategory-wrap').style.display='none';$('catalog').innerHTML='';$('no-results').style.display='none';
     $('loading').style.display='none';$('catalog').style.display='block';renderHome([]);
     ajax(hypeUrl('home'),function(err,data){
       if(token!==hypeRequestToken)return;
@@ -323,7 +323,7 @@
     currentCat = cat;
     searchActive = false;
     setNavActive(cat);
-    $('category-select').style.display = 'none';
+    $('subcategory-wrap').style.display = 'none';
     $('catalog').innerHTML = '';
     $('no-results').style.display = 'none';
     $('loading').style.display = 'block';
@@ -637,7 +637,8 @@
       } else if (!err && status && status.configured === false) {
         loadLocalCatalog();
       } else {
-        $('loading').textContent = 'Não foi possível conectar à origem HypeTV.';
+        var detail = err ? err.message : (status && status.error) || 'resposta inválida';
+        $('loading').textContent = 'Falha ao consultar HypeTV (' + detail + '). Verifique o deploy da API /api/hype-catalog e as configurações HYPETV_KEY e HYPETV_LIST na Vercel.';
       }
     });
   }
@@ -764,7 +765,7 @@
   }
 
   function renderHome(top10){
-    currentCat='home';searchActive=false;setNavActive('home');$('category-select').style.display='none';
+    currentCat='home';searchActive=false;setNavActive('home');$('subcategory-wrap').style.display='none';
     var catalog=$('catalog');catalog.innerHTML='';
     var cwBox=document.createElement('div'),topBox=document.createElement('div');cwBox.id='cw-section';topBox.id='top10-section';
     catalog.appendChild(cwBox);catalog.appendChild(topBox);renderContinueWatching(cwBox);
@@ -2052,7 +2053,7 @@ function safePlay(video) {
   }
   var searchRequestToken=0;
   function doHypeSearch(query){
-    var token=++searchRequestToken;searchActive=true;$('category-select').style.display='none';
+    var token=++searchRequestToken;searchActive=true;$('subcategory-wrap').style.display='none';
     $('catalog').innerHTML='';$('loading').style.display='block';$('loading').textContent='Buscando em todo o catálogo...';$('no-results').style.display='none';
     ajax(hypeUrl('search',{q:query}),function(err,data){
       if(token!==searchRequestToken)return;$('loading').style.display='none';
@@ -2599,20 +2600,32 @@ function safePlay(video) {
     document.addEventListener('keydown', onKeyDown);
   }
 
-  // ─── FULLSCREEN AUTOMÁTICO ───────────────────────────────────────────────
-  // Tizen exige gesto do usuário; tenta na primeira interação.
+  // ─── FULLSCREEN OPCIONAL ─────────────────────────────────────────────────
+  // Só tenta após interação real; a falha nunca interrompe a navegação.
 
-  function requestAppFullscreen() {
-    if (fsRequested) return;
-    fsRequested = true;
+  function requestAppFullscreen(event) {
+    if (fsRequested || !event || event.isTrusted !== true) return;
     var el = document.documentElement;
     var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen;
-    if (fn) { try { fn.call(el); } catch (e) {} }
+    if (!fn) {
+      fsRequested = true;
+      return;
+    }
+    // Marcar antes da chamada evita tentativas repetidas em TVs que não suportam a API.
+    fsRequested = true;
+    try {
+      var result = fn.call(el);
+      if (result && typeof result.then === 'function') {
+        result.then(function () {}, function () {});
+      }
+    } catch (e) {
+      // Fullscreen é opcional: não exibir erro nem bloquear o app.
+    }
   }
 
   function bindFullscreenTriggers() {
-    document.addEventListener('click',      requestAppFullscreen, true);
-    document.addEventListener('keydown',    requestAppFullscreen, true);
+    document.addEventListener('click', requestAppFullscreen, true);
+    document.addEventListener('keydown', requestAppFullscreen, true);
     document.addEventListener('touchstart', requestAppFullscreen, true);
   }
 
