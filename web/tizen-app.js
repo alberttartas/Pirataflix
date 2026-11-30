@@ -31,6 +31,7 @@
   var BATCH        = 24;    // lote menor para TVs com pouca memória
   var CW_KEY       = 'pirataflix_progressos';
   var FAV_KEY      = 'pirataflix_favoritos';
+  var HISTORY_KEY  = 'pirataflix_historico';
   var EXIT_WINDOW  = 2500;  // ms para confirmar saída com Voltar
 
   // IDs dos controles que não funcionam no modo iframe
@@ -753,17 +754,76 @@
     catalog.appendChild(makeRow(items, function (entry) { return makeCard(entry.item, entry.cat); }));
   }
 
+  function historyAll() {
+    try {
+      var list = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+      return Object.prototype.toString.call(list) === '[object Array]' ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function historySave(entry) {
+    if (!entry || !entry.itemId || !entry.category) return;
+    try {
+      var list = historyAll(), key = entry.category + '_' + String(entry.itemId) + '_' + String(entry.episodeIndex || 0);
+      for (var i = list.length - 1; i >= 0; i--) {
+        if (list[i] && list[i].key === key) list.splice(i, 1);
+      }
+      entry.key = key;
+      entry.timestamp = Date.now();
+      list.unshift(entry);
+      if (list.length > 100) list.length = 100;
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function historyRemove(key) {
+    var list = historyAll(), out = [];
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].key !== key) out.push(list[i]);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(out)); } catch (e) {}
+  }
+
+  function makeHistoryCard(entry) {
+    var item = findItem(entry.category, entry.itemId);
+    var poster = entry.poster || (item ? getPoster(item, entry.category) : DEFAULT_POSTER);
+    var card = document.createElement('div');
+    card.className = 'card card-history';
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('data-key', 'h:' + entry.key);
+    var imageWrap = document.createElement('div');
+    imageWrap.className = 'card-image-wrap';
+    imageWrap.appendChild(makeImg(poster, DEFAULT_POSTER));
+    var remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'cw-remove'; remove.setAttribute('tabindex', '0');
+    remove.setAttribute('aria-label', 'Remover do histórico'); remove.innerHTML = '&#10005;';
+    remove.onclick = function (event) {
+      if (event && event.stopPropagation) event.stopPropagation();
+      historyRemove(entry.key); renderHistory(); showToast('Registro removido do histórico.');
+    };
+    imageWrap.appendChild(remove);
+    card.appendChild(imageWrap);
+    var info = document.createElement('div'); info.className = 'card-info';
+    var title = entry.seriesTitle || entry.title || (item && item.title) || 'Sem título';
+    var date = new Date(entry.timestamp || 0);
+    var dateLabel = entry.timestamp ? date.toLocaleDateString() + ' ' + date.toLocaleTimeString().slice(0, 5) : '';
+    var isSeries = entry.category === 'series' || entry.category === 'novelas' || entry.category === 'animes' || entry.category === 'infantil';
+    info.innerHTML = '<div class="card-title">' + esc(title) + '</div>' +
+      '<div class="card-meta">' + (isSeries ? ('Ep. ' + ((entry.episodeIndex || 0) + 1) + ' · ') : '') + esc(dateLabel) + '</div>';
+    card.appendChild(info);
+    card.onclick = function () { resumeCw(entry); };
+    return card;
+  }
+
   function renderHistory() {
     currentCat = 'history'; searchActive = false;
     setNavActive(''); $('subcategory-wrap').style.display = 'none';
-    var catalog = $('catalog'), noRes = $('no-results'), list = cwGetList(1000);
+    var catalog = $('catalog'), noRes = $('no-results'), list = historyAll();
     catalog.innerHTML = ''; noRes.style.display = 'none';
     addSectionTitle(catalog, 'Histórico de Reprodução');
     if (!list.length) {
       noRes.style.display = 'block'; noRes.textContent = 'Nenhum conteúdo no histórico.';
       return;
     }
-    var row = makeRow(list, function (entry) { return makeCwCard(entry); });
+    var row = makeRow(list, function (entry) { return makeHistoryCard(entry); });
     row.className += ' history-row';
     catalog.appendChild(row);
   }
@@ -792,7 +852,7 @@
   }
 
   function clearWatchHistory() {
-    try { localStorage.removeItem(CW_KEY); } catch (e) {}
+    try { localStorage.removeItem(CW_KEY); localStorage.removeItem(HISTORY_KEY); } catch (e) {}
     closeProfileMenu(true);
     refreshContinueWatching();
     if (currentCat === 'history') renderHistory();
@@ -2019,6 +2079,15 @@ function safePlay(video) {
     playerEnded  = false;
     playerMode   = mode || '';
     playerOrig   = (mode === 'direct') ? (orig || '') : '';
+    if (cat !== 'tv') {
+      var historyItem = findItem(cat, itemId);
+      historySave({
+        itemId: String(itemId), category: cat, episodeIndex: playerEpIdx,
+        title: title || '', seriesTitle: historyItem ? historyItem.title : String(title || '').split(' - ')[0],
+        url: url, poster: historyItem ? getPoster(historyItem, cat) : '',
+        marker: true
+      });
+    }
 
     var wrap  = $('player-wrap');
     var video = $('player');
