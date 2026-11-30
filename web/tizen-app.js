@@ -1076,7 +1076,7 @@
       }
       genre.appendChild(subGroup);
     }
-    genre.value = activeGenreFilter;
+    genre.value = activeGenreFilter || (subcategoryOptions.length ? '__subcategory__' + subcategorySelectedIndex : '');
     genre.onchange = function () {
       var selectedValue = genre.value;
       if (selectedValue.indexOf('__subcategory__') === 0) {
