@@ -362,19 +362,6 @@
       ]
     },
     {
-      "id": "a_milicia_4",
-      "title": "A Milícia 4",
-      "poster": "/Pirataflix/assets/Capas/default.jpg",
-      "episodes": [
-        {
-          "title": "A Milícia",
-          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012551.mp4",
-          "episode": 1
-        }
-      ],
-      "type": "movie"
-    },
-    {
       "id": "batman_a_queda_do_morcego_parte_1",
       "title": "Batman A Queda Do Morcego - Parte 1",
       "poster": "https://image.tmdb.org/t/p/w500/kOeLi6uIhAlWchS7ZkgDwWSavYT.jpg",
@@ -935,19 +922,6 @@
           "profile": "https://image.tmdb.org/t/p/w185/p1RiJ5nibeiGL6VmC4N6oo5U56m.jpg"
         }
       ]
-    },
-    {
-      "id": "paralelos_3",
-      "title": "Paralelos 3",
-      "poster": "/Pirataflix/assets/Capas/default.jpg",
-      "episodes": [
-        {
-          "title": "Paralelos",
-          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012536.mp4",
-          "episode": 1
-        }
-      ],
-      "type": "movie"
     },
     {
       "id": "a_arte_de_ser_heumann",
@@ -1660,19 +1634,6 @@
           "profile": "https://image.tmdb.org/t/p/w185/a4nQ5seWDMMSDzW37MkRpk0ZnTE.jpg"
         }
       ]
-    },
-    {
-      "id": "operacao_panda_a_tribo_magica_4",
-      "title": "Operação Panda A Tribo Mágica 4",
-      "poster": "/Pirataflix/assets/Capas/default.jpg",
-      "episodes": [
-        {
-          "title": "Operação Panda: A Tribo Mágica",
-          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012587.mp4",
-          "episode": 1
-        }
-      ],
-      "type": "movie"
     },
     {
       "id": "velvet_lounge_noites_de_caca",
@@ -2848,19 +2809,6 @@
           "profile": ""
         }
       ]
-    },
-    {
-      "id": "procurando_emily_4",
-      "title": "Procurando Emily 4",
-      "poster": "/Pirataflix/assets/Capas/default.jpg",
-      "episodes": [
-        {
-          "title": "Procurando Emily",
-          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012548.mp4",
-          "episode": 1
-        }
-      ],
-      "type": "movie"
     },
     {
       "id": "o_natal_perfeito_de_um_cachorro",
@@ -4802,6 +4750,80 @@
           "name": "Addie Brik",
           "character": "Self - Artist",
           "profile": ""
+        }
+      ]
+    },
+    {
+      "id": "paralelos",
+      "title": "Paralelos",
+      "poster": "https://image.tmdb.org/t/p/w500/vyrIBiX5iD2c5Ru38DljRx9VgEm.jpg",
+      "episodes": [
+        {
+          "title": "Paralelos",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012536.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/vyrIBiX5iD2c5Ru38DljRx9VgEm.jpg",
+        "https://image.tmdb.org/t/p/w500/eK7CmUQm6cIP8kOekSW0n4a37Am.jpg",
+        "https://image.tmdb.org/t/p/w500/tuzIRcAb8uig7BupcBMBKDNtDk5.jpg",
+        "https://image.tmdb.org/t/p/w500/izU8urFEzSLnhW3SixJZWGTgh0E.jpg",
+        "https://image.tmdb.org/t/p/w500/aAfeSQIVohqStw6s6xcEFaKfjzu.jpg",
+        "https://image.tmdb.org/t/p/w500/7xlyVupCciApeM3j1N2NSWw07oZ.jpg",
+        "https://image.tmdb.org/t/p/w500/csHqZkPfFkJwKfrqmPWH4KHWqYE.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/mJxnzi4GNQ5i9HGLcTwyrqCEKkl.jpg",
+      "overview": "Em busca de inspiração para seu novo romance, Sylvie, uma escritora francesa em crise criativa, passa os dias observando secretamente os vizinhos do prédio em frente ao seu apartamento em Paris. Tentando recuperar o brilho de seus anos de prestígio, ela transforma a rotina alheia em matéria-prima para sua escrita. Mas, quando contrata Adam para ajudá-la nas tarefas do dia a dia, a linha entre observação e interferência começa a se desfazer, desencadeando consequências inesperadas para ela, seus vizinhos e sua própria ficção.",
+      "year": "2026",
+      "genres": [
+        "Drama",
+        "Suspense",
+        "Mistério"
+      ],
+      "rating": 5.8,
+      "cast": [
+        {
+          "name": "Isabelle Huppert",
+          "character": "Sylvie",
+          "profile": "https://image.tmdb.org/t/p/w185/wGG9v1Uci3sfrbjt0bRXkLrTqjY.jpg"
+        },
+        {
+          "name": "Virginie Efira",
+          "character": "Anna / Nita",
+          "profile": "https://image.tmdb.org/t/p/w185/sJFBDkZ2AMAkQBsSZricrUnZv50.jpg"
+        },
+        {
+          "name": "Vincent Cassel",
+          "character": "Pierre / Nicolas",
+          "profile": "https://image.tmdb.org/t/p/w185/ivUQfhn5olOmR5hthN8C8GThBV4.jpg"
+        },
+        {
+          "name": "Pierre Niney",
+          "character": "Christophe / Théo",
+          "profile": "https://image.tmdb.org/t/p/w185/z1GlY8YJcBbrnPKJyr7499qDqvQ.jpg"
+        },
+        {
+          "name": "Adam Bessa",
+          "character": "Adam",
+          "profile": "https://image.tmdb.org/t/p/w185/v8y5C5AA4G9Wr8ZbOZ0zbfNymIW.jpg"
+        },
+        {
+          "name": "Catherine Deneuve",
+          "character": "Céline",
+          "profile": "https://image.tmdb.org/t/p/w185/7NS1KuwxTIzyMcpNGKBGlSV0Hqo.jpg"
+        },
+        {
+          "name": "India Hair",
+          "character": "Laurence",
+          "profile": "https://image.tmdb.org/t/p/w185/gThHB2y6frehGeYJmOxMtkp7icc.jpg"
+        },
+        {
+          "name": "Véronique Ruggia Saura",
+          "character": "Housekeeper",
+          "profile": "https://image.tmdb.org/t/p/w185/pJwDIbaLYDdwgEq15X7owYDUP67.jpg"
         }
       ]
     },
@@ -7653,6 +7675,78 @@
       ]
     },
     {
+      "id": "procurando_emily",
+      "title": "Procurando Emily",
+      "poster": "https://image.tmdb.org/t/p/w500/lLI9S1Gt5KdDtDMKeEUeCUiJpmb.jpg",
+      "episodes": [
+        {
+          "title": "Procurando Emily",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012548.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/bfEQ6C702oPsN4kzIiY7n4JsrxF.jpg",
+        "https://image.tmdb.org/t/p/w500/jIjj0H2kobklKcyNHyrDj6WD2xw.jpg",
+        "https://image.tmdb.org/t/p/w500/lLI9S1Gt5KdDtDMKeEUeCUiJpmb.jpg",
+        "https://image.tmdb.org/t/p/w500/sPkIGW01gskVdcIeuEnDoNr6tXD.jpg",
+        "https://image.tmdb.org/t/p/w500/pq5TrACy5pvQK1OpiZ8hHbEVClH.jpg",
+        "https://image.tmdb.org/t/p/w500/afJ2iNGIAQRMRLpVaTdsiXoWkMB.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/7Ja28gO6OwncmCA94q2qPyeRrsA.jpg",
+      "overview": "Quando um músico apaixonado recebe o número errado de sua garota dos sonhos, ele se junta a uma determinada estudante de psicologia para encontrá-la. Juntos, eles provocam um frenesi hilário por todo o campus que coloca à prova seus próprios corações e ambições ao longo do caminho.",
+      "year": "2026",
+      "genres": [
+        "Romance",
+        "Comédia"
+      ],
+      "rating": 7.0,
+      "cast": [
+        {
+          "name": "Spike Fearn",
+          "character": "Owen",
+          "profile": "https://image.tmdb.org/t/p/w185/o1WcXkDdlN5wdL5WIuGXNpNouZ9.jpg"
+        },
+        {
+          "name": "Angourie Rice",
+          "character": "Emily Raine",
+          "profile": "https://image.tmdb.org/t/p/w185/iHZzyhvIYW9CSsMSLnxm9FsJohL.jpg"
+        },
+        {
+          "name": "Cora Kirk",
+          "character": "Anna",
+          "profile": "https://image.tmdb.org/t/p/w185/4av80vVFZSBuKJyzXqEXLE8Vftc.jpg"
+        },
+        {
+          "name": "Jack Riddiford",
+          "character": "Matt",
+          "profile": "https://image.tmdb.org/t/p/w185/3GprRetu86xwmpyaezrUhUXEAgF.jpg"
+        },
+        {
+          "name": "Isabella Laughland",
+          "character": "Freya",
+          "profile": "https://image.tmdb.org/t/p/w185/3vdUpjDwTxZQbaeI8dE0GOu0qzU.jpg"
+        },
+        {
+          "name": "Prasanna Puwanarajah",
+          "character": "Professor Westlake",
+          "profile": "https://image.tmdb.org/t/p/w185/soIlyi4qNdRX11etHhoMFrlUJcI.jpg"
+        },
+        {
+          "name": "Minnie Driver",
+          "character": "Dean Watkinson",
+          "profile": "https://image.tmdb.org/t/p/w185/2uwaHwpoutbXMuYY5v2dhWU0hml.jpg"
+        },
+        {
+          "name": "Amber Grappy",
+          "character": "Rhea",
+          "profile": "https://image.tmdb.org/t/p/w185/lRop3tAcXHsea8FcjBHvvJyvOmQ.jpg"
+        }
+      ]
+    },
+    {
       "id": "outra_mamae",
       "title": "Outra Mamãe",
       "poster": "https://image.tmdb.org/t/p/w500/hiuBB4ZqGbL7uihdVPUahFtg7Zr.jpg",
@@ -8128,6 +8222,79 @@
       ]
     },
     {
+      "id": "operacao_panda_a_tribo_magica",
+      "title": "Operação Panda A Tribo Mágica",
+      "poster": "https://image.tmdb.org/t/p/w500/g9J2vW7mVwObkY4oMSQcIc3g6hz.jpg",
+      "episodes": [
+        {
+          "title": "Operação Panda: A Tribo Mágica",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012587.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/ph8CrRJIW8ORoaJUCFLGYYFNywr.jpg",
+        "https://image.tmdb.org/t/p/w500/rsklfT52hvm04Ni7acJb5t96SPq.jpg",
+        "https://image.tmdb.org/t/p/w500/g9J2vW7mVwObkY4oMSQcIc3g6hz.jpg",
+        "https://image.tmdb.org/t/p/w500/asrLPsZMg75SxN1BooggGmpBwRO.jpg",
+        "https://image.tmdb.org/t/p/w500/qE6RkFik0CUYThwUYTB20f5F9ik.jpg",
+        "https://image.tmdb.org/t/p/w500/l2QtWgfljhS77cVJMh8NrQtyLqg.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/jmWgUSrqvlLytWgBHvNuRyKq0WZ.jpg",
+      "overview": "Durante uma nova aventura, Jackie Chan e o adorável panda Hu Hu acabam entrando acidentalmente em uma misteriosa tribo escondida. Em meio a desafios inesperados, criaturas exóticas e muita confusão, eles embarcam em uma jornada divertida que colocará à prova a coragem, a amizade e o espírito de equipe.",
+      "year": "2026",
+      "genres": [
+        "Ação",
+        "Comédia",
+        "Família"
+      ],
+      "rating": 6.5,
+      "cast": [
+        {
+          "name": "Jackie Chan",
+          "character": "Jackie",
+          "profile": "https://image.tmdb.org/t/p/w185/nraZoTzwJQPHspAVsKfgl3RXKKa.jpg"
+        },
+        {
+          "name": "马丽",
+          "character": "Patriarch",
+          "profile": "https://image.tmdb.org/t/p/w185/qyZrvxKCUHMXTyrqXSi78X2Sgu8.jpg"
+        },
+        {
+          "name": "喬杉",
+          "character": "Qiang Shan",
+          "profile": "https://image.tmdb.org/t/p/w185/zaTccwcq61PWWzWIgqapnpQph00.jpg"
+        },
+        {
+          "name": "于洋",
+          "character": "Tu Lu",
+          "profile": "https://image.tmdb.org/t/p/w185/cccqipLF2z5SnQ5IWUjTjN9v5aG.jpg"
+        },
+        {
+          "name": "王影璐",
+          "character": "Sha Yi",
+          "profile": "https://image.tmdb.org/t/p/w185/mAGUokRkdUvLvkJfdVgJboaKTX4.jpg"
+        },
+        {
+          "name": "张子栋",
+          "character": "High Priest",
+          "profile": "https://image.tmdb.org/t/p/w185/o7dLeEeeAc1luoQb3ZuTYC9lffl.jpg"
+        },
+        {
+          "name": "Ke Da",
+          "character": "Ben",
+          "profile": "https://image.tmdb.org/t/p/w185/20wfahVEGo60s1GiaBPYvzFo0jE.jpg"
+        },
+        {
+          "name": "Song Muzi",
+          "character": "Bo",
+          "profile": "https://image.tmdb.org/t/p/w185/i9KaDxU9vxcXb57wOBv3MrYUiR7.jpg"
+        }
+      ]
+    },
+    {
       "id": "a_proud_family_wizmas",
       "title": "A Proud Family Wizmas",
       "poster": "https://image.tmdb.org/t/p/w500/xfDYqv4GSPMm1sK7yADzd9l5bex.jpg",
@@ -8409,79 +8576,6 @@
           "name": "Dax Belanger",
           "character": "Santa",
           "profile": ""
-        }
-      ]
-    },
-    {
-      "id": "resident_evil_3",
-      "title": "Resident Evil 3",
-      "poster": "https://image.tmdb.org/t/p/w500/lKdzoUvMsriRrtfK6e5uw2XpXtn.jpg",
-      "episodes": [
-        {
-          "title": "Resident Evil",
-          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012495.mp4",
-          "episode": 1
-        }
-      ],
-      "type": "movie",
-      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
-      "posters": [
-        "https://image.tmdb.org/t/p/w500/6yaLr7Ymg5cvbtSVi5hHwBKx35I.jpg",
-        "https://image.tmdb.org/t/p/w500/lKdzoUvMsriRrtfK6e5uw2XpXtn.jpg",
-        "https://image.tmdb.org/t/p/w500/qetrFNiG9kbsI5nyM853S0N9ydP.jpg",
-        "https://image.tmdb.org/t/p/w500/6S1gpO1akWvuLWgw7dpNYMzg3Rs.jpg",
-        "https://image.tmdb.org/t/p/w500/4HjShcGBsc7ORNVGZewTz5PRIOk.jpg",
-        "https://image.tmdb.org/t/p/w500/2gYxGwJDM3mjCYXSZfuVHTcm72v.jpg"
-      ],
-      "backdrop": "https://image.tmdb.org/t/p/w1280/bzfUXYiwO8GcRolszsL8FG7uOhv.jpg",
-      "overview": "Las Vegas significa pura diversão sob o sol. Bem... pelo menos o sol ainda brilha por lá. A não ser em algumas áreas, que se parecem com o resto do deserto ou o resto de todo país, onde as pessoas que circulam são zumbis canibais: uma massa de mortos vivos aterrorizando a todos. A nova e melhorada Alice juntamente com a sua turma vai travar a batalha final contra o mal com um único objetivo: transformar os mortos vivos em mortos de verdade.",
-      "year": "2007",
-      "genres": [
-        "Terror",
-        "Ação",
-        "Ficção Científica"
-      ],
-      "rating": 6.3,
-      "cast": [
-        {
-          "name": "Milla Jovovich",
-          "character": "Alice",
-          "profile": "https://image.tmdb.org/t/p/w185/usWnHCzbADijULREZYSJ0qfM00y.jpg"
-        },
-        {
-          "name": "עודד פהר",
-          "character": "Carlos Olivera",
-          "profile": "https://image.tmdb.org/t/p/w185/xt50Z02mO5pLTW0cNLZhIsiequJ.jpg"
-        },
-        {
-          "name": "Ali Larter",
-          "character": "Claire",
-          "profile": "https://image.tmdb.org/t/p/w185/5qaQFxx8Az83ycd4LHyQ39HXaEJ.jpg"
-        },
-        {
-          "name": "Iain Glen",
-          "character": "Dr. Isaacs",
-          "profile": "https://image.tmdb.org/t/p/w185/d9CKAAiV1HvSnzzmpDzD0mC0HlX.jpg"
-        },
-        {
-          "name": "Ashanti",
-          "character": "Betty",
-          "profile": "https://image.tmdb.org/t/p/w185/8yISv5NjfgBQXs6rP7osxVIkD1U.jpg"
-        },
-        {
-          "name": "Christopher Egan",
-          "character": "Mikey",
-          "profile": "https://image.tmdb.org/t/p/w185/nox0JJdkF2glyxPsxsQPlRhHAcX.jpg"
-        },
-        {
-          "name": "Spencer Locke",
-          "character": "K-Mart",
-          "profile": "https://image.tmdb.org/t/p/w185/f23ZrcfmI6TbgSDd9StMydp64xa.jpg"
-        },
-        {
-          "name": "Matthew Marsden",
-          "character": "Slater",
-          "profile": "https://image.tmdb.org/t/p/w185/qejtyAt9dQdOS9AbXxSOwbw82E.jpg"
         }
       ]
     },
@@ -9358,19 +9452,6 @@
       ]
     },
     {
-      "id": "a_maravilhosa_arvore_encantada_4",
-      "title": "A Maravilhosa Árvore Encantada 4",
-      "poster": "/Pirataflix/assets/Capas/default.jpg",
-      "episodes": [
-        {
-          "title": "A Maravilhosa Árvore Encantada",
-          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012512.mp4",
-          "episode": 1
-        }
-      ],
-      "type": "movie"
-    },
-    {
       "id": "paraiso_distante",
       "title": "Paraíso Distante",
       "poster": "https://image.tmdb.org/t/p/w500/izvxj6xDq4Skz2OODy4J0361J1s.jpg",
@@ -9653,6 +9734,80 @@
           "name": "Chaneil Kular",
           "character": "Kameron Campallo",
           "profile": "https://image.tmdb.org/t/p/w185/b6TmM2wcVntDMJGZWQM3ftshhIi.jpg"
+        }
+      ]
+    },
+    {
+      "id": "a_maravilhosa_arvore_encantada",
+      "title": "A Maravilhosa Árvore Encantada",
+      "poster": "https://image.tmdb.org/t/p/w500/a21jFmzFUVCw2anR8YIhwACOuJM.jpg",
+      "episodes": [
+        {
+          "title": "A Maravilhosa Árvore Encantada",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012512.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/a21jFmzFUVCw2anR8YIhwACOuJM.jpg",
+        "https://image.tmdb.org/t/p/w500/udXvLxC5gAqN8SinemyFBEcHpTf.jpg",
+        "https://image.tmdb.org/t/p/w500/mtS8mW6aLuartATut8TrD39zTIG.jpg",
+        "https://image.tmdb.org/t/p/w500/qpqYNCtYXSrdaaYrPWWRcdZdedE.jpg",
+        "https://image.tmdb.org/t/p/w500/jII8bwbr6JPA7vTCJXURCHfXZuB.jpg",
+        "https://image.tmdb.org/t/p/w500/vAZZPoLdrz7EJMFPVSxGL8lbEG7.jpg",
+        "https://image.tmdb.org/t/p/w500/znOW7CPFlfYiIITOGq5XEvQJSko.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/3o7t1gF0wbXAtELCkIcYyPXoIxA.jpg",
+      "overview": "Uma família se muda para o campo em busca de recomeço e uma nova oportunidade de conexão entre pais e filhos. Sem wi-fi e longe das telas, as crianças passam a explorar o mundo ao seu redor e descobrem algo extraordinário: uma árvore mágica que os leva a mundos fantásticos.",
+      "year": "2026",
+      "genres": [
+        "Aventura",
+        "Família",
+        "Fantasia"
+      ],
+      "rating": 6.9,
+      "cast": [
+        {
+          "name": "Billie Gadsdon",
+          "character": "Fran Thompson",
+          "profile": "https://image.tmdb.org/t/p/w185/3Xs8VgjGNCjFsIGaFcr3lIkYhrd.jpg"
+        },
+        {
+          "name": "Nicola Coughlan",
+          "character": "Silky",
+          "profile": "https://image.tmdb.org/t/p/w185/bhbFv73vlUM0hXlDdAGDrBBb40x.jpg"
+        },
+        {
+          "name": "Delilah Bennett-Cardy",
+          "character": "Beth Thompson",
+          "profile": "https://image.tmdb.org/t/p/w185/1qPiOcNNuREzA0BoiOgeEzLJnGF.jpg"
+        },
+        {
+          "name": "Phoenix Laroche",
+          "character": "Joe Thompson",
+          "profile": "https://image.tmdb.org/t/p/w185/kXl2nB3tNF9XBPvvkUZgwO0AiY3.jpg"
+        },
+        {
+          "name": "Nonso Anozie",
+          "character": "Moonface",
+          "profile": "https://image.tmdb.org/t/p/w185/5V5EGRRftkAMPAwRP3a0tu0Nlwe.jpg"
+        },
+        {
+          "name": "Andrew Garfield",
+          "character": "Tim Thompson",
+          "profile": "https://image.tmdb.org/t/p/w185/beO5YvbTjrr5yy8hW26KVDMSr35.jpg"
+        },
+        {
+          "name": "Rebecca Ferguson",
+          "character": "Dame Snap",
+          "profile": "https://image.tmdb.org/t/p/w185/lJloTOheuQSirSLXNA3JHsrMNfH.jpg"
+        },
+        {
+          "name": "Claire Foy",
+          "character": "Polly Thompson",
+          "profile": "https://image.tmdb.org/t/p/w185/pI1lOswQWZRhc8TKu0MESulw9uF.jpg"
         }
       ]
     },
@@ -10659,6 +10814,80 @@
       ]
     },
     {
+      "id": "resident_evil",
+      "title": "Resident Evil",
+      "poster": "https://image.tmdb.org/t/p/w500/bvBTdNaWVPrHKjyPFnsigZJsKdD.jpg",
+      "episodes": [
+        {
+          "title": "Resident Evil",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012495.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/bvBTdNaWVPrHKjyPFnsigZJsKdD.jpg",
+        "https://image.tmdb.org/t/p/w500/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
+        "https://image.tmdb.org/t/p/w500/i7UyjfPio0VFHB9rBUZSFyhOoM8.jpg",
+        "https://image.tmdb.org/t/p/w500/x0Sh6CnmHwWftPMQNalIFmb2io0.jpg",
+        "https://image.tmdb.org/t/p/w500/guq5cJ43v0qcMtLqrYHe5P9fgFM.jpg",
+        "https://image.tmdb.org/t/p/w500/zP83bIkBViw5b1s9bDemYJ3AAgX.jpg",
+        "https://image.tmdb.org/t/p/w500/qku2uWSoJ9amQV5MWo1Eek29iji.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/vqNSvCFknXObgqn7nOFrJVEeGht.jpg",
+      "overview": "Bryan, um tranquilo entregador de órgãos, é enviado para uma entrega noturna no Hospital Geral de Raccoon City. No caminho por uma estrada montanhosa coberta de neve, ele acidentalmente atropela uma mulher desconhecida. Ela sobrevive, mas algo está muito errado. Ao tentar ajudar, Bryan se depara com um surto em larga escala envolvendo mutações horríveis com tentáculos e monstruosidades bioengenheiradas.",
+      "year": "2026",
+      "genres": [
+        "Terror",
+        "Ficção Científica",
+        "Aventura"
+      ],
+      "rating": 7.5,
+      "cast": [
+        {
+          "name": "Austin Abrams",
+          "character": "Bryan",
+          "profile": "https://image.tmdb.org/t/p/w185/nvbJNwyhIICUFcS4lhxj9mGvL5z.jpg"
+        },
+        {
+          "name": "Paul Walter Hauser",
+          "character": "Paul",
+          "profile": "https://image.tmdb.org/t/p/w185/hXjjbYg1Ah8mFf5ZcaakyXzDKMx.jpg"
+        },
+        {
+          "name": "Kali Reis",
+          "character": "Maxine",
+          "profile": "https://image.tmdb.org/t/p/w185/ruLDXHnKA4aHEQCcFGDAJ7bLTdt.jpg"
+        },
+        {
+          "name": "Zach Cherry",
+          "character": "Carl",
+          "profile": "https://image.tmdb.org/t/p/w185/fT3Wv8ef0Vn0daHWAObCp2Bd4Y.jpg"
+        },
+        {
+          "name": "Johnno Wilson",
+          "character": "Officer Wilson",
+          "profile": "https://image.tmdb.org/t/p/w185/eZtBoBE0F7Qb9ZyNpacMOQtmWnM.jpg"
+        },
+        {
+          "name": "Shaun W. Loeser",
+          "character": "Puker",
+          "profile": "https://image.tmdb.org/t/p/w185/pMV7kzy7OHk4X93uRGbrdvuFgQB.jpg"
+        },
+        {
+          "name": "Zach Cregger",
+          "character": "Voice on Intercom (voice)",
+          "profile": "https://image.tmdb.org/t/p/w185/bpFGFfWYIrZVK7WjwkVLwIoMKEb.jpg"
+        },
+        {
+          "name": "Emily Piggford",
+          "character": "Dr. Maria Stokes",
+          "profile": "https://image.tmdb.org/t/p/w185/ruijvaNNXzGXqGphQXsoHts1Ovc.jpg"
+        }
+      ]
+    },
+    {
       "id": "misterio_em_mistletoe_lane",
       "title": "Mistério Em Mistletoe Lane",
       "poster": "https://image.tmdb.org/t/p/w500/dW2J7ritrPAJL8kcwEKFFMILYCf.jpg",
@@ -11321,6 +11550,75 @@
           "name": "Víctor Duplá",
           "character": "Pablo",
           "profile": "https://image.tmdb.org/t/p/w185/veMvq4qfmVriQpk7SicCk6tEIKa.jpg"
+        }
+      ]
+    },
+    {
+      "id": "a_milicia",
+      "title": "A Milícia",
+      "poster": "https://image.tmdb.org/t/p/w500/2rQ71qs5zgevc241I8riBGiWrwr.jpg",
+      "episodes": [
+        {
+          "title": "A Milícia",
+          "url": "https://hypetvbr.com/api/x/k/cfc467d74225f369b541d032/1/movie/-/-/5012551.mp4",
+          "episode": 1
+        }
+      ],
+      "type": "movie",
+      "local_poster": "/Pirataflix/assets/Capas/default.jpg",
+      "posters": [
+        "https://image.tmdb.org/t/p/w500/2rQ71qs5zgevc241I8riBGiWrwr.jpg",
+        "https://image.tmdb.org/t/p/w500/bBAeq5GAt6QKUL5eS0UalflLysH.jpg",
+        "https://image.tmdb.org/t/p/w500/n4CV98CcfaYnQtefkwj10BX9N8j.jpg"
+      ],
+      "backdrop": "https://image.tmdb.org/t/p/w1280/twI5fNZrX4UnUVu8mAeO1P7VAUk.jpg",
+      "overview": "Daniel sonha em se juntar à milícia local com seu pai. Mas, quando seu pai se torna alvo do xerife, Daniel e seus amigos se unem para formar sua própria milícia em uma tentativa desesperada de salvá-lo.",
+      "year": "2026",
+      "genres": [
+        "Drama",
+        "Suspense"
+      ],
+      "rating": 6.7,
+      "cast": [
+        {
+          "name": "Sam Williamson",
+          "character": "Daniel Pierce",
+          "profile": "https://image.tmdb.org/t/p/w185/80Un2uzatoFfK6ONGKGCbe7oFOF.jpg"
+        },
+        {
+          "name": "Michael Broderick",
+          "character": "Lee",
+          "profile": "https://image.tmdb.org/t/p/w185/2MaElb6nAwm6OTryXot6Ip2LJTp.jpg"
+        },
+        {
+          "name": "Luke Stratte-McClure",
+          "character": "Sheriff Webb",
+          "profile": "https://image.tmdb.org/t/p/w185/iYRht7FbwRlHPdhs6eMYRscIggE.jpg"
+        },
+        {
+          "name": "Chris Bylsma",
+          "character": "Nathan",
+          "profile": "https://image.tmdb.org/t/p/w185/ckGu8M5UdMZXrDKpxlkQCYLz5TC.jpg"
+        },
+        {
+          "name": "Laurel Feierbach",
+          "character": "Elinor",
+          "profile": "https://image.tmdb.org/t/p/w185/Au7CO7tP1KJq9arp6ggWvj6UAXQ.jpg"
+        },
+        {
+          "name": "Solomon Puckett",
+          "character": "Tyler",
+          "profile": ""
+        },
+        {
+          "name": "Scott Callenberger",
+          "character": "Russ",
+          "profile": "https://image.tmdb.org/t/p/w185/hpIrCrhQIGXmJEX8RSLDIfwvrl8.jpg"
+        },
+        {
+          "name": "Noah Aronstein",
+          "character": "John",
+          "profile": "https://image.tmdb.org/t/p/w185/zdmQtcHSehMDrLTMPlFDneAXAzs.jpg"
         }
       ]
     }
