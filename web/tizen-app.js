@@ -2388,7 +2388,8 @@ function safePlay(video) {
 
   function playerBarHas(el) {
     var bar = $('player-bar');
-    return !!el && !!bar && bar.contains(el);
+    var mediaActions = $('pf-media-actions');
+    return !!el && ((!!bar && bar.contains(el)) || (!!mediaActions && mediaActions.contains(el)));
   }
 
   function showControls() {
@@ -2699,7 +2700,9 @@ function safePlay(video) {
   function initialFocus(scope, list) {
     if (scope === 'main') return activeNavLink() || list[0];
     if (scope === 'modal') return $('modal-play-btn') || list[0];
-    return list[0]; // player: primeiro botão visível (no iframe o play fica oculto)
+    var skip = $('pf-skip-button');
+    if (skip && isVisible(skip)) return skip;
+    return list[0]; // player: prioriza Pular; depois Play/Pause
   }
 
   function gap(a1, a2, b1, b2) {
@@ -3052,7 +3055,8 @@ function safePlay(video) {
 
       case KEY.DOWN:
         e.preventDefault();
-        if (!inBar) focusEl(initialFocus('player', getFocusables('player')));
+        if (inBar) moveFocus('down');
+        else focusEl(initialFocus('player', getFocusables('player')));
         return;
       case KEY.UP:
         e.preventDefault();
