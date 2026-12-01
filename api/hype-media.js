@@ -18,14 +18,14 @@ module.exports=async function(req,res){
   var p={};
   if(action==='subtitle'){
     var id=clean(req.query.id,40);
-    if(!/^\\d+-\\d+$/.test(id))return fail(res,400,'Invalid subtitle id');
+    if(!/^\d+-\d+$/.test(id))return fail(res,400,'Invalid subtitle id');
     p.id=id;
     if(int(req.query.s,1,99))p.s=Number(req.query.s);
     if(int(req.query.e,1,999))p.e=Number(req.query.e);
   }else{
     var kind=clean(req.query.kind,8),name=clean(req.query.name,180),year=clean(req.query.year,4);
     if((kind!=='movie'&&kind!=='series')||name.length<2)return fail(res,400,'Invalid content identity');
-    if(year&&!/^(19|20)\\d{2}$/.test(year))return fail(res,400,'Invalid year');
+    if(year&&!/^(19|20)\d{2}$/.test(year))return fail(res,400,'Invalid year');
     p.kind=kind;p.name=name;if(year)p.year=year;
     if(action==='skip'){if(int(req.query.d,1,100000))p.d=Number(req.query.d);}
     else if(kind==='series'){
