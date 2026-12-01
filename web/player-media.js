@@ -119,7 +119,7 @@ video.addEventListener('playing',function(){userPaused=false;lastProgress=new Da
 video.addEventListener('play',function(){userPaused=false;});video.addEventListener('pause',function(){userPaused=true;});
 video.addEventListener('timeupdate',function(){progress();updateSkip();});
 video.addEventListener('seeked',function(){lastTime=Number(video.currentTime)||0;lastProgress=new Date().getTime();updateSkip();});
-video.addEventListener('loadstart',function(){key='';segments=null;clearTrack();});
+video.addEventListener('loadstart',function(){key='';segments=null;if(skip)skip.style.display='none';if(cc)cc.style.display='none';if(select)select.style.display='none';if(audioButton)audioButton.style.display='none';if(audioSelect)audioSelect.style.display='none';clearTrack();});
 video.addEventListener('waiting',function(){if(!video.paused)lastProgress=Math.min(lastProgress,new Date().getTime()-12000);});
 video.addEventListener('stalled',function(){if(!video.paused)lastProgress=Math.min(lastProgress,new Date().getTime()-12000);});
 video.addEventListener('error',function(){if(skip)skip.style.display='none';if(cc)cc.style.display='none';if(audioButton)audioButton.style.display='none';if(audioSelect)audioSelect.style.display='none';});
