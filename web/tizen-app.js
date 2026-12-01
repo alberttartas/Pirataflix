@@ -2173,6 +2173,42 @@ function safePlay(video) {
 
     var wrap  = $('player-wrap');
     var video = $('player');
+    // Metadados estruturados para os serviços de mídia do Pirataflix.
+    if (cat !== 'tv' && video) {
+      var pfItem = findItem(cat, itemId);
+      var pfSeries = cat === 'series' || cat === 'novelas' || cat === 'animes';
+      var pfSeason = '', pfEpisode = '';
+      if (pfSeries && pfItem) {
+        if (pfItem.seasons && pfItem.seasons.length) {
+          var pfSeasons = pfItem.seasons.slice().sort(function (x, y) { return Number(x.season || 0) - Number(y.season || 0); });
+          var pfOffset = 0;
+          for (var psi = 0; psi < pfSeasons.length; psi++) {
+            var pfEps = pfSeasons[psi].episodes || [];
+            if (playerEpIdx >= pfOffset && playerEpIdx < pfOffset + pfEps.length) {
+              pfSeason = pfSeasons[psi].season || (psi + 1);
+              var pfEp = pfEps[playerEpIdx - pfOffset] || {};
+              pfEpisode = pfEp.episode || pfEp.episode_num || (playerEpIdx - pfOffset + 1);
+              break;
+            }
+            pfOffset += pfEps.length;
+          }
+        } else {
+          pfSeason = 1;
+          pfEpisode = playerEpIdx + 1;
+        }
+      }
+      video.setAttribute('data-pf-kind', pfSeries ? 'series' : 'movie');
+      video.setAttribute('data-pf-name', (pfItem && pfItem.title) || String(title || '').split(' - ')[0]);
+      video.setAttribute('data-pf-year', pfItem ? (pfItem.year || pfItem.releaseDate || '') : '');
+      video.setAttribute('data-pf-season', pfSeason);
+      video.setAttribute('data-pf-episode', pfEpisode);
+    } else if (video) {
+      video.setAttribute('data-pf-kind', 'live');
+      video.removeAttribute('data-pf-name');
+      video.removeAttribute('data-pf-year');
+      video.removeAttribute('data-pf-season');
+      video.removeAttribute('data-pf-episode');
+    }
     $('player-title').textContent = (title || '') + (mode === 'direct' ? '  [direto]' : (mode === 'iframe' ? '  [embutido]' : ''));
 
     destroyHls();
@@ -2639,7 +2675,7 @@ function safePlay(video) {
   var SELECTORS = {
     main:   '#home-link, .nav-link, #subcategory-button, .subcategory-option, #search-input, #profile-button, .profile-menu-item, #catalog-filters select, .favorite-toggle, .cw-remove, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
-    player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player'
+    player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player, #pf-skip-button, #pf-subtitle-button, #pf-subtitle-select'
   };
 
   function getScope() {
