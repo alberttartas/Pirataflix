@@ -2678,7 +2678,7 @@ function safePlay(video) {
   var SELECTORS = {
     main:   '#home-link, .nav-link, #subcategory-button, .subcategory-option, #search-input, #profile-button, .profile-menu-item, #catalog-filters select, .favorite-toggle, .cw-remove, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
-    player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player, #pf-skip-button, #pf-subtitle-button, #pf-subtitle-select, #pf-audio-button, #pf-audio-select'
+    player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player, #pf-skip-button, #pf-subtitle-button, #pf-diagnostics-button, #pf-subtitle-select, #pf-audio-button, #pf-audio-select'
   };
 
   function getScope() {
