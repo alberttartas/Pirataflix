@@ -11,7 +11,7 @@
  */
 function config() {
   return {
-    base: (process.env.HYPETV_BASE_URL || 'https://hypetvbr.com/api/x/k').replace(/\\/+$/, ''),
+    base: (process.env.HYPETV_BASE_URL || 'https://hypetvbr.com/api/x/k').replace(/\/+$/, ''),
     key: process.env.HYPETV_KEY || '',
     list: process.env.HYPETV_LIST || ''
   };
@@ -27,7 +27,7 @@ module.exports = async function handler(req, res) {
   const id = String(req.query.id || '');
   const ext = String(req.query.ext || (type === 'live' ? 'm3u8' : 'mp4')).toLowerCase();
 
-  if (!['movie', 'series', 'live'].includes(type) || !/^\\d+$/.test(id) ||
+  if (!['movie', 'series', 'live'].includes(type) || !/^\d+$/.test(id) ||
       !/^(mp4|mkv|avi|ts|m3u8|mov|webm)$/.test(ext)) {
     return res.status(400).send('Invalid stream');
   }
