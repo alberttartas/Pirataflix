@@ -23,9 +23,6 @@
     },
     "api/hype-catalog.js": {
       "maxDuration": 30
-    },
-    "api/hype-stream.js": {
-      "maxDuration": 30
     }
   }
 }
