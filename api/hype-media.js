@@ -27,11 +27,11 @@ module.exports=async function(req,res){
     if((kind!=='movie'&&kind!=='series')||name.length<2)return fail(res,400,'Invalid content identity');
     if(year&&!/^(19|20)\d{2}$/.test(year))return fail(res,400,'Invalid year');
     p.kind=kind;p.name=name;if(year)p.year=year;
-    if(action==='skip'){if(int(req.query.d,1,100000))p.d=Number(req.query.d);}
-    else if(kind==='series'){
+    if(kind==='series'){
       if(!int(req.query.s,1,99)||!int(req.query.e,1,999))return fail(res,400,'Season and episode required');
       p.s=Number(req.query.s);p.e=Number(req.query.e);
     }
+    if(action==='skip'&&int(req.query.d,1,100000))p.d=Number(req.query.d);
   }
   var key=action+':'+JSON.stringify(p),hit=get(key,TTL[action]);
   if(hit!==null){
