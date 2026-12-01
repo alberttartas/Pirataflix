@@ -1764,6 +1764,10 @@ function safePlay(video) {
     if (result && typeof result.then === 'function') {
       result.catch(function (error) {
         console.warn('[Tizen Player] Falha na reprodução:', error);
+        if (window.PirataflixDiagnostic) {
+          window.PirataflixDiagnostic.record('PLAY_REJECTED',
+            (error && error.name ? error.name + ': ' : '') + (error && error.message ? error.message : 'sem detalhes'), true);
+        }
 
         if (error && error.name === 'NotAllowedError') {
           showOsd('▶ Pressione OK para iniciar o vídeo');
@@ -1778,6 +1782,10 @@ function safePlay(video) {
     }
   } catch (error) {
     console.warn('[Tizen Player] Erro:', error);
+    if (window.PirataflixDiagnostic) {
+      window.PirataflixDiagnostic.record('PLAY_THROW',
+        (error && error.name ? error.name + ': ' : '') + (error && error.message ? error.message : 'sem detalhes'), true);
+    }
     showOsd('⚠ Erro ao iniciar reprodução');
   }
 }
