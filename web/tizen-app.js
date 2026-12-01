@@ -2239,8 +2239,9 @@ function safePlay(video) {
         hlsInstance = activeHls;
         activeHls.loadSource(url);
         activeHls.attachMedia(video);
+        window.__pfHls = activeHls;
         activeHls.on(Hls.Events.MANIFEST_PARSED, function () {
-          if (hlsInstance === activeHls) safePlay(video);
+          if (hlsInstance === activeHls) { safePlay(video); if (window.PirataflixRefreshMediaTracks) window.PirataflixRefreshMediaTracks(); }
         });
         activeHls.on(Hls.Events.ERROR, function (ev, data) {
           if (hlsInstance !== activeHls || !data || !data.fatal) return;
@@ -2354,6 +2355,7 @@ function safePlay(video) {
       try { hlsInstance.destroy(); } catch (hlsDestroyError) {}
       hlsInstance = null;
     }
+    window.__pfHls = null;
     var video = $('player');
     if (video) {
       video.pause();
@@ -2675,7 +2677,7 @@ function safePlay(video) {
   var SELECTORS = {
     main:   '#home-link, .nav-link, #subcategory-button, .subcategory-option, #search-input, #profile-button, .profile-menu-item, #catalog-filters select, .favorite-toggle, .cw-remove, .card',
     modal:  '.modal-close-btn, .modal-play-btn, .season-header, .ep-item:not(.locked), .canal-item',
-    player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player, #pf-skip-button, #pf-subtitle-button, #pf-subtitle-select'
+    player: '#btn-play, #btn-back, #btn-fwd, #btn-fs, #btn-prev-ep, #btn-next-ep, #btn-close-player, #pf-skip-button, #pf-subtitle-button, #pf-subtitle-select, #pf-audio-button, #pf-audio-select'
   };
 
   function getScope() {
@@ -2998,6 +3000,10 @@ function safePlay(video) {
     var isTv  = playerCat === 'tv';
 
     showControls();
+
+    // Deixa o seletor nativo receber OK e setas para abrir e escolher uma faixa.
+    if (active && active.tagName === 'SELECT' &&
+        (key === KEY.ENTER || key === KEY.UP || key === KEY.DOWN || key === KEY.LEFT || key === KEY.RIGHT)) return;
 
     switch (key) {
       case KEY.ESC:
