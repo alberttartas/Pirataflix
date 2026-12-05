@@ -24060,5 +24060,20 @@
         "title": "AO VIVO"
       }
     ]
+  },
+  {
+    "id": "KpopTVPlay.br@SD",
+    "type": "tv",
+    "title": "KpopTV Play (720p)",
+    "tvg_id": "KpopTVPlay.br@SD",
+    "tvg_logo": "https://i.imgur.com/Tf0vweF.png",
+    "group": "🎵 Música",
+    "url": "https://live.kpoptv.top/cdn/index.m3u8",
+    "episodes": [
+      {
+        "url": "https://live.kpoptv.top/cdn/index.m3u8",
+        "title": "AO VIVO"
+      }
+    ]
   }
 ]
