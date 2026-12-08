@@ -24081,6 +24081,21 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "TooncastBrasil.br@SD",
+      "type": "tv",
+      "title": "Tooncast Brasil (480p)",
+      "tvg_id": "TooncastBrasil.br@SD",
+      "tvg_logo": "https://static.wikia.nocookie.net/bravopedia/images/c/c7/Tooncast_%28green%29.png/revision/latest?cb=20230520025058",
+      "group": "🧸 Infantil",
+      "url": "https://stmv7.voxtvhd.com.br/fabio4925/fabio4925/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://stmv7.voxtvhd.com.br/fabio4925/fabio4925/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
