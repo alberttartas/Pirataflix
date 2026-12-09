@@ -5046,3 +5046,6 @@ https://live.kpoptv.top/cdn/index.m3u8
 #EXTINF:-1 group-title="🧸 Infantil" tvg-id="TOONCASTBRASIL.BR@SD" tvg-logo="https://static.wikia.nocookie.net/bravopedia/images/c/c7/Tooncast_%28green%29.png/revision/latest?cb=20230520025058",Tooncast Brasil (480p)
 https://stmv7.voxtvhd.com.br/fabio4925/fabio4925/playlist.m3u8
 
+#EXTINF:-1 group-title="📺 Geral" tvg-id="EUTV.BR@SD" tvg-logo="https://i.imgur.com/8PxpamC.png",EUTV (1080p)
+https://srt01.logicahost.com.br/kc_eutv/index.m3u8
+

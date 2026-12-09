@@ -24096,6 +24096,21 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "EUTV.br@SD",
+      "type": "tv",
+      "title": "EUTV (1080p)",
+      "tvg_id": "EUTV.br@SD",
+      "tvg_logo": "https://i.imgur.com/8PxpamC.png",
+      "group": "📺 Geral",
+      "url": "https://srt01.logicahost.com.br/kc_eutv/index.m3u8",
+      "episodes": [
+        {
+          "url": "https://srt01.logicahost.com.br/kc_eutv/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
