@@ -5049,3 +5049,6 @@ https://stmv7.voxtvhd.com.br/fabio4925/fabio4925/playlist.m3u8
 #EXTINF:-1 group-title="📺 Geral" tvg-id="EUTV.BR@SD" tvg-logo="https://i.imgur.com/8PxpamC.png",EUTV (1080p)
 https://srt01.logicahost.com.br/kc_eutv/index.m3u8
 
+#EXTINF:-1 group-title="🎥 Documentário" tvg-id="NATURETIME.CA@BR" tvg-logo="https://i.imgur.com/72JmyjM.png",NatureTime BR (720p)
+https://jmp2.uk/plu-681ba2ad93d3d19bcab47433.m3u8
+

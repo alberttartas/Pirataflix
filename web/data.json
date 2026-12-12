@@ -24111,6 +24111,21 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "NatureTime.ca@BR",
+      "type": "tv",
+      "title": "NatureTime BR (720p)",
+      "tvg_id": "NatureTime.ca@BR",
+      "tvg_logo": "https://i.imgur.com/72JmyjM.png",
+      "group": "🎥 Documentário",
+      "url": "https://jmp2.uk/plu-681ba2ad93d3d19bcab47433.m3u8",
+      "episodes": [
+        {
+          "url": "https://jmp2.uk/plu-681ba2ad93d3d19bcab47433.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
