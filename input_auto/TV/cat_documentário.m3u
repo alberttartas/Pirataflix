@@ -8,6 +8,9 @@ http://45.177.114.114/HISTORY_2/index.m3u8
 #EXTINF:-1 tvg-id="History.br@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="🎥 Documentário",History (Brazil) (720p)
 http://45.177.114.114/HISTORY/index.m3u8
 
+#EXTINF:-1 tvg-id="InvestigationDiscovery.br@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="🎥 Documentário",Investigation Discovery (Brazil) (720p)
+https://streaming.sattvgo.com.br/ID_HD/playlist.m3u8
+
 #EXTINF:-1 tvg-id="NatureTime.ca@BR" tvg-logo="https://i.imgur.com/72JmyjM.png" group-title="🎥 Documentário",NatureTime BR (720p)
 https://jmp2.uk/plu-681ba2ad93d3d19bcab47433.m3u8
 

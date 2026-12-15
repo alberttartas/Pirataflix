@@ -24171,6 +24171,426 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "CartoonNetworkLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Cartoon Network Latin America Brazil (720p)",
+      "tvg_id": "CartoonNetworkLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",
+      "group": "🎨 Animação",
+      "url": "https://streaming.sattvgo.com.br/CARTOON_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/CARTOON_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "CartoonitoLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Cartoonito Latin America Brazil (720p)",
+      "tvg_id": "CartoonitoLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png",
+      "group": "🎨 Animação",
+      "url": "https://streaming.sattvgo.com.br/BOOMERANG_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/BOOMERANG_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "Cinemax.br@SD",
+      "type": "tv",
+      "title": "Cinemax (Brazil) (720p)",
+      "tvg_id": "Cinemax.br@SD",
+      "tvg_logo": "https://i.imgur.com/cZWoJWD.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/CINEMAX/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/CINEMAX/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryChannelLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Discovery Channel Latin America Brazil (720p)",
+      "tvg_id": "DiscoveryChannelLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2019_Discovery_logo.svg/960px-2019_Discovery_logo.svg.png",
+      "group": "🎭 Entretenimento",
+      "url": "https://streaming.sattvgo.com.br/DISCOVERY_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/DISCOVERY_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryKidsLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Discovery Kids Latin America Brazil (720p)",
+      "tvg_id": "DiscoveryKidsLatinAmerica.us@Brazil",
+      "tvg_logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png",
+      "group": "🧸 Infantil",
+      "url": "https://streaming.sattvgo.com.br/DISCOVERY_KIDS_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/DISCOVERY_KIDS_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryScienceLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Discovery Science Latin America Brazil (720p)",
+      "tvg_id": "DiscoveryScienceLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Discovery_science_new_logo_2017.png/960px-Discovery_science_new_logo_2017.png",
+      "group": "🔬 Ciência",
+      "url": "https://streaming.sattvgo.com.br/DISCOVERY_SCIENCE_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/DISCOVERY_SCIENCE_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryTheater.br@SD",
+      "type": "tv",
+      "title": "Discovery Theater (720p)",
+      "tvg_id": "DiscoveryTheater.br@SD",
+      "tvg_logo": "https://i.imgur.com/T07gvEb.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/DISCOVERY_THEATER_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/DISCOVERY_THEATER_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryTurboLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Discovery Turbo Latin America Brazil (720p)",
+      "tvg_id": "DiscoveryTurboLatinAmerica.us@Brazil",
+      "tvg_logo": "https://i.imgur.com/1pQPxu3.png",
+      "group": "🚗 Automóvel",
+      "url": "https://streaming.sattvgo.com.br/DISCOVERY_TURBO_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/DISCOVERY_TURBO_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryWorld.us@Brazil",
+      "type": "tv",
+      "title": "Discovery World Brazil (720p)",
+      "tvg_id": "DiscoveryWorld.us@Brazil",
+      "tvg_logo": "https://i.imgur.com/yNFmUkE.png",
+      "group": "🎭 Entretenimento",
+      "url": "https://streaming.sattvgo.com.br/DISCOVERY_WORLD_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/DISCOVERY_WORLD_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "ESPN3.br@HD",
+      "type": "tv",
+      "title": "ESPN 3 HD (720p)",
+      "tvg_id": "ESPN3.br@HD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
+      "group": "⚽ Esportes",
+      "url": "https://streaming.sattvgo.com.br/ESPN3_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/ESPN3_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "ESPN4.br@HD",
+      "type": "tv",
+      "title": "ESPN 4 HD (720p)",
+      "tvg_id": "ESPN4.br@HD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png",
+      "group": "⚽ Esportes",
+      "url": "https://streaming.sattvgo.com.br/ESPN4_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/ESPN4_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "ESPN.br@HD",
+      "type": "tv",
+      "title": "ESPN (Brazil) HD (720p)",
+      "tvg_id": "ESPN.br@HD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+      "group": "⚽ Esportes",
+      "url": "https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/ESPN_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBO2.br@SD",
+      "type": "tv",
+      "title": "HBO 2 (Brazil) (720p)",
+      "tvg_id": "HBO2.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/HBO2_logo.svg/960px-HBO2_logo.svg.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/HBO2/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO2/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBO.br@HD",
+      "type": "tv",
+      "title": "HBO (Brazil) HD (720p)",
+      "tvg_id": "HBO.br@HD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/960px-HBO_logo.svg.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/HBO/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBOFamily.br@SD",
+      "type": "tv",
+      "title": "HBO Family (720p)",
+      "tvg_id": "HBOFamily.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/HBO_Family.svg/960px-HBO_Family.svg.png",
+      "group": "👨‍👩‍👧 Família",
+      "url": "https://streaming.sattvgo.com.br/HBO_FAMILY/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO_FAMILY/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBOMundi.br@SD",
+      "type": "tv",
+      "title": "HBO Mundi (720p)",
+      "tvg_id": "HBOMundi.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/HBO_Mundi.svg/960px-HBO_Mundi.svg.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/HBO_MUNDI_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO_MUNDI_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBOPop.br@SD",
+      "type": "tv",
+      "title": "HBO Pop (720p)",
+      "tvg_id": "HBOPop.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/HBO_Pop.svg/960px-HBO_Pop.svg.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/HBO_POP_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO_POP_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBOSignature.br@SD",
+      "type": "tv",
+      "title": "HBO Signature (720p)",
+      "tvg_id": "HBOSignature.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/HBO_Signature.svg/960px-HBO_Signature.svg.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/HBO_SIGNATURE/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO_SIGNATURE/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HBOPlus.br@SD",
+      "type": "tv",
+      "title": "HBO+ (720p)",
+      "tvg_id": "HBOPlus.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Logohboplus2019.svg/960px-Logohboplus2019.svg.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/HBO_PLUS/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HBO_PLUS/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "HGTVLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "HGTV Latin America Brazil (720p)",
+      "tvg_id": "HGTVLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/HGTV_US_Logo_2015.svg/960px-HGTV_US_Logo_2015.svg.png",
+      "group": "💅 Lifestyle",
+      "url": "https://streaming.sattvgo.com.br/HGTV_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/HGTV_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "InvestigationDiscovery.br@SD",
+      "type": "tv",
+      "title": "Investigation Discovery (Brazil) (720p)",
+      "tvg_id": "InvestigationDiscovery.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png",
+      "group": "🎥 Documentário",
+      "url": "https://streaming.sattvgo.com.br/ID_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/ID_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "RedeTV.br@HD",
+      "type": "tv",
+      "title": "Rede TV! (720p)",
+      "tvg_id": "RedeTV.br@HD",
+      "tvg_logo": "https://i.imgur.com/ZJgD38F.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/REDE_TV_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/REDE_TV_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "Space.ar@Brazil",
+      "type": "tv",
+      "title": "Space Brazil (720p)",
+      "tvg_id": "Space.ar@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/SpaceLogo.svg/960px-SpaceLogo.svg.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/SPACE_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/SPACE_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TCMLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "TCM Latin America Brazil (720p)",
+      "tvg_id": "TCMLatinAmerica.us@Brazil",
+      "tvg_logo": "https://i.imgur.com/QpDkrmT.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/TCM_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/TCM_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TNTLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "TNT Latin America Brazil (720p)",
+      "tvg_id": "TNTLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/TNT_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/TNT_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TNTNovelas.us@Brazil",
+      "type": "tv",
+      "title": "TNT Novelas Brazil (720p)",
+      "tvg_id": "TNTNovelas.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/TNT_Novelas_2025.svg/1920px-TNT_Novelas_2025.svg.png",
+      "group": "📺 Séries",
+      "url": "https://streaming.sattvgo.com.br/TNT_NOVELAS/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/TNT_NOVELAS/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TNTSeriesLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "TNT Series Latin America Brazil (720p)",
+      "tvg_id": "TNTSeriesLatinAmerica.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/TNT_Series_2025.svg/1920px-TNT_Series_2025.svg.png",
+      "group": "📺 Séries",
+      "url": "https://streaming.sattvgo.com.br/TNT_SERIES/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/TNT_SERIES/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "WarnerChannel.us@Brazil",
+      "type": "tv",
+      "title": "Warner Channel Brazil (720p)",
+      "tvg_id": "WarnerChannel.us@Brazil",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Warner_Channel_2026.svg/960px-Warner_Channel_2026.svg.png",
+      "group": "🎬 Filmes",
+      "url": "https://streaming.sattvgo.com.br/WARNER_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/WARNER_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
