@@ -24591,6 +24591,66 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "AnimalPlanet.br@HD",
+      "type": "tv",
+      "title": "Animal Planet (Brazil) HD (720p)",
+      "tvg_id": "AnimalPlanet.br@HD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png",
+      "group": "🎥 Documentário",
+      "url": "https://streaming.sattvgo.com.br/ANIMAL_PLANET_HD/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/ANIMAL_PLANET_HD/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TVEscola.br@SD",
+      "type": "tv",
+      "title": "TV Escola (720p)",
+      "tvg_id": "TVEscola.br@SD",
+      "tvg_logo": "https://i.imgur.com/OF6aGQj.png",
+      "group": "📺 Geral",
+      "url": "https://streaming.sattvgo.com.br/TV_ESCOLA/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/TV_ESCOLA/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "UrbanDocs.br@SD",
+      "type": "tv",
+      "title": "Urban Docs (720p)",
+      "tvg_id": "UrbanDocs.br@SD",
+      "tvg_logo": "https://i.imgur.com/hOSHO1T.png",
+      "group": "🎥 Documentário",
+      "url": "https://streaming.sattvgo.com.br/URBAN_DOCS/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/URBAN_DOCS/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "UrbanKids.br@SD",
+      "type": "tv",
+      "title": "Urban Kids (720p)",
+      "tvg_id": "UrbanKids.br@SD",
+      "tvg_logo": "https://i.imgur.com/bDIeiIH.png",
+      "group": "🧸 Infantil",
+      "url": "https://streaming.sattvgo.com.br/URBAN_KIDS/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://streaming.sattvgo.com.br/URBAN_KIDS/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
