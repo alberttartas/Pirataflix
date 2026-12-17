@@ -8,6 +8,9 @@ https://streaming.sattvgo.com.br/BOOMERANG_HD/playlist.m3u8
 #EXTINF:-1 tvg-id="ComedyCentralSouthPark.us@BR" tvg-logo="https://images.pluto.tv/channels/609ae66b359b270007869ff1/colorLogoPNG_1733160636316.png" group-title="🎨 Animação",Comedy Central South Park
 https://jmp2.uk/plu-609ae66b359b270007869ff1.m3u8
 
+#EXTINF:-1 tvg-id="DreamWorksChannelLatinAmerica.us@Brazil" tvg-logo="https://i.imgur.com/mZnH8ep.png" group-title="🎨 Animação",DreamWorks Channel Latin America Brazil (720p)
+https://cdn-6.nxplay.com.br/DREAMWORKS/index.m3u8
+
 #EXTINF:-1 tvg-id="Geekdot.br@SD" tvg-logo="https://i.imgur.com/jML1u4O.png" group-title="🎨 Animação",Geekdot (720p)
 https://stream.ichibantv.com:3764/hybrid/play.m3u8
 

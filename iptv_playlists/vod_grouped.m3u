@@ -5157,3 +5157,18 @@ https://streaming.sattvgo.com.br/URBAN_DOCS/playlist.m3u8
 #EXTINF:-1 group-title="🧸 Infantil" tvg-id="URBANKIDS.BR@SD" tvg-logo="https://i.imgur.com/bDIeiIH.png",Urban Kids (720p)
 https://streaming.sattvgo.com.br/URBAN_KIDS/playlist.m3u8
 
+#EXTINF:-1 group-title="📺 Geral" tvg-id="BANDRS.BR@SD" tvg-logo="https://i.imgur.com/qgYBM8k.png",Band RS (720p)
+https://streaming.sattvgo.com.br/BAND_RS_HD/playlist.m3u8
+
+#EXTINF:-1 group-title="🎨 Animação" tvg-id="DREAMWORKSCHANNELLATINAMERICA.US@BRAZIL" tvg-logo="https://i.imgur.com/mZnH8ep.png",DreamWorks Channel Latin America Brazil (720p)
+https://cdn-6.nxplay.com.br/DREAMWORKS/index.m3u8
+
+#EXTINF:-1 group-title="💅 Lifestyle" tvg-id="FASHIONTV.BR@SD" tvg-logo="https://i.imgur.com/cZWKyuM.png",FashionTV (Brazil) (720p)
+https://streaming.sattvgo.com.br/FASHION_TV_HD/playlist.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="RECORDTVSAOPAULO.BR@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/thumb/1/10/Logotipo_da_Record.png/960px-Logotipo_da_Record.png",RecordTV Sao Paulo (720p)
+https://cdn-6.nxplay.com.br/RECORD_SP/index.m3u8
+
+#EXTINF:-1 group-title="🧸 Infantil" tvg-id="TOONCASTBRASIL.BR@SD" tvg-logo="https://static.wikia.nocookie.net/bravopedia/images/c/c7/Tooncast_%28green%29.png/revision/latest?cb=20230520025058",Tooncast Brasil
+https://srv2.zcast.com.br/guilherme3439/guilherme3439/playlist.m3u8
+
