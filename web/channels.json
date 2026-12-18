@@ -24720,5 +24720,20 @@
         "title": "AO VIVO"
       }
     ]
+  },
+  {
+    "id": "FoodNetworkLatinAmerica.us@Brazil",
+    "type": "tv",
+    "title": "Food Network Latin America Brazil (720p)",
+    "tvg_id": "FoodNetworkLatinAmerica.us@Brazil",
+    "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Food_Network_New_Logo.png/960px-Food_Network_New_Logo.png",
+    "group": "🍳 Culinária",
+    "url": "https://cdn-6.nxplay.com.br/FOOD_NETWORK/index.m3u8",
+    "episodes": [
+      {
+        "url": "https://cdn-6.nxplay.com.br/FOOD_NETWORK/index.m3u8",
+        "title": "AO VIVO"
+      }
+    ]
   }
 ]
