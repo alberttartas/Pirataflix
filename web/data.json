@@ -24741,6 +24741,66 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "AgroCanal.br@SD",
+      "type": "tv",
+      "title": "AgroCanal (720p)",
+      "tvg_id": "AgroCanal.br@SD",
+      "tvg_logo": "https://i.imgur.com/5XyopHf.png",
+      "group": "📚 Educação",
+      "url": "http://186.219.52.187/agro_canal/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://186.219.52.187/agro_canal/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "CanalRural.br@SD",
+      "type": "tv",
+      "title": "Canal Rural (720p)",
+      "tvg_id": "CanalRural.br@SD",
+      "tvg_logo": "https://i.imgur.com/w9R9IIX.png",
+      "group": "🌿 Natureza",
+      "url": "http://186.219.52.187/canal_rural/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://186.219.52.187/canal_rural/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "JovemPanNews.br@SD",
+      "type": "tv",
+      "title": "Jovem Pan News (720p)",
+      "tvg_id": "JovemPanNews.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Jovem_Pan_logo_2018.svg/960px-Jovem_Pan_logo_2018.svg.png",
+      "group": "📰 Notícias",
+      "url": "http://186.219.52.187/jp_news/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://186.219.52.187/jp_news/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "RedeCNTRiodeJaneiro.br@SD",
+      "type": "tv",
+      "title": "Rede CNT Rio de Janeiro (720p)",
+      "tvg_id": "RedeCNTRiodeJaneiro.br@SD",
+      "tvg_logo": "https://i.imgur.com/jcasAmw.png",
+      "group": "📺 Geral",
+      "url": "http://170.84.165.204/CNT_HD/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.84.165.204/CNT_HD/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
