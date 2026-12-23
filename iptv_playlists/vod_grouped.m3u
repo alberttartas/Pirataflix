@@ -5190,3 +5190,12 @@ http://170.84.165.204/CNT_HD/index.m3u8
 #EXTINF:-1 group-title="🎵 Música" tvg-id="MCMTOP.FR@SD" tvg-logo="https://i.imgur.com/EVtWQLd.png",MCM Top (France) (1080p)
 http://edge02.cdn.omxx.net/live/ar/ae/osn/mcm_top/index.m3u8
 
+#EXTINF:-1 group-title="🎨 Animação" tvg-id="CARTOONNETWORKLATINAMERICA.US@BRAZIL" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png",Cartoon Network Latin America Brazil (720p)
+https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/playlist.m3u8
+
+#EXTINF:-1 group-title="🎨 Animação" tvg-id="CARTOONITOLATINAMERICA.US@BRAZIL" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png",Cartoonito Latin America Brazil (720p)
+https://cdn-1.netplaygo.com.br/CARTOONITO/playlist.m3u8
+
+#EXTINF:-1 group-title="🧸 Infantil" tvg-id="DISCOVERYKIDSLATINAMERICA.US@BRAZIL" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png",Discovery Kids Latin America Brazil (720p)
+https://cdn-1.netplaygo.com.br/DISCOVERY_KIDS/playlist.m3u8
+

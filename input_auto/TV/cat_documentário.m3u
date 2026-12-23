@@ -1,7 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="AnimalPlanet.br@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png" group-title="🎥 Documentário",Animal Planet (Brazil) HD (720p)
-https://streaming.sattvgo.com.br/ANIMAL_PLANET_HD/playlist.m3u8
-
 #EXTINF:-1 tvg-id="DetetivesMedicos.us@BR" tvg-logo="https://images.pluto.tv/channels/638df93ae2f2a3000737c168/colorLogoPNG.png" group-title="🎥 Documentário",Detetives Medicos
 https://jmp2.uk/plu-638df93ae2f2a3000737c168.m3u8
 
@@ -10,9 +7,6 @@ http://45.177.114.114/HISTORY_2/index.m3u8
 
 #EXTINF:-1 tvg-id="History.br@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" group-title="🎥 Documentário",History (Brazil) (720p)
 http://45.177.114.114/HISTORY/index.m3u8
-
-#EXTINF:-1 tvg-id="InvestigationDiscovery.br@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/InvestigationDiscoveryLogo2020.svg/960px-InvestigationDiscoveryLogo2020.svg.png" group-title="🎥 Documentário",Investigation Discovery (Brazil) (720p)
-https://streaming.sattvgo.com.br/ID_HD/playlist.m3u8
 
 #EXTINF:-1 tvg-id="NatureTime.ca@BR" tvg-logo="https://i.imgur.com/72JmyjM.png" group-title="🎥 Documentário",NatureTime BR (720p)
 https://jmp2.uk/plu-681ba2ad93d3d19bcab47433.m3u8
@@ -34,7 +28,4 @@ https://jmp2.uk/plu-678fdf9e3de7c8cf948e8824.m3u8
 
 #EXTINF:-1 tvg-id="SmithsonianChannelPlutoTV.us@BR" tvg-logo="https://images.pluto.tv/channels/6298bd10d88ef000073f16b7/colorLogoPNG.png" group-title="🎥 Documentário",Smithsonian Channel Pluto TV
 https://jmp2.uk/plu-6298bd10d88ef000073f16b7.m3u8
-
-#EXTINF:-1 tvg-id="UrbanDocs.br@SD" tvg-logo="https://i.imgur.com/hOSHO1T.png" group-title="🎥 Documentário",Urban Docs (720p)
-https://streaming.sattvgo.com.br/URBAN_DOCS/playlist.m3u8
 
