@@ -5199,3 +5199,6 @@ https://cdn-1.netplaygo.com.br/CARTOONITO/playlist.m3u8
 #EXTINF:-1 group-title="🧸 Infantil" tvg-id="DISCOVERYKIDSLATINAMERICA.US@BRAZIL" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Discovery_Kids_2021_2D_sin_wordmark.svg/960px-Discovery_Kids_2021_2D_sin_wordmark.svg.png",Discovery Kids Latin America Brazil (720p)
 https://cdn-1.netplaygo.com.br/DISCOVERY_KIDS/playlist.m3u8
 
+#EXTINF:-1 group-title="📺 Geral" tvg-id="CONEXAOTV.BR@SD" tvg-logo="https://i.imgur.com/CJ9SPsZ.png",Conexao TV (720p)
+https://5ffab78b24f94.streamlock.net/conexaotv/conexaotv/playlist.m3u8
+

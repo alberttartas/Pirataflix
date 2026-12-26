@@ -24861,6 +24861,21 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "ConexaoTV.br@SD",
+      "type": "tv",
+      "title": "Conexao TV (720p)",
+      "tvg_id": "ConexaoTV.br@SD",
+      "tvg_logo": "https://i.imgur.com/CJ9SPsZ.png",
+      "group": "📺 Geral",
+      "url": "https://5ffab78b24f94.streamlock.net/conexaotv/conexaotv/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://5ffab78b24f94.streamlock.net/conexaotv/conexaotv/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
