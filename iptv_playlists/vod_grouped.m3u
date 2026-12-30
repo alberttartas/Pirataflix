@@ -5205,3 +5205,6 @@ https://5ffab78b24f94.streamlock.net/conexaotv/conexaotv/playlist.m3u8
 #EXTINF:-1 group-title="📺 Geral" tvg-id="REDESBC.BR@HD" tvg-logo="https://i.ibb.co/wFN65L6s/IMG-20261221-WA0000.jpg",REDE SBC
 https://video01.brascast.com/rede1250/rede1250/playlist.m3u8
 
+#EXTINF:-1 group-title="📺 Geral" tvg-id="TCMLATINAMERICA.US@BRAZIL" tvg-logo="https://i.imgur.com/QpDkrmT.png",TCM Latin America Brazil (1306p)
+https://cdn-1.netplaygo.com.br/TCM/playlist.m3u8
+

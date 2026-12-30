@@ -24891,6 +24891,21 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "TCMLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "TCM Latin America Brazil (1306p)",
+      "tvg_id": "TCMLatinAmerica.us@Brazil",
+      "tvg_logo": "https://i.imgur.com/QpDkrmT.png",
+      "group": "📺 Geral",
+      "url": "https://cdn-1.netplaygo.com.br/TCM/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://cdn-1.netplaygo.com.br/TCM/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }
