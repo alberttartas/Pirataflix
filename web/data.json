@@ -24906,6 +24906,51 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "DiscoveryScienceLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Discovery Science Latin America Brazil (720p)",
+      "tvg_id": "DiscoveryScienceLatinAmerica.us@Brazil",
+      "tvg_logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Science_Channel_logo.svg/1920px-Science_Channel_logo.svg.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+      "group": "🔬 Ciência",
+      "url": "https://cdn-6.nxplay.com.br/DISCOVERY_SCIENCE/index.m3u8",
+      "episodes": [
+        {
+          "url": "https://cdn-6.nxplay.com.br/DISCOVERY_SCIENCE/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "DiscoveryTurboLatinAmerica.us@Brazil",
+      "type": "tv",
+      "title": "Discovery Turbo Latin America Brazil (720p)",
+      "tvg_id": "DiscoveryTurboLatinAmerica.us@Brazil",
+      "tvg_logo": "https://i.imgur.com/1pQPxu3.png",
+      "group": "🚗 Automóvel",
+      "url": "https://cdn-6.nxplay.com.br/DISCOVERY_TURBO/index.m3u8",
+      "episodes": [
+        {
+          "url": "https://cdn-6.nxplay.com.br/DISCOVERY_TURBO/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "NERYTV.br@SD",
+      "type": "tv",
+      "title": "NERY TV (360p)",
+      "tvg_id": "NERYTV.br@SD",
+      "tvg_logo": "https://nerytv.pages.dev/logo.png",
+      "group": "📺 Geral",
+      "url": "https://stmv8.samcast.com.br/neryfm/neryfm/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://stmv8.samcast.com.br/neryfm/neryfm/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }

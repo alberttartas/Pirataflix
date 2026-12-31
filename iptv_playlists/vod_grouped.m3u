@@ -5208,3 +5208,12 @@ https://video01.brascast.com/rede1250/rede1250/playlist.m3u8
 #EXTINF:-1 group-title="📺 Geral" tvg-id="TCMLATINAMERICA.US@BRAZIL" tvg-logo="https://i.imgur.com/QpDkrmT.png",TCM Latin America Brazil (1306p)
 https://cdn-1.netplaygo.com.br/TCM/playlist.m3u8
 
+#EXTINF:-1 group-title="🔬 Ciência" tvg-id="DISCOVERYSCIENCELATINAMERICA.US@BRAZIL" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Science_Channel_logo.svg/1920px-Science_Channel_logo.svg.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=thumbnail",Discovery Science Latin America Brazil (720p)
+https://cdn-6.nxplay.com.br/DISCOVERY_SCIENCE/index.m3u8
+
+#EXTINF:-1 group-title="🚗 Automóvel" tvg-id="DISCOVERYTURBOLATINAMERICA.US@BRAZIL" tvg-logo="https://i.imgur.com/1pQPxu3.png",Discovery Turbo Latin America Brazil (720p)
+https://cdn-6.nxplay.com.br/DISCOVERY_TURBO/index.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="NERYTV.BR@SD" tvg-logo="https://nerytv.pages.dev/logo.png",NERY TV (360p)
+https://stmv8.samcast.com.br/neryfm/neryfm/playlist.m3u8
+
