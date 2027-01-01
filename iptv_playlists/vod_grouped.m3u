@@ -5217,3 +5217,9 @@ https://cdn-6.nxplay.com.br/DISCOVERY_TURBO/index.m3u8
 #EXTINF:-1 group-title="📺 Geral" tvg-id="NERYTV.BR@SD" tvg-logo="https://nerytv.pages.dev/logo.png",NERY TV (360p)
 https://stmv8.samcast.com.br/neryfm/neryfm/playlist.m3u8
 
+#EXTINF:-1 group-title="⚽ Esportes" tvg-id="BANDSPORTS.BR@SD" tvg-logo="https://i.imgur.com/EuPvzJe.png",Band Sports (720p)
+http://170.83.16.50/BAND_SPORTS/index.m3u8
+
+#EXTINF:-1 group-title="📰 Notícias" tvg-id="BANDNEWS.BR@SD" tvg-logo="https://i.ibb.co/0jVZBFp/u8ya-iw-R-400x400.jpg",BandNews (720p)
+http://45.177.114.115/BAND_NEWS/index.m3u8
+

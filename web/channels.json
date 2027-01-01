@@ -24945,5 +24945,35 @@
         "title": "AO VIVO"
       }
     ]
+  },
+  {
+    "id": "BandSports.br@SD",
+    "type": "tv",
+    "title": "Band Sports (720p)",
+    "tvg_id": "BandSports.br@SD",
+    "tvg_logo": "https://i.imgur.com/EuPvzJe.png",
+    "group": "⚽ Esportes",
+    "url": "http://170.83.16.50/BAND_SPORTS/index.m3u8",
+    "episodes": [
+      {
+        "url": "http://170.83.16.50/BAND_SPORTS/index.m3u8",
+        "title": "AO VIVO"
+      }
+    ]
+  },
+  {
+    "id": "BandNews.br@SD",
+    "type": "tv",
+    "title": "BandNews (720p)",
+    "tvg_id": "BandNews.br@SD",
+    "tvg_logo": "https://i.ibb.co/0jVZBFp/u8ya-iw-R-400x400.jpg",
+    "group": "📰 Notícias",
+    "url": "http://45.177.114.115/BAND_NEWS/index.m3u8",
+    "episodes": [
+      {
+        "url": "http://45.177.114.115/BAND_NEWS/index.m3u8",
+        "title": "AO VIVO"
+      }
+    ]
   }
 ]
