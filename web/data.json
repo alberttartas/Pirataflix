@@ -24981,6 +24981,246 @@
           "title": "AO VIVO"
         }
       ]
+    },
+    {
+      "id": "AgroMais.br@SD",
+      "type": "tv",
+      "title": "AgroMais (720p)",
+      "tvg_id": "AgroMais.br@SD",
+      "tvg_logo": "https://i.imgur.com/sFcOZeo.png",
+      "group": "📰 Notícias",
+      "url": "http://170.83.16.50/AGRO_MAIS/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/AGRO_MAIS/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "Arte1.br@SD",
+      "type": "tv",
+      "title": "Arte 1 (720p)",
+      "tvg_id": "Arte1.br@SD",
+      "tvg_logo": "https://i.imgur.com/Ivnk7A6.png",
+      "group": "🎨 Cultura",
+      "url": "http://170.83.16.50/ARTE_1/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/ARTE_1/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "BandNews.br@SD",
+      "type": "tv",
+      "title": "BandNews (720p)",
+      "tvg_id": "BandNews.br@SD",
+      "tvg_logo": "https://i.ibb.co/0jVZBFp/u8ya-iw-R-400x400.jpg",
+      "group": "📰 Notícias",
+      "url": "http://170.83.16.50/BAND_NEWS/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/BAND_NEWS/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "CNNBrasil.br@SD",
+      "type": "tv",
+      "title": "CNN Brasil (720p)",
+      "tvg_id": "CNNBrasil.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/CNN_Brasil.svg/960px-CNN_Brasil.svg.png",
+      "group": "📰 Notícias",
+      "url": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8",
+      "episodes": [
+        {
+          "url": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "ElementalChannel.br@SD",
+      "type": "tv",
+      "title": "Elemental Channel",
+      "tvg_id": "ElementalChannel.br@SD",
+      "tvg_logo": "https://i.imgur.com/8upyApg.png",
+      "group": "🎭 Entretenimento",
+      "url": "https://stmv1.samcast.com.br/ricardo2194/ricardo2194/playlist.m3u8",
+      "episodes": [
+        {
+          "url": "https://stmv1.samcast.com.br/ricardo2194/ricardo2194/playlist.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "History.br@SD",
+      "type": "tv",
+      "title": "History (Brazil) (720p)",
+      "tvg_id": "History.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png",
+      "group": "🎥 Documentário",
+      "url": "http://170.83.16.50/HISTORY/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/HISTORY/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "RecordNews.br@SD",
+      "type": "tv",
+      "title": "Record News (720p)",
+      "tvg_id": "RecordNews.br@SD",
+      "tvg_logo": "https://i.imgur.com/HZDRG0K.png",
+      "group": "📰 Notícias",
+      "url": "http://170.83.16.50/RECORD_NEWS/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/RECORD_NEWS/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "RedeCNTRiodeJaneiro.br@SD",
+      "type": "tv",
+      "title": "Rede CNT Rio de Janeiro (720p)",
+      "tvg_id": "RedeCNTRiodeJaneiro.br@SD",
+      "tvg_logo": "https://i.imgur.com/jcasAmw.png",
+      "group": "📺 Geral",
+      "url": "http://186.219.52.187/cnt/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://186.219.52.187/cnt/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "SonyMovies.br@SD",
+      "type": "tv",
+      "title": "Sony Movies (Brazil) (720p)",
+      "tvg_id": "SonyMovies.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png",
+      "group": "🎬 Filmes",
+      "url": "http://170.83.16.50/SONY_MOVIES/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/SONY_MOVIES/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TerraViva.br@SD",
+      "type": "tv",
+      "title": "Terra Viva (720p)",
+      "tvg_id": "TerraViva.br@SD",
+      "tvg_logo": "https://i.imgur.com/wnYsE3O.png",
+      "group": "🌿 Natureza",
+      "url": "http://170.83.16.50/TERRA_VIVA/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/TERRA_VIVA/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TikTokRadioBrasil.br@HD",
+      "type": "tv",
+      "title": "TikTok Radio Brasil (720p)",
+      "tvg_id": "TikTokRadioBrasil.br@HD",
+      "tvg_logo": "https://static.wikia.nocookie.net/logopedia/images/f/f4/TikTok_Radio.svg",
+      "group": "🎵 Música",
+      "url": "https://jmp2.uk/plu-63dac32bda711800088a2ba3.m3u8",
+      "episodes": [
+        {
+          "url": "https://jmp2.uk/plu-63dac32bda711800088a2ba3.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TVAparecida.br@SD",
+      "type": "tv",
+      "title": "TV Aparecida (720p)",
+      "tvg_id": "TVAparecida.br@SD",
+      "tvg_logo": "https://i.imgur.com/kxrja0X.png",
+      "group": "✝️ Religioso",
+      "url": "http://170.83.16.50/TV_APARECIDA/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/TV_APARECIDA/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TVBrasil.br@SD",
+      "type": "tv",
+      "title": "TV Brasil (720p)",
+      "tvg_id": "TVBrasil.br@SD",
+      "tvg_logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png",
+      "group": "📺 Geral",
+      "url": "http://186.219.52.187/tv_brasil/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://186.219.52.187/tv_brasil/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TVCultura.br@SD",
+      "type": "tv",
+      "title": "TV Cultura (720p)",
+      "tvg_id": "TVCultura.br@SD",
+      "tvg_logo": "https://i.ibb.co/nm0jXMM/cultura-3x.png",
+      "group": "📺 Geral",
+      "url": "http://170.83.16.50/CULTURA/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://170.83.16.50/CULTURA/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TVGloboSaoPaulo.br@SD",
+      "type": "tv",
+      "title": "TV Globo Sao Paulo (720p)",
+      "tvg_id": "TVGloboSaoPaulo.br@SD",
+      "tvg_logo": "https://i.imgur.com/OoSUg78.png",
+      "group": "📺 Geral",
+      "url": "https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8",
+      "episodes": [
+        {
+          "url": "https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
+    },
+    {
+      "id": "TVRaTimBum.br@SD",
+      "type": "tv",
+      "title": "TV Ra Tim Bum (720p)",
+      "tvg_id": "TVRaTimBum.br@SD",
+      "tvg_logo": "https://i.imgur.com/JIQwz0w.png",
+      "group": "📺 Geral",
+      "url": "http://186.219.52.187/ratimbum/index.m3u8",
+      "episodes": [
+        {
+          "url": "http://186.219.52.187/ratimbum/index.m3u8",
+          "title": "AO VIVO"
+        }
+      ]
     }
   ]
 }

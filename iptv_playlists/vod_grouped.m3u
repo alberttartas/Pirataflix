@@ -5223,3 +5223,51 @@ http://170.83.16.50/BAND_SPORTS/index.m3u8
 #EXTINF:-1 group-title="📰 Notícias" tvg-id="BANDNEWS.BR@SD" tvg-logo="https://i.ibb.co/0jVZBFp/u8ya-iw-R-400x400.jpg",BandNews (720p)
 http://45.177.114.115/BAND_NEWS/index.m3u8
 
+#EXTINF:-1 group-title="📰 Notícias" tvg-id="AGROMAIS.BR@SD" tvg-logo="https://i.imgur.com/sFcOZeo.png",AgroMais (720p)
+http://170.83.16.50/AGRO_MAIS/index.m3u8
+
+#EXTINF:-1 group-title="🎨 Cultura" tvg-id="ARTE1.BR@SD" tvg-logo="https://i.imgur.com/Ivnk7A6.png",Arte 1 (720p)
+http://170.83.16.50/ARTE_1/index.m3u8
+
+#EXTINF:-1 group-title="📰 Notícias" tvg-id="BANDNEWS.BR@SD" tvg-logo="https://i.ibb.co/0jVZBFp/u8ya-iw-R-400x400.jpg",BandNews (720p)
+http://170.83.16.50/BAND_NEWS/index.m3u8
+
+#EXTINF:-1 group-title="📰 Notícias" tvg-id="CNNBRASIL.BR@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/CNN_Brasil.svg/960px-CNN_Brasil.svg.png",CNN Brasil (720p)
+https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8
+
+#EXTINF:-1 group-title="🎭 Entretenimento" tvg-id="ELEMENTALCHANNEL.BR@SD" tvg-logo="https://i.imgur.com/8upyApg.png",Elemental Channel
+https://stmv1.samcast.com.br/ricardo2194/ricardo2194/playlist.m3u8
+
+#EXTINF:-1 group-title="🎥 Documentário" tvg-id="HISTORY.BR@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png",History (Brazil) (720p)
+http://170.83.16.50/HISTORY/index.m3u8
+
+#EXTINF:-1 group-title="📰 Notícias" tvg-id="RECORDNEWS.BR@SD" tvg-logo="https://i.imgur.com/HZDRG0K.png",Record News (720p)
+http://170.83.16.50/RECORD_NEWS/index.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="REDECNTRIODEJANEIRO.BR@SD" tvg-logo="https://i.imgur.com/jcasAmw.png",Rede CNT Rio de Janeiro (720p)
+http://186.219.52.187/cnt/index.m3u8
+
+#EXTINF:-1 group-title="🎬 Filmes" tvg-id="SONYMOVIES.BR@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Sony_Movies_Logo.svg/500px-Sony_Movies_Logo.svg.png",Sony Movies (Brazil) (720p)
+http://170.83.16.50/SONY_MOVIES/index.m3u8
+
+#EXTINF:-1 group-title="🌿 Natureza" tvg-id="TERRAVIVA.BR@SD" tvg-logo="https://i.imgur.com/wnYsE3O.png",Terra Viva (720p)
+http://170.83.16.50/TERRA_VIVA/index.m3u8
+
+#EXTINF:-1 group-title="🎵 Música" tvg-id="TIKTOKRADIOBRASIL.BR@HD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/f4/TikTok_Radio.svg",TikTok Radio Brasil (720p)
+https://jmp2.uk/plu-63dac32bda711800088a2ba3.m3u8
+
+#EXTINF:-1 group-title="✝️ Religioso" tvg-id="TVAPARECIDA.BR@SD" tvg-logo="https://i.imgur.com/kxrja0X.png",TV Aparecida (720p)
+http://170.83.16.50/TV_APARECIDA/index.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="TVBRASIL.BR@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png",TV Brasil (720p)
+http://186.219.52.187/tv_brasil/index.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="TVCULTURA.BR@SD" tvg-logo="https://i.ibb.co/nm0jXMM/cultura-3x.png",TV Cultura (720p)
+http://170.83.16.50/CULTURA/index.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="TVGLOBOSAOPAULO.BR@SD" tvg-logo="https://i.imgur.com/OoSUg78.png",TV Globo Sao Paulo (720p)
+https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8
+
+#EXTINF:-1 group-title="📺 Geral" tvg-id="TVRATIMBUM.BR@SD" tvg-logo="https://i.imgur.com/JIQwz0w.png",TV Ra Tim Bum (720p)
+http://186.219.52.187/ratimbum/index.m3u8
+
